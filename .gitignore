@@ -1,0 +1,19 @@
+# Secretos y configuración local
+.env
+*.env
+credentials*.json
+*.pem
+*.key
+
+# Archivos temporales de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Sistema
+.DS_Store
+Thumbs.db

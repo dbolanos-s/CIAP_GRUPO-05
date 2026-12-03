@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Sin babel-spanish en este entorno: nombres en español definidos a mano
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Contenido}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{espolblue}{RGB}{0,51,102}
+\hypersetup{colorlinks=true,linkcolor=espolblue,urlcolor=espolblue,
+  pdftitle={Alternativas para convertir imágenes, audio y voz},
+  pdfauthor={Grupo 5 - Personal Expense Copilot}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  backgroundcolor=\color{gray!8},columns=fullflexible,keepspaces=true,
+  upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Personal Expense Copilot}
+\rhead{\small Alternativas de conversión}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\textbf{Propuesta de alternativas para convertir imágenes, audio y voz}\\[4pt]
+\large Proyecto 5: Gestor de Gastos y Facturas Personales por Telegram\\
+(Personal Expense Copilot)}
+\author{Grupo 5\\ Escuela Superior Politécnica del Litoral (ESPOL)}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+El workflow integrado del Personal Expense Copilot, construido en n8n, recibe
+mensajes de Telegram en cuatro formatos: texto, fotografías de facturas, documentos PDF y
+notas de voz. Hasta ahora la lectura de imágenes y audio depende de un único proveedor
+(Gemini). Este documento propone alternativas para convertir esos formatos a texto,
+compara sus ventajas y limitaciones, describe cómo conectarlas al workflow existente y
+plantea un plan de evaluación para elegir la mejor combinación. Las cifras de los
+niveles gratuitos son aproximadas y deben verificarse en la página de cada proveedor antes
+de la entrega final.
+\end{abstract}
+
+\section{Contexto y objetivo}
+
+El workflow actual enruta cada mensaje mediante un nodo \textit{Switch} y, según el tipo,
+obtiene el archivo desde Telegram y lo envía a Gemini para extraer los datos. Después,
+un nodo de código valida la información (subtotal más IVA igual al total, categoría
+dentro de la lista permitida, fecha válida), calcula los identificadores y guarda el
+resultado en las hojas \texttt{Usuarios} y \texttt{Transacciones} de Google Sheets.
+
+\textbf{Objetivo.} Identificar y documentar otras opciones, además de Gemini y de otras
+inteligencias artificiales generativas, para convertir imágenes, audios y notas de voz
+en texto utilizable, de modo que el sistema no dependa de un solo proveedor y se pueda
+comparar la precisión de cada alternativa.
+
+\section{Formatos de entrada y requisitos}
+
+\begin{table}[h]
+\centering
+\caption{Formatos que recibe el bot y su tratamiento actual.}
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+\textbf{Formato} & \textbf{Origen en Telegram} & \textbf{Observación} \\
+\midrule
+Fotografía de factura & \texttt{message.photo} & Imagen comprimida; calidad variable. \\
+Imagen como archivo & \texttt{message.document} (imagen) & Mayor resolución que la foto. \\
+PDF & \texttt{message.document} (PDF) & Facturas electrónicas. \\
+Nota de voz & \texttt{message.voice} & Formato OGG con códec Opus. \\
+Audio cargado & \texttt{message.audio} & Normalmente MP3. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Requisitos que debe cumplir cualquier alternativa:
+\begin{itemize}
+  \item Operar en español y reconocer montos, fechas y nombres de comercios.
+  \item Integrarse en n8n mediante un nodo estándar (HTTP Request) sin software adicional
+        en la máquina del grupo.
+  \item Tener un nivel gratuito suficiente para el desarrollo y la evaluación de 20 a 30
+        casos.
+  \item Aceptar el formato de audio de Telegram o permitir convertirlo fácilmente.
+  \item Devolver texto plano que el nodo del modelo y el código de validación puedan procesar.
+\end{itemize}
+
+\section{Alternativas para imágenes y documentos (OCR)}
+
+El reconocimiento óptico de caracteres (OCR) convierte la imagen en texto sin interpretar
+su significado. La interpretación posterior (comercio, categoría, total) se mantiene en
+el nodo del modelo y la validación se hace con código.
+
+\begin{table}[h]
+\centering
+\caption{Comparación de opciones de OCR.}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Opción} & \textbf{Descripción} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+OCR.space & Servicio web de OCR clásico, accesible por API. &
+  Registro sencillo; nivel gratuito amplio (del orden de 25\,000 solicitudes al mes);
+  soporta español y PDF. &
+  Límite de tamaño de archivo (alrededor de 1 MB en el plan gratuito) y de páginas por PDF;
+  precisión menor con fotos borrosas. \\
+\addlinespace
+Tesseract & Motor OCR de código abierto. &
+  Sin costo ni límite de uso; funciona sin conexión. &
+  Requiere desplegar un servicio adicional junto a n8n; más trabajo de instalación y
+  mantenimiento. \\
+\addlinespace
+Google Cloud Vision & OCR en la nube de Google. &
+  Alta precisión; buen manejo de tickets. &
+  Requiere proyecto en Google Cloud con facturación activa; configuración más larga. \\
+\addlinespace
+Azure AI Vision / Document Intelligence & OCR y lectura de facturas en Azure. &
+  Reconocimiento específico de recibos y facturas. &
+  Requiere cuenta de Azure; nivel gratuito con cupos reducidos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Opción elegida para el prototipo: OCR.space.} Es la que mejor equilibra
+facilidad de integración, costo y disponibilidad de documentación, y no exige instalar
+nada en el equipo del grupo.
+
+\section{Alternativas para voz y audio}
+
+\begin{table}[h]
+\centering
+\caption{Comparación de opciones de reconocimiento de voz.}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Opción} & \textbf{Descripción} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+Groq con Whisper & API que ejecuta el modelo de reconocimiento de voz Whisper. &
+  Muy rápida; acepta OGG/Opus; buena precisión en español; nivel gratuito con límites
+  por minuto y por día. &
+  Es un modelo de IA (distinto de Gemini); depende de una clave de API y de los
+  límites del plan gratuito. \\
+\addlinespace
+Vosk & Reconocimiento de voz de código abierto. &
+  Sin costo; no usa IA generativa; funciona sin conexión. &
+  Requiere servidor propio y convertir el audio (por ejemplo con ffmpeg); menor
+  precisión en español coloquial. \\
+\addlinespace
+Azure Speech & Servicio de voz a texto de Azure. &
+  Reconocimiento robusto en español. &
+  Requiere cuenta de Azure; el nivel gratuito ofrece pocas horas al mes. \\
+\addlinespace
+Google Cloud Speech-to-Text & Servicio de voz a texto de Google Cloud. &
+  Alta precisión. &
+  Requiere proyecto con facturación activa. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Opción elegida para el prototipo: Groq con Whisper.} Acepta directamente el
+formato de las notas de voz de Telegram y se integra con un único nodo HTTP Request.
+Vosk queda como alternativa totalmente abierta si se desea evitar cualquier servicio de IA.
+
+\section{Arquitectura propuesta}
+
+La propuesta añade una etapa de conversión a texto antes del nodo del modelo y mantiene
+sin cambios la validación y el guardado. Gemini se conserva como ruta de respaldo y de
+comparación.
+
+\begin{enumerate}
+  \item \textbf{Voz:} \texttt{Get a file} $\rightarrow$ \texttt{Voz - Groq Whisper}
+        (HTTP Request) $\rightarrow$ \texttt{Edit Fields} $\rightarrow$ \texttt{Message a model}.
+  \item \textbf{Imagen y PDF:} \texttt{Get a file} $\rightarrow$ \texttt{Foto - OCR.space}
+        (HTTP Request) $\rightarrow$ \texttt{Edit Fields} $\rightarrow$ \texttt{Message a model}.
+  \item \textbf{Validación y guardado:} \texttt{Code in JavaScript} $\rightarrow$ lecturas de
+        Google Sheets $\rightarrow$ \texttt{Calcular IDs} $\rightarrow$ \texttt{Guardar Usuario}
+        $\rightarrow$ \texttt{Append row in sheet} $\rightarrow$ respuesta al usuario.
+\end{enumerate}
+
+\textbf{Contrato entre nodos.} Todas las ramas entregan el texto extraído en un campo
+\texttt{entrada}, que es lo único que espera el nodo del modelo. Así, cambiar de proveedor
+no modifica el resto del workflow.
+
+\subsection{Configuración del nodo para voz (Groq Whisper)}
+
+\begin{itemize}
+  \item Método \texttt{POST} hacia el punto de transcripciones de la API de Groq.
+  \item Autenticación: credencial de tipo \textit{Header Auth} con el encabezado
+        \texttt{Authorization: Bearer <clave>}. La clave no debe aparecer en capturas ni en el repositorio.
+  \item Cuerpo \texttt{multipart/form-data} con tres campos: \texttt{file} (campo binario
+        \texttt{data} de n8n), \texttt{model} (\texttt{whisper-large-v3-turbo}) y
+        \texttt{language} (\texttt{es}).
+  \item Resultado: el campo \texttt{text}, que se copia a \texttt{entrada}.
+\end{itemize}
+
+\begin{lstlisting}[caption={Expresión del campo \texttt{entrada} tras la transcripción.}]
+{{ $json.text }}
+\end{lstlisting}
+
+\subsection{Configuración del nodo para imagen (OCR.space)}
+
+\begin{itemize}
+  \item Método \texttt{POST} hacia \texttt{https://api.ocr.space/parse/image}.
+  \item Autenticación: encabezado \texttt{apikey} con la clave del servicio.
+  \item Cuerpo \texttt{multipart/form-data}: \texttt{file} (binario), \texttt{language=spa},
+        \texttt{isTable=true}, \texttt{scale=true} y \texttt{OCREngine=2}.
+  \item Resultado: \texttt{ParsedResults[0].ParsedText}, que se copia a \texttt{entrada}.
+\end{itemize}
+
+\begin{lstlisting}[caption={Expresión del campo \texttt{entrada} tras el OCR.}]
+{{ $json.ParsedResults?.[0]?.ParsedText ?? '' }}
+\end{lstlisting}
+
+\section{Plan de evaluación y comparación}
+
+Para elegir con evidencia, cada alternativa se prueba con el mismo conjunto de casos y se
+mide si extrajo correctamente los datos clave.
+
+\begin{table}[h]
+\centering
+\caption{Casos de prueba propuestos por formato.}
+\begin{tabularx}{\textwidth}{@{}l Y c@{}}
+\toprule
+\textbf{Formato} & \textbf{Casos} & \textbf{Cantidad} \\
+\midrule
+Foto de factura & Nítida; borrosa; con poca luz; inclinada; ticket térmico. & 5 a 10 \\
+PDF & Factura electrónica de una página; de varias páginas. & 2 a 4 \\
+Nota de voz & Monto simple; con comercio y categoría; con ruido de fondo; hablado rápido. & 5 a 10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para cada caso se registra, por proveedor: comercio correcto, total correcto, fecha
+correcta, tiempo de respuesta y si el gasto superó la validación (\texttt{estado} igual a
+\texttt{confirmado}). La tabla final resume el porcentaje de aciertos por proveedor y
+sirve como justificación de la elección en el informe y en la presentación.
+
+\section{Riesgos y mitigaciones}
+
+\begin{table}[h]
+\centering
+\caption{Riesgos identificados.}
+\begin{tabularx}{\textwidth}{@{}Y Y@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Mitigación} \\
+\midrule
+Superar el límite del nivel gratuito & Activar reintento en el nodo y mantener Gemini como respaldo. \\
+Exposición de claves de API & Guardarlas solo como credenciales de n8n; no subirlas a GitHub ni mostrarlas en capturas. \\
+OCR con mala calidad en fotos borrosas & Pedir al usuario una foto más nítida cuando la validación marque revisión. \\
+Formato de audio no reconocido & Renombrar el binario a \texttt{ogg} o convertir con ffmpeg. \\
+Cambios en los límites de los servicios & Verificar las condiciones vigentes antes de la entrega final. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusiones}
+
+\begin{itemize}
+  \item Existen alternativas viables a Gemini para convertir imágenes y audio a texto, tanto
+        servicios en la nube como herramientas de código abierto.
+  \item Para el prototipo se propone \textbf{OCR.space} para imágenes y PDF, y
+        \textbf{Groq con Whisper} para voz, por su facilidad de integración en n8n y su
+        nivel gratuito.
+  \item Mantener un campo común \texttt{entrada} desacopla los proveedores del resto del
+        workflow y permite compararlos sin rehacer la validación ni el guardado.
+  \item La decisión final se tomará con los resultados del plan de evaluación y se
+        documentará en el README del repositorio.
+\end{itemize}
+
+\section*{Referencias}
+\begin{itemize}
+  \item OCR.space: \url{https://ocr.space/ocrapi}
+  \item Groq, reconocimiento de voz: \url{https://console.groq.com/docs/speech-to-text}
+  \item Tesseract OCR: \url{https://github.com/tesseract-ocr/tesseract}
+  \item Vosk: \url{https://alphacephei.com/vosk/}
+  \item Documentación de n8n, nodo HTTP Request: \url{https://docs.n8n.io/}
+\end{itemize}
+
+\end{document}

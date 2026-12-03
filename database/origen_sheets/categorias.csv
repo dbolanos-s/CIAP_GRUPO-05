@@ -1,0 +1,10 @@
+categoria,tipo,presupuesto_mensual
+Comida,esencial,150
+Transporte,esencial,60
+Servicios,esencial,80
+Salud,esencial,50
+Educación,esencial,100
+Entretenimiento,discrecional,40
+Hogar,esencial,70
+Compras,discrecional,60
+Otros,discrecional,30
