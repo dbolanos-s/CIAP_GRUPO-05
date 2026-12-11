@@ -4,7 +4,7 @@ Aquí se guardan los workflows exportados de n8n, con un nombre por versión.
 
 | Archivo | Descripción | Estado |
 |---|---|---|
-| `integrado_v3.json` | Workflow integrado: ruteo, extracción, validación, guardado en Google Sheets y `/report` | **Pendiente de subir** (exportarlo desde n8n) |
+| `CIAP_final_supabase.json` | **Flujo actual (v13).** Texto, voz, foto y PDF; validación; Supabase; comandos con QuickChart; consultas con memoria; presupuesto con límite; botones debajo de cada gasto y modo inline. Tiene una nota explicativa por sección en el lienzo | Publicado |
 
 ## Cómo exportar un workflow
 
@@ -19,6 +19,7 @@ Aquí se guardan los workflows exportados de n8n, con un nombre por versión.
 ## Cómo importarlo
 
 1. En n8n: **Create workflow → ⋯ → Import from file**.
-2. Reconectar las credenciales de cada nodo (Telegram, Gemini, Google Sheets o Supabase).
-3. Revisar que los nodos de Google Sheets apunten al documento común del grupo.
-4. Los nodos con prefijo `Cmd - ` pertenecen a los comandos (`/report` y los que se agreguen); conservar los nombres, porque el código los referencia.
+2. Seguir la nota **⚙️ LEER PRIMERO** del lienzo: ejecutar los scripts de [`../database/sql/`](../database/sql/) y reconectar las credenciales (Telegram, Gemini y Supabase API).
+3. Conservar los nombres de los nodos: el código los usa con `$('Nombre del nodo')`.
+4. Publicar. Antes de guardar cambios, recargar la página: guardar desde una pestaña abierta hace tiempo reemplaza la versión nueva.
+5. Al exportar para subir aquí, quitar `pinData` y los `webhookId` (n8n crea unos nuevos al importar).

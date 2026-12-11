@@ -2,22 +2,24 @@
 
 **Proyecto 5 · Grupo 5 · ESPOL** · Entrega final: 18 de diciembre de 2026
 
-Un bot de Telegram que registra gastos personales a partir de **texto, fotos de facturas, PDF y notas de voz**,
-valida la información con código, la guarda por usuario y permite consultarla con comandos.
-Está construido en **n8n** (Community, autoalojado en Docker) con **Gemini** como modelo de lenguaje.
+Bot de Telegram **[@Gestor_de_gastos_05_bot](https://t.me/Gestor_de_gastos_05_bot)** que registra gastos personales a partir de
+**texto, notas de voz, fotos de tickets y facturas en PDF**. Un modelo multimodal (Gemini) extrae los datos, el **código valida** que
+los números cuadren, todo se guarda en **Supabase** por usuario y se puede consultar con comandos con **gráficos** o conversando.
 
 **Equipo:** Doménica Bolaños · Melisa · Kelvin
+
+> Resumen de una página: [`docs/RESUMEN.md`](docs/RESUMEN.md) · Pruebas: [`docs/plan_de_pruebas.md`](docs/plan_de_pruebas.md)
 
 ---
 
 ## Contenido
 
 1. [Qué hace](#qué-hace)
-2. [Arquitectura](#arquitectura)
-3. [Comandos del bot](#comandos-del-bot)
-4. [Validación de integridad](#validación-de-integridad)
-5. [Base de datos relacional](#base-de-datos-relacional)
-6. [Configuración del webhook de Telegram](#configuración-del-webhook-de-telegram)
+2. [Últimos cambios](#últimos-cambios)
+3. [Arquitectura](#arquitectura)
+4. [Comandos y uso](#comandos-y-uso)
+5. [Validación de integridad](#validación-de-integridad)
+6. [Base de datos](#base-de-datos)
 7. [Cómo ejecutarlo](#cómo-ejecutarlo)
 8. [Alternativas a Gemini para imágenes y audio](#alternativas-a-gemini-para-imágenes-y-audio)
 9. [Pruebas](#pruebas)
@@ -29,240 +31,191 @@ Está construido en **n8n** (Community, autoalojado en Docker) con **Gemini** co
 
 ## Qué hace
 
-- Recibe mensajes de Telegram y los **enruta por tipo** (texto, foto, imagen como archivo, PDF, nota de voz, audio).
-- **Extrae** comercio, categoría, fecha, subtotal, IVA y total con un modelo de lenguaje.
-- **Valida en código**, no en el modelo, que los números cuadren (subtotal + IVA = total) y que la categoría y la fecha sean válidas.
-- **Guarda** cada gasto asociado al usuario de Telegram, con un `id` consecutivo y un estado (`confirmado` o `revision`).
-- Responde con una confirmación y permite **consultar** los gastos por fecha.
+| Función | Cómo se usa |
+|---|---|
+| **Registrar gastos** | Texto ("almuerzo 4.50"), nota de voz, foto del ticket o PDF de la factura |
+| **Validar** | Revisa subtotal + IVA = total, suma de artículos, fecha y categoría; si algo no cuadra lo guarda "en revisión" y explica por qué |
+| **Corregir con botones** | Debajo de cada gasto: *Cambiar categoría · Método de pago · Deshacer* (edita el mismo mensaje) |
+| **Presupuesto** | "tengo 200" → el bot pregunta cómo repartirlo; el total es un **límite**; avisos al 80 % y al 100 % |
+| **Reportes con gráficos** | `/report`, `/resumen`, `/grafico`, `/history`, `/promedio`, `/presupuesto` (QuickChart) |
+| **Preguntas con memoria** | "¿cuánto gasté este mes?" → "¿y en comida?" |
+| **Modo inline** | En cualquier chat: `@Gestor_de_gastos_05_bot 12 pizza`, con opción de dividir 50/50 |
+| **Comprobantes** | Las fotos y PDF se guardan en Supabase Storage (bucket privado `comprobantes`) |
 
 > Regla de diseño: el modelo **interpreta** el mensaje; el **código calcula y valida** los números.
 
+## Últimos cambios
+
+| Versión | Cambio |
+|---|---|
+| v5–v6 | Base de datos en **Supabase** (antes Google Sheets), comprobantes en Storage, presupuesto conversacional |
+| v7–v9 | El presupuesto total es un **límite**; "tengo 15" y "reiniciar" siempre se reconocen; mensajes en lista corta; barras ▰▱ en `/presupuesto`; gráficos de anillo con el total al centro |
+| v10 | **Botones** debajo de cada gasto (categoría, método de pago, deshacer) y **modo inline** con 50/50 |
+| v11 | Arreglo cuando Gemini responde en varias partes (antes "almuerzo 6.50" daba "No entendí") |
+| v12 | Código reescrito en estilo clásico (funciones con nombre, if/else, comentarios), sin `?.`, `??` ni ternarios; mismo resultado en 875 casos comparados |
+| v13 | Notas explicativas por sección (① a ⑪) en el lienzo de n8n y nodos ordenados |
+
 ## Arquitectura
 
-```
-Usuario (Telegram)
-      │  mensaje
-      ▼
-Telegram Trigger ──► Switch (ruteo por tipo / comando)
-                        │
-      ┌─────────────────┼──────────────────────────────┐
-      ▼                 ▼                              ▼
-  Comandos          Archivos (foto, PDF, voz)       Texto de gasto
- /help /start       Get a file → lectura            Edit Fields
- /report            (Gemini u OCR/voz alterno)      (campo "entrada")
-      │                 └──────────────┬───────────────┘
-      │                                ▼
-      │                         Message a model  (Gemini 2.5 Flash)
-      │                                ▼
-      │                      Code in JavaScript  (validación)
-      │                                ▼
-      │            Leer Usuarios y Transacciones → Calcular IDs
-      │                                ▼
-      │                 Guardar Usuario → Guardar transacción
-      │                                ▼
-      │                         Responder gasto
-      ▼
- Consulta por fecha → Responder mensaje
+```mermaid
+flowchart LR
+  TG[Telegram Trigger] --> TU{Tipo de update}
+  TU -->|toque de botón| BOT[Botones<br/>editar / borrar gasto] --> EDIT[Editar el mismo mensaje]
+  TU -->|búsqueda inline| INL[Tarjetas<br/>Registrar · 50/50]
+  TU -->|tarjeta elegida| INL2[(rpc/registrar_gasto_inline)] --> AV[Aviso privado con botones]
+  TU -->|mensaje| SW{Ruteo por tipo<br/>de mensaje}
+  SW -->|/report /history /resumen<br/>/promedio /grafico /presupuesto| CMD[Parsear y procesar comando] --> QC[Gráfico QuickChart + texto]
+  SW -->|/help /start| HELP[Ayuda]
+  SW -->|foto / imagen / PDF| VIS[Gemini visión]
+  SW -->|voz / audio| AUD[Gemini transcribe] --> LLM
+  SW -->|texto| LLM[Gemini: extrae o clasifica]
+  VIS --> INT[Interpretar IA]
+  LLM --> INT
+  INT --> RUTA{Ruta IA}
+  RUTA -->|gasto| VAL[Validar gasto JS] --> DB[(rpc/registrar_gasto)] --> R2[Confirmación con botones]
+  RUTA -->|consulta| CTX[Totales precalculados] --> AG[Agente + memoria] --> R3[Respuesta]
+  RUTA -->|presupuesto| PRE[(rpc/configurar_presupuesto)] --> R4[Reparto en lista]
+  RUTA -->|otro| R5[No entendí]
+  SW -->|sticker, video…| R6[Formato no soportado]
 ```
 
-**Contrato entre nodos:** todas las ramas de entrada entregan un campo `entrada` (texto) al nodo del modelo. Así se puede cambiar
-el proveedor de lectura de imágenes o audio sin tocar la validación ni el guardado.
+El lienzo de n8n tiene una **nota por sección** (① Entrada … ⑪ Modo inline) y una nota "⚙️ LEER PRIMERO" con la configuración.
 
 | Componente | Herramienta |
 |---|---|
-| Orquestación | n8n Community (Docker) |
-| Canal | Telegram Bot API (webhook) |
-| Modelo de lenguaje | Gemini 2.5 Flash |
-| Persistencia actual del workflow | Google Sheets |
-| Base de datos relacional | Supabase (PostgreSQL), ya migrada |
-| Exposición del webhook en local | ngrok (dominio estático gratuito) |
+| Orquestación | **n8n Cloud** (también funciona en n8n Community con Docker) |
+| Canal | Telegram Bot API (webhook, botones *inline keyboard*, modo inline) |
+| Modelos | Gemini 3 Flash (visión, PDF y audio) · Gemini 2.5 Flash (texto y agente de consultas) |
+| Base de datos | **Supabase** (PostgreSQL + Storage), accedida por funciones RPC |
+| Gráficos | QuickChart |
 
-## Comandos del bot
+## Comandos y uso
 
-| Comando | Descripción |
+| Comando o mensaje | Qué hace |
 |---|---|
-| `/help` · `/start` | Mensaje de bienvenida y lista de comandos |
-| `/register_spent <detalle>` | Registra un gasto. Ej.: `/register_spent Almuerzo 5 en Frutanga` |
-| `/report [AAAA-MM-DD]` | Gastos del usuario en una fecha, por categoría y con total. Sin fecha usa hoy |
-| *(texto libre)* | `Almuerzo 5 en Frutanga` registra el gasto sin comando |
-| *(foto, PDF o nota de voz)* | Se convierte a texto y se registra igual |
-| `/history` | Últimos 10 gastos *(en desarrollo)* |
-| `/resumen` | Resumen de los últimos 7 días *(en desarrollo)* |
-| `/promedio` | Promedios por usuario *(en desarrollo)* |
+| texto libre, foto, PDF o voz | Registra un gasto o responde una pregunta |
+| `/register_spent 5 almuerzo` | Registra un gasto explícitamente |
+| `/report [AAAA-MM-DD]` | Gastos de un día por categoría + gráfico de anillo |
+| `/resumen` | Últimos 7 días + gráfico de barras diario |
+| `/grafico [semana \| AAAA-MM]` | Gráfico de anillo por categoría (por defecto, el mes actual) |
+| `/history` | Últimos 10 gastos (⚠️ marca los que están en revisión) |
+| `/promedio` | Promedio diario, por compra, por categoría y proyección del mes |
+| `/presupuesto` | Barra ▰▱ del total y de cada categoría, "te pasaste en…", lo sin repartir + gráfico |
+| `/help`, `/start` | Ayuda |
+| "tengo 200" · "comida 80, transporte 40" · "súmale 10 a salud" · "sugerido" · "listo" · "reiniciar" | Crear y repartir el presupuesto del mes |
+| `@Gestor_de_gastos_05_bot 12 pizza` (en cualquier chat) | Registrar desde otro chat, completo o compartido 50/50 |
 
-Telegram solo admite minúsculas, números y guion bajo en los comandos, por eso se usa `/register_spent` y no `/register-spent`.
+Para el menú del bot, enviar a @BotFather `/setcommands`:
+
+```
+help - Ver los comandos disponibles
+report - Gastos de una fecha. Ej: /report 2026-11-27
+resumen - Resumen de los últimos 7 días
+grafico - Gráfico por categoría. Ej: /grafico semana
+presupuesto - Cómo vas con tu presupuesto
+history - Tus últimos 10 gastos
+promedio - Tus promedios de gasto
+register_spent - Registrar un gasto. Ej: /register_spent 5 almuerzo
+```
 
 ## Validación de integridad
 
-El nodo de código aplica estas reglas antes de guardar:
+El nodo `Validar gasto` aplica estas reglas antes de guardar. Si alguna falla, el gasto se guarda con `estado = revision` y el bot explica el motivo:
 
 | Regla | Si falla |
 |---|---|
-| El comercio debe existir | `estado = revision` |
-| `total > 0` | `estado = revision` |
-| La categoría debe estar en la lista permitida (Comida, Transporte, Servicios, Salud, Educación, Entretenimiento, Hogar, Compras, Otros) | Se guarda como `Otros` y queda en `revision` |
-| La fecha debe tener formato `AAAA-MM-DD` (si falta, se usa hoy en hora de Ecuador) | `estado = revision` |
-| `subtotal + iva` debe igualar `total` (tolerancia de 0,02) | `estado = revision` |
+| `subtotal + IVA − descuento + propina = total` (tolerancia $0,02) | Muestra la diferencia |
+| La suma de los artículos cuadra con el subtotal | Muestra la suma |
+| `total > 0` | No se registra y pide el monto |
+| Categoría dentro del catálogo (Comida, Transporte, Servicios, Salud, Educación, Entretenimiento, Hogar, Compras, Otros) | Se guarda como Otros |
+| Fecha real y no futura (si falta, hoy en hora de Ecuador) | Usa la de hoy o avisa |
+| En fotos y PDF: comercio leído y buena legibilidad | Pide revisar el comprobante |
 
-Un gasto con todas las reglas cumplidas queda como `confirmado` y `validado = TRUE`. Si el mensaje no es un gasto, no se registra.
-La base de datos refuerza lo anterior con restricciones propias (ver más abajo).
+## Base de datos
 
-## Base de datos relacional
+Supabase (PostgreSQL). Scripts en [`database/sql/`](database/sql/), en este orden:
 
-Las pestañas de Excel/Google Sheets se convirtieron en tablas relacionales de **PostgreSQL en Supabase**.
-Script completo: [`database/migracion_supabase.sql`](database/migracion_supabase.sql) · Documentación: [`database/esquema.md`](database/esquema.md).
+| Archivo | Qué crea |
+|---|---|
+| `schema.sql` | Tablas, vistas, el bucket privado `comprobantes` y las funciones `registrar_gasto`, `gastos_usuario`, `estado_usuario`, `configurar_presupuesto` |
+| `datos_iniciales.sql` | Datos de prueba migrados del Google Sheets original |
+| `actualizar_limite_presupuesto.sql` | El presupuesto total como límite y la opción "reiniciar" |
+| `fase1_metodo_pago_racha.sql` | `metodo_pago`, gastos compartidos y la función `estadisticas_usuario` |
+| `fase2_botones_inline.sql` | Funciones `editar_gasto`, `eliminar_gasto` y `registrar_gasto_inline` (revisan que el gasto sea del usuario) |
 
-```mermaid
-erDiagram
-  USUARIOS ||--o{ TRANSACCIONES : registra
-  CATEGORIAS ||--o{ TRANSACCIONES : clasifica
-  TRANSACCIONES ||--o{ ITEMS : contiene
-
-  USUARIOS {
-    int usuario_id PK
-    bigint telegram_user_id UK
-    text nombre
-    text username
-    char moneda
-    timestamp creado_en
-  }
-  CATEGORIAS {
-    text categoria PK
-    text tipo
-    numeric presupuesto_mensual
-  }
-  TRANSACCIONES {
-    int id PK
-    date fecha
-    int usuario_id FK
-    text categoria FK
-    text comercio
-    text descripcion
-    numeric subtotal
-    numeric iva
-    numeric total
-    char moneda
-    text fuente
-    text estado
-    boolean validado
-    text imagen_url
-    timestamp registrado_en
-  }
-  ITEMS {
-    int id_item PK
-    int id_transaccion FK
-    text descripcion
-    numeric cantidad
-    numeric precio_unitario
-    numeric subtotal_item
-  }
+```
+usuarios (1) ──< transacciones (N) >── (1) categorias
+                       │
+                       └──< transaccion_items (desglose del ticket)
+usuarios (1) ──< presupuesto_mes ──< presupuesto_categoria
 ```
 
-| Hoja de origen | Resultado en PostgreSQL |
+| Tabla | Columnas principales |
 |---|---|
-| `Usuarios` | Tabla `usuarios` (`telegram_user_id` único) |
-| `Categorias` | Tabla `categorias` (tipo y presupuesto mensual) |
-| `Transacciones` | Tabla `transacciones` (FK a usuarios y categorías) |
-| `Items` | Tabla `items` (FK a transacciones, borrado en cascada) |
-| `Resumen` | Vista `resumen_mensual` (presupuesto contra gastado) |
-| *(nueva)* | Vista `resumen_usuario_categoria` (totales y promedios por usuario) |
+| `usuarios` | `usuario_id` PK, `telegram_user_id` UNIQUE, `nombre`, `username`, `moneda`, `estado` de la conversación |
+| `categorias` | `categoria_id` PK, `nombre` UNIQUE, `tipo` (esencial/discrecional), `presupuesto_mensual` (proporción sugerida) |
+| `transacciones` | `id` PK, `usuario_id` FK, `categoria_id` FK, `fecha`, `comercio`, `subtotal`, `iva`, `total` (> 0), `fuente` (texto/voz/foto/pdf), `estado`, `validado`, `errores`, `imagen_url`, `metodo_pago`, `compartido`, `parte_usuario` |
+| `transaccion_items` | Artículos del ticket: `descripcion`, `cantidad`, `precio_unitario`, `subtotal_item` |
+| `presupuesto_mes` | Total del usuario por mes (`YYYY-MM`) |
+| `presupuesto_categoria` | Reparto del total por categoría |
 
-Integridad impuesta por la base: claves primarias y foráneas, `total > 0`, `estado` en (`confirmado`, `revision`),
-`fuente` en (`texto`, `foto`, `voz`), `telegram_user_id` único y Row Level Security activado.
+Vistas: `v_gastos`, `v_gasto_mensual_categoria`, `v_gasto_diario`, `v_presupuesto_mes`, `v_descuadres`.
+RLS está activado y solo la `service_role` (guardada en las credenciales de n8n) puede ejecutar las funciones.
 
-**Verificación de la migración:** 2 usuarios, 9 categorías, 23 transacciones y 7 ítems; suma de totales de **268,50**, igual que la hoja
-original, y porcentajes de presupuesto idénticos en `resumen_mensual`.
-
-## Configuración del webhook de Telegram
-
-Cada bot de Telegram admite **un solo webhook**, por lo que solo debe haber **un workflow publicado** por bot.
-
-1. Crear el bot con **@BotFather** (`/newbot`) y guardar el token. **El token no se sube al repositorio.**
-2. Exponer n8n local con ngrok usando un dominio estático:
-
-   ```bash
-   ngrok http --url=<TU-DOMINIO>.ngrok-free.dev 5678
-   ```
-
-3. Iniciar n8n indicando la URL pública para que genere bien los webhooks:
-
-   ```bash
-   docker run -d --name n8n -p 5678:5678 \
-     -v n8n_data:/home/node/.n8n \
-     -e WEBHOOK_URL=https://<TU-DOMINIO>.ngrok-free.dev/ \
-     -e GENERIC_TIMEZONE=America/Guayaquil \
-     -e TZ=America/Guayaquil \
-     docker.n8n.io/n8nio/n8n
-   ```
-
-4. En n8n crear la credencial de **Telegram** con el token del bot. El nodo `Telegram Trigger` registra el webhook solo:
-   - Modo prueba (`Execute workflow`): URL `…/webhook-test/<id>/webhook`.
-   - Modo producción (`Publish`): URL `…/webhook/<id>/webhook`.
-5. Para dejar los comandos en el menú del bot, enviar a @BotFather `/setcommands` con:
-
-   ```
-   help - Ver los comandos disponibles
-   report - Gastos de una fecha. Ej: /report 2026-11-27
-   register_spent - Registrar un gasto. Ej: /register_spent 5 almuerzo
-   history - Tus últimos 10 gastos
-   resumen - Resumen de los últimos 7 días
-   promedio - Tus promedios de gasto
-   ```
-
-6. Para reconectar Google (OAuth) hay que abrir n8n **por la dirección de ngrok**, no por `localhost`, o el callback devuelve *Unauthorized*.
+La primera migración desde Google Sheets (`migracion_supabase.sql`, `esquema.md` y los CSV de `origen_sheets/`) se conserva como historial.
 
 ## Cómo ejecutarlo
 
-1. Instalar **Docker Desktop** y descargar **ngrok**.
-2. Seguir la sección anterior para iniciar ngrok y n8n.
-3. En n8n: **Create workflow → ⋯ → Import from file** y cargar el JSON de [`workflows/`](workflows/).
-4. Reconectar las credenciales (Telegram, Gemini, Google Sheets o Supabase). Las credenciales no viajan en el JSON.
-5. Crear la base de datos: abrir el **SQL Editor** de Supabase, pegar [`database/migracion_supabase.sql`](database/migracion_supabase.sql) y ejecutar.
-6. Probar con **Execute workflow** y enviar un mensaje al bot. Publicar solo para la demostración.
+La guía completa está en [`docs/GUIA_PASO_A_PASO.md`](docs/GUIA_PASO_A_PASO.md). En resumen:
+
+1. **Telegram:** crear el bot con @BotFather (`/newbot`). Para el modo inline: `/setinline` y `/setinlinefeedback` → Enabled.
+2. **Supabase:** SQL Editor → ejecutar los 5 scripts de [`database/sql/`](database/sql/) en el orden de la tabla anterior.
+3. **n8n:** *Workflows → Import from file* → [`workflows/CIAP_final_supabase.json`](workflows/CIAP_final_supabase.json).
+4. **Credenciales en n8n:** *Telegram API* (token del bot), *Google Gemini API* y *Supabase API* (Host = Project URL, Service Role Secret = clave `service_role`). Asignarlas a los nodos marcados y, si se usa otro proyecto de Supabase, cambiar `winjzskdqdwupxovmksd` en las URLs de los 9 nodos HTTP.
+5. **Settings → Timezone** = `America/Guayaquil` → **Publish**. El *Telegram Trigger* registra el webhook solo.
+   - En n8n con Docker hace falta una URL HTTPS pública (ngrok o cloudflared) en `WEBHOOK_URL`.
+   - Un bot solo admite **un** webhook: solo debe haber un flujo publicado por bot.
 
 ## Alternativas a Gemini para imágenes y audio
 
-La tarea pide investigar opciones distintas de Gemini para convertir imágenes, audio y voz a texto.
-El análisis completo está en [`docs/alternativas_conversion.pdf`](docs/alternativas_conversion.pdf) (fuente LaTeX incluida).
+El análisis está en [`docs/alternativas_conversion.pdf`](docs/alternativas_conversion.pdf) (fuente LaTeX incluida).
 
 | Formato | Opción propuesta | Alternativas evaluadas |
 |---|---|---|
 | Imagen y PDF | **OCR.space** (OCR clásico por API) | Tesseract, Google Cloud Vision, Azure |
 | Voz y audio | **Groq con Whisper** | Vosk, Azure Speech, Google Speech-to-Text |
 
-Gemini se mantiene como ruta de respaldo y de comparación. Los límites gratuitos de cada servicio cambian: verificarlos antes de la entrega.
+Gemini se mantiene como ruta principal y de comparación.
 
 ## Pruebas
 
+El plan completo está en [`docs/plan_de_pruebas.md`](docs/plan_de_pruebas.md): una **prueba rápida de 10 minutos** (sección 0) y secciones de comandos, texto,
+validación, fotos, PDF, voz, consultas, presupuesto, varios usuarios, robustez, botones, modo inline y métricas de evaluación.
+
 | Mensaje | Resultado esperado |
 |---|---|
-| `/help` | Lista de comandos |
-| `/register_spent Almuerzo 5 en Frutanga` | `Registré $5 en Comida (Frutanga)` |
-| `Pagué 14 en Fybeca, subtotal 12.17 e iva 1.83` | Confirmado en Salud |
-| `Pagué 12 en Fybeca, subtotal 10 e iva 1` | A revisión: subtotal + iva no coincide con total |
-| `Compré algo 12` | Categoría Otros |
-| Nota de voz: «Gasté ocho dólares en el bus» | Registro en Transporte |
-| `/report 2026-11-27` | Reporte de esa fecha con total por categoría |
-| `/report 28/11/2026` | Aviso de formato de fecha inválido |
-
-La evaluación formal de 20 a 30 casos por formato está planificada en el documento de alternativas.
+| `almuerzo 6.50` | Gasto guardado en Comida con 3 botones debajo |
+| *Método de pago → Crédito* | El mismo mensaje muestra `Pago: Tarjeta de crédito` |
+| `tengo 15` → `comida 10, transporte 92` | No lo guarda: "te pasarías por $87.00" |
+| `Factura subtotal 10.00 iva 1.50 total 15.00` | ⚠️ En revisión con la diferencia |
+| `¿cuánto he gastado este mes?` → `¿y en comida?` | Totales correctos, usando la memoria |
+| `@Gestor_de_gastos_05_bot 12 pizza` → 50/50 | Guarda $6.00 como tu parte |
 
 ## Estado del proyecto
 
 | Entregable | Estado |
 |---|---|
-| Workflow integrado en n8n (ruteo, extracción, validación, guardado, `/help`, `/register_spent`, `/report`) | Implementado |
-| Lectura de voz, foto y PDF con Gemini | Implementado (la foto se está conectando a la validación y al guardado) |
-| Base relacional en Supabase con datos migrados y verificados | Implementado |
+| Registro por texto, voz, foto y PDF con validación de integridad | Implementado y probado |
+| Base de datos en Supabase (gastos, artículos, presupuestos, comprobantes en Storage) | Implementado |
+| `/report`, `/history`, `/resumen`, `/promedio`, `/grafico`, `/presupuesto` con QuickChart | Implementado y probado |
+| Consultas conversacionales con memoria | Implementado y probado |
+| Presupuesto mensual con límite y alertas | Implementado y probado |
+| Botones para corregir o deshacer un gasto | Implementado y probado |
+| Modo inline con gasto compartido 50/50 | Implementado (falta prueba en Telegram) |
 | Documento de alternativas a Gemini | Redactado |
-| Workflow escribiendo en Supabase en lugar de Google Sheets | En progreso |
-| `/history`, `/resumen`, `/promedio` | En progreso |
 | Alternativas a Gemini implementadas (OCR.space, Groq Whisper) | Pendiente |
-| Tabla `items` con validación de ítems contra subtotal en el flujo | Pendiente |
-| Consultas conversacionales con memoria | Pendiente |
-| Gráficos con QuickChart | Pendiente |
-| Evaluación de 20 a 30 casos | Pendiente |
-| Diapositivas y video de demostración | Pendiente |
+| Alertas de racha, resumen semanal, Mini App y exportar a Excel | Propuesto en [`docs/arquitectura_evolucion.md`](docs/arquitectura_evolucion.md) |
+| Evaluación de 20 a 30 casos · diapositivas y video | Pendiente |
 
 ## Estructura del repositorio
 
@@ -270,21 +223,26 @@ La evaluación formal de 20 a 30 casos por formato está planificada en el docum
 .
 ├── README.md
 ├── database/
-│   ├── migracion_supabase.sql      esquema, datos, vistas y seguridad
-│   ├── esquema.md                  diccionario de datos y verificación
+│   ├── sql/                        scripts actuales de Supabase (ejecutar en orden)
+│   ├── migracion_supabase.sql      primera migración desde Google Sheets (historial)
+│   ├── esquema.md                  diccionario de datos de esa primera versión
 │   └── origen_sheets/              CSV originales de Google Sheets
 ├── docs/
-│   ├── alternativas_conversion.pdf propuesta de alternativas a Gemini
-│   ├── alternativas_conversion.tex fuente LaTeX
-│   └── guia_copiloto_gastos.pdf    guía de implementación
+│   ├── RESUMEN.md                  resumen corto y cómo compartir
+│   ├── plan_de_pruebas.md          todas las pruebas con resultado esperado
+│   ├── arquitectura_evolucion.md   arquitectura y fases futuras
+│   ├── GUIA_PASO_A_PASO.md         instalación desde cero
+│   ├── alternativas_conversion.pdf propuesta de alternativas a Gemini (+ .tex)
+│   └── guia_copiloto_gastos.pdf    guía de implementación inicial
 └── workflows/
-    └── README.md                   cómo exportar y subir el JSON de n8n
+    ├── CIAP_final_supabase.json    flujo actual de n8n (v13)
+    └── README.md                   cómo exportar e importar
 ```
 
 ## Seguridad
 
-- **No se suben** tokens de Telegram, claves de Gemini, de Groq o de Supabase (`service_role`), ni contraseñas, ni el authtoken de ngrok.
-- Las credenciales viven solo en n8n; los JSON exportados llevan únicamente el nombre y el ID de cada credencial.
-- Antes de subir un workflow, comprobar que contenga `"pinData": {}` (sin datos de prueba).
-- Las tablas de Supabase tienen Row Level Security activado: el workflow debe usar la conexión directa de Postgres o la clave `service_role`, nunca expuesta.
-- Los archivos de `database/` incluyen datos de prueba (nombres e identificadores de Telegram del equipo). Si el repositorio es público, sustituirlos por datos ficticios.
+- **No se suben** tokens de Telegram, claves de Gemini o de Supabase (`service_role`) ni contraseñas. Las credenciales viven solo en n8n; el JSON lleva únicamente su nombre e ID.
+- El JSON del flujo se sube sin `pinData` (datos de prueba) y sin `webhookId`; n8n crea uno nuevo al importarlo.
+- Las funciones de Supabase que editan o borran un gasto verifican que pertenezca al usuario de Telegram que lo pide.
+- RLS activado en todas las tablas; el bucket `comprobantes` es privado.
+- No mostrar tokens ni claves en capturas, diapositivas o el video de la demostración.

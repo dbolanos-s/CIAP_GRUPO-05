@@ -1,0 +1,3368 @@
+{
+  "name": "Personal Expense Copilot - Grupo 5 (final)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ⚙️ LEER PRIMERO — configuración\n1. Supabase → SQL Editor, en este orden: `schema.sql`, `datos_iniciales.sql`, `actualizar_limite_presupuesto.sql`, `fase1_metodo_pago_racha.sql`, `fase2_botones_inline.sql` (carpeta `sql/`).\n2. Crea la credencial **Supabase API** (Host = Project URL, Service Role Secret = clave `service_role`; nunca la pegues en el código ni en capturas).\n3. Elige esa credencial en los 9 nodos HTTP de Supabase: *Cmd - Leer gastos*, *Consulta - Leer gastos*, *Leer estado*, *Subir comprobante*, *Guardar gasto*, *Guardar presupuesto*, *Botón - editar gasto*, *Botón - borrar gasto*, *Inline - guardar gasto*. Si usas otro proyecto, cambia `winjzskdqdwupxovmksd` en sus URLs.\n4. Asigna las credenciales de **Telegram** y **Gemini** (incluido *Gemini Chat Model*).\n5. @BotFather: `/setinline` y `/setinlinefeedback` → Enabled (modo inline).\n6. Settings → Timezone = `America/Guayaquil` → Guardar → **Publicar**.",
+        "height": 560,
+        "width": 704,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1152,
+        0
+      ],
+      "id": "08490a32-d5e6-437f-b2d9-565288709e89",
+      "name": "Nota - Configuración"
+    },
+    {
+      "parameters": {
+        "content": "## ① Entrada y ruteo\n**Telegram Trigger** recibe todo lo que llega al bot (webhook que n8n registra al publicar).\n**Tipo de update** separa: toque de **botón** → ⑩ · búsqueda **inline** y tarjeta elegida → ⑪ · **mensaje** normal → sigue aquí.\n**Ruteo por tipo de mensaje** decide el camino del mensaje: comando, /help, foto, imagen como archivo, PDF, nota de voz, audio, texto libre u otra cosa (sticker, video…).",
+        "height": 756,
+        "width": 724,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1152,
+        592
+      ],
+      "id": "78a33cbc-890d-4cf6-b612-cad0bda8a74d",
+      "name": "Nota - Entrada"
+    },
+    {
+      "parameters": {
+        "content": "## ② Comandos y reportes con QuickChart\n**Parsear comando** identifica /report, /history, /resumen, /promedio, /grafico o /presupuesto y valida el argumento (fecha AAAA-MM-DD, `semana` o AAAA-MM). **Si comando válido** separa los errores de formato.\n**Cmd - Leer gastos** pide a Supabase (`rpc/gastos_usuario`) los gastos del usuario y los presupuestos.\n**Procesar comando** (una función por comando) suma por día, categoría y mes y arma la URL de **QuickChart**: anillo con el total al centro, barras diarias o gastado vs presupuesto. /presupuesto muestra una barra ▰▱ por categoría.\n**Enviar gráfico** manda la imagen al chat y **Responder reporte** el detalle en texto.",
+        "height": 560,
+        "width": 1560,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        -240
+      ],
+      "id": "dab510fe-c71a-4467-90ae-8678b4610b7b",
+      "name": "Nota - Comandos"
+    },
+    {
+      "parameters": {
+        "content": "## /help y /start\nMuestra los comandos y ejemplos de uso.",
+        "height": 260,
+        "width": 300,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        336
+      ],
+      "id": "3af76a72-f569-4748-a495-9c02b6741f31",
+      "name": "Nota - Ayuda"
+    },
+    {
+      "parameters": {
+        "content": "## ③ Fotos y PDF — pipeline de visión\nSe descarga el archivo de Telegram (la foto en mayor resolución) y **Gemini** lo lee con un prompt pensado para tickets ecuatorianos **arrugados, inclinados o con poca luz**: busca TOTAL A PAGAR, SUBTOTAL, IVA 15 %, no inventa valores (usa null) y devuelve JSON con comercio, fecha, artículos, subtotal, IVA, total y legibilidad.",
+        "height": 516,
+        "width": 680,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        640
+      ],
+      "id": "f6d13914-3935-415c-8820-ed31cfc708ed",
+      "name": "Nota - Visión"
+    },
+    {
+      "parameters": {
+        "content": "## ④ Voz y texto\nLas notas de voz se transcriben con Gemini. Antes de interpretar el texto, **Leer estado** trae de Supabase el presupuesto del usuario y si el bot le está preguntando cómo repartirlo (así \"almuerzo 30\" se entiende como presupuesto y no como gasto).\n**Texto - extraer o clasificar** decide si es un **gasto** (\"Almuerzo $4.50\"), una **consulta** (\"¿cuánto gasté este mes?\") o un **presupuesto** (\"tengo $200 para este mes\").",
+        "height": 624,
+        "width": 1100,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        1200
+      ],
+      "id": "5850d47b-ca03-44c4-bbe6-51dc37d3d3ba",
+      "name": "Nota - Voz y texto"
+    },
+    {
+      "parameters": {
+        "content": "## ⑤ Interpretar y enrutar\n**Interpretar IA** une todas las partes de la respuesta de Gemini, quita ``` y texto extra y la convierte a JSON sin romper el flujo si viene mal.\nReglas fijas: \"tengo 15\" → presupuesto de $15 · \"reiniciar\" → borra el reparto.\nTambién prepara el texto de *Responder no entendido* (mensaje o ticket ilegible).\n**Ruta IA** envía a: registrar gasto · consulta · presupuesto · no entendido.",
+        "height": 420,
+        "width": 440,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        720
+      ],
+      "id": "beb48891-97fc-4826-b8f7-d62d8c9239f7",
+      "name": "Nota - Interpretar"
+    },
+    {
+      "parameters": {
+        "content": "## ⑥ Validación de integridad y guardado en Supabase\n**Validar gasto** comprueba: subtotal + IVA − descuento + propina = total, suma de artículos = subtotal, categoría válida, fecha real y no futura, comercio leído y buena legibilidad. Si algo falla se guarda con estado **revision** y el bot explica el motivo ⚠️.\nSi el gasto vino de una **foto o PDF**, **Subir comprobante** lo guarda en Supabase Storage (`comprobantes/<usuario>/`).\n**Guardar gasto** llama a `rpc/registrar_gasto` y **Armar respuesta** confirma qué se guardó y cuánto queda del presupuesto de la categoría y del mes.\n**Si gasto guardado** → **Responder gasto con botones** (Cambiar categoría · Método de pago · Deshacer, ver ⑩); si falló, **Responder gasto** envía el aviso sin botones.",
+        "height": 536,
+        "width": 2320,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2208,
+        400
+      ],
+      "id": "4c7285a0-edca-483e-9d9f-3a9432879771",
+      "name": "Nota - Registro"
+    },
+    {
+      "parameters": {
+        "content": "## ⑦ Consultas conversacionales con memoria\n**Consulta - Contexto** calcula en JavaScript los totales exactos (hoy, semana, mes, por día, por categoría y presupuestos) y se los pasa al **Agente consultas**.\n**Memoria conversacional** guarda los últimos 10 mensajes de cada chat, así entiende seguimientos como \"¿y cuánto de eso fue en comida?\".",
+        "height": 480,
+        "width": 1140,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2208,
+        1008
+      ],
+      "id": "e58c807e-5681-410e-b801-b6fe40d78506",
+      "name": "Nota - Consultas"
+    },
+    {
+      "parameters": {
+        "content": "## ⑧ No entendido\nMensaje sin monto, saludo o ticket ilegible: explica qué puede hacer el bot.",
+        "height": 364,
+        "width": 316,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        1712
+      ],
+      "id": "65826a3b-fcff-4bbb-8610-88e05b7c11a9",
+      "name": "Nota - No entendido"
+    },
+    {
+      "parameters": {
+        "content": "## Formato no soportado\nStickers, videos, ubicaciones, etc.",
+        "height": 312,
+        "width": 348,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        256,
+        1872
+      ],
+      "id": "52d65c12-f406-4c01-b81a-ea7480b6a4c0",
+      "name": "Nota - No soportado"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "*"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1104,
+        864
+      ],
+      "id": "e87c33ac-97ad-4909-bc34-d85fdbe271cd",
+      "name": "Telegram Trigger",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4288,
+        816
+      ],
+      "id": "bb7fdad7-515c-494f-a0d7-705bc4ce1c9b",
+      "name": "Responder gasto",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Identifica el comando (/report, /history, /resumen, /promedio, /grafico, /presupuesto) y valida su argumento\n\nfunction fechaDeHoy() {\n  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\n}\n\nconst texto = String($json.message.text || '').trim();\nconst hoy = fechaDeHoy();\n\n// \"/grafico@MiBot semana\" → comando \"grafico\", argumento \"semana\"\nlet comando = '';\nlet arg = '';\nconst partes = texto.match(/^\\/(\\w+)(@\\w+){0,1}\\s*([\\s\\S]*)$/);\nif (partes) {\n  comando = partes[1].toLowerCase();\n  arg = partes[3].trim();\n}\n\nlet valido = true;\nlet error = '';\nlet fecha = hoy;\nlet periodo = hoy.slice(0, 7);\n\nif (comando === 'report') {\n  const esFecha = /^\\d{4}-\\d{2}-\\d{2}$/.test(arg);\n  if (arg !== '' && !esFecha) {\n    valido = false;\n    error = 'Usa el formato: /report 2026-11-20 (o solo /report para hoy)';\n  } else if (esFecha) {\n    fecha = arg;\n  }\n}\n\nif (comando === 'grafico') {\n  const opcion = arg.toLowerCase();\n  if (opcion === '' || opcion === 'mes') {\n    periodo = hoy.slice(0, 7);\n  } else if (opcion === 'semana') {\n    periodo = 'semana';\n  } else if (/^\\d{4}-\\d{2}$/.test(opcion)) {\n    periodo = opcion;\n  } else {\n    valido = false;\n    error = 'Usa: /grafico, /grafico semana o /grafico 2026-11';\n  }\n}\n\nreturn [{\n  json: {\n    comando,\n    arg,\n    valido,\n    error,\n    fecha,\n    periodo,\n    hoy,\n    telegram_user_id: String($json.message.from.id).trim()\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        16
+      ],
+      "id": "b9b9bd2c-09a5-4a3b-bffe-0a598cf719b3",
+      "name": "Parsear comando"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calcula /report, /history, /resumen, /promedio, /grafico y /presupuesto con los datos de Supabase\n// y arma el gráfico con QuickChart\n\nconst MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];\nconst COLORES = ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7', '#9c755f'];\n\n// ---------- utilidades ----------\n\n// Convierte \"1.234,50\", \"1,234.50\" o 4.5 en número (0 si no se puede)\nfunction numero(valor) {\n  if (typeof valor === 'number') {\n    return valor;\n  }\n  let texto = String(valor || '').replace(/[^0-9,.-]/g, '');\n  if (texto.includes(',') && texto.includes('.')) {\n    if (texto.lastIndexOf(',') > texto.lastIndexOf('.')) {\n      texto = texto.replace(/\\./g, '').replace(',', '.');\n    } else {\n      texto = texto.replace(/,/g, '');\n    }\n  } else {\n    texto = texto.replace(',', '.');\n  }\n  return parseFloat(texto) || 0;\n}\n\n// Normaliza fechas que pueden llegar como 2026-12-10, 10/12/2026 o número de serie de hoja de cálculo\nfunction normalizarFecha(valor) {\n  if (typeof valor === 'number' && valor > 30000 && valor < 80000) {\n    return new Date(Math.round((valor - 25569) * 86400000)).toISOString().slice(0, 10);\n  }\n  const texto = String(valor || '').trim();\n  let partes = texto.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);\n  if (partes) {\n    return `${partes[1]}-${partes[2].padStart(2, '0')}-${partes[3].padStart(2, '0')}`;\n  }\n  partes = texto.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/);\n  if (partes) {\n    return `${partes[3]}-${partes[2].padStart(2, '0')}-${partes[1].padStart(2, '0')}`;\n  }\n  return texto;\n}\n\nfunction sumarDias(fecha, dias) {\n  const d = new Date(fecha + 'T12:00:00Z');\n  d.setUTCDate(d.getUTCDate() + dias);\n  return d.toISOString().slice(0, 10);\n}\n\nfunction redondear(valor) {\n  return Math.round(valor * 100) / 100;\n}\n\nfunction dinero(valor) {\n  return '$' + valor.toFixed(2);\n}\n\nfunction porcentaje(parte, total) {\n  if (!total) {\n    return 0;\n  }\n  return Math.round(parte * 100 / total);\n}\n\nfunction textoGastos(cantidad) {\n  if (cantidad === 1) {\n    return '1 gasto';\n  }\n  return cantidad + ' gastos';\n}\n\nfunction nombreDelMes(mes) {\n  const indice = Number(String(mes).slice(5, 7)) - 1;\n  const nombre = MESES[indice] || mes;\n  return nombre + ' ' + String(mes).slice(0, 4);\n}\n\n// Barra de 10 segmentos para un porcentaje (100 % o más = llena)\nfunction barra(valorPorcentaje) {\n  const llenos = Math.max(0, Math.min(10, Math.round(valorPorcentaje / 10)));\n  return '▰'.repeat(llenos) + '▱'.repeat(10 - llenos);\n}\n\nfunction urlGrafico(configuracion, ancho, alto) {\n  return 'https://quickchart.io/chart?w=' + ancho + '&h=' + alto + '&bkg=white&f=png&c=' +\n    encodeURIComponent(JSON.stringify(configuracion));\n}\n\n// ---------- datos ----------\n\n// Respuesta de rpc/gastos_usuario: { gastos: [...], categorias: [...], presupuesto_total }\nfunction datosDeSupabase(nodo) {\n  let json = {};\n  const item = $(nodo).first();\n  if (item && item.json) {\n    json = item.json;\n  }\n  let gastos = [];\n  if (Array.isArray(json.gastos)) {\n    gastos = json.gastos;\n  }\n  let categorias = [];\n  if (Array.isArray(json.categorias)) {\n    categorias = json.categorias;\n  }\n  let presupuestoTotal = null;\n  if (json.presupuesto_total !== null && json.presupuesto_total !== undefined) {\n    presupuestoTotal = numero(json.presupuesto_total);\n  }\n  return { gastos, categorias, presupuestoTotal };\n}\n\nfunction tieneTotal(fila) {\n  return fila && fila.total !== undefined && fila.total !== null && fila.total !== '';\n}\n\nfunction limpiarGasto(fila) {\n  return {\n    id: numero(fila.id),\n    fecha: normalizarFecha(fila.fecha),\n    total: numero(fila.total),\n    categoria: fila.categoria || 'Otros',\n    comercio: fila.comercio || '',\n    descripcion: fila.descripcion || '',\n    estado: fila.estado || ''\n  };\n}\n\nfunction sumaDe(lista) {\n  return lista.reduce(function (suma, gasto) { return suma + gasto.total; }, 0);\n}\n\n// [[categoría, total], ...] ordenado de mayor a menor\nfunction totalesPorCategoria(lista) {\n  const totales = {};\n  for (const gasto of lista) {\n    totales[gasto.categoria] = (totales[gasto.categoria] || 0) + gasto.total;\n  }\n  return Object.entries(totales).sort(function (a, b) { return b[1] - a[1]; });\n}\n\nfunction lineasPorCategoria(lista) {\n  const total = sumaDe(lista);\n  return totalesPorCategoria(lista)\n    .map(function (fila) { return `• ${fila[0]}: ${dinero(fila[1])} (${porcentaje(fila[1], total)}%)`; })\n    .join('\\n');\n}\n\n// Gráfico de anillo con el total en el centro\nfunction graficoAnillo(lista, titulo) {\n  const filas = totalesPorCategoria(lista);\n  const total = redondear(sumaDe(lista));\n  return urlGrafico({\n    type: 'doughnut',\n    data: {\n      labels: filas.map(function (f) { return f[0]; }),\n      datasets: [{ data: filas.map(function (f) { return redondear(f[1]); }), backgroundColor: COLORES }]\n    },\n    options: {\n      title: { display: true, text: titulo },\n      legend: { position: 'right' },\n      cutoutPercentage: 60,\n      plugins: {\n        datalabels: { color: '#fff' },\n        doughnutlabel: { labels: [{ text: '$' + total.toFixed(2), font: { size: 22 } }, { text: 'total' }] }\n      }\n    }\n  }, 600, 400);\n}\n\nfunction ordenarRecientes(a, b) {\n  const porFecha = b.fecha.localeCompare(a.fecha);\n  if (porFecha !== 0) {\n    return porFecha;\n  }\n  return b.id - a.id;\n}\n\n// ---------- comandos ----------\n\nfunction comandoReport(gastos, fecha) {\n  const delDia = gastos.filter(function (g) { return g.fecha === fecha; });\n  if (delDia.length === 0) {\n    return { mensaje: `No tienes gastos registrados el ${fecha}.` };\n  }\n  return {\n    mensaje: `📅 Reporte del ${fecha}\\n\\n${lineasPorCategoria(delDia)}\\n\\nTotal: ${dinero(sumaDe(delDia))} (${textoGastos(delDia.length)})`,\n    chart_url: graficoAnillo(delDia, `Gastos del ${fecha}`),\n    caption: `Gastos por categoría — ${fecha}`\n  };\n}\n\nfunction comandoHistory(gastos) {\n  const recientes = [...gastos].sort(ordenarRecientes).slice(0, 10);\n  if (recientes.length === 0) {\n    return { mensaje: 'Aún no tienes gastos registrados.' };\n  }\n  const lineas = recientes.map(function (g) {\n    let marca = '•';\n    if (g.estado === 'revision') {\n      marca = '⚠️';\n    }\n    let linea = `${marca} ${g.fecha} · ${dinero(g.total)} · ${g.categoria}`;\n    if (g.comercio) {\n      linea += ' · ' + g.comercio;\n    }\n    return linea;\n  });\n  let mensaje = `🧾 Tus últimos gastos (${recientes.length})\\n\\n` + lineas.join('\\n');\n  const hayEnRevision = recientes.some(function (g) { return g.estado === 'revision'; });\n  if (hayEnRevision) {\n    mensaje += '\\n\\n⚠️ = registro en revisión (descuadre o lectura dudosa)';\n  }\n  return { mensaje };\n}\n\nfunction comandoResumen(gastos, hoy) {\n  const dias = [];\n  for (let i = 6; i >= 0; i--) {\n    dias.push(sumarDias(hoy, -i));\n  }\n  const semana = gastos.filter(function (g) { return g.fecha >= dias[0] && g.fecha <= hoy; });\n  if (semana.length === 0) {\n    return { mensaje: 'No tienes gastos en los últimos 7 días.' };\n  }\n  const total = sumaDe(semana);\n  const porDia = dias.map(function (dia) {\n    return redondear(sumaDe(semana.filter(function (g) { return g.fecha === dia; })));\n  });\n  return {\n    mensaje: `📊 Resumen ${dias[0]} → ${hoy}\\n\\n${lineasPorCategoria(semana)}\\n\\nTotal: ${dinero(total)} (${textoGastos(semana.length)})\\nPromedio diario: ${dinero(total / 7)}`,\n    chart_url: urlGrafico({\n      type: 'bar',\n      data: {\n        labels: dias.map(function (d) { return d.slice(5); }),\n        datasets: [{ label: 'USD', data: porDia, backgroundColor: '#4e79a7' }]\n      },\n      options: {\n        title: { display: true, text: 'Gasto diario — últimos 7 días' },\n        legend: { display: false },\n        scales: { yAxes: [{ ticks: { beginAtZero: true } }] }\n      }\n    }, 600, 400),\n    caption: 'Gasto diario — últimos 7 días'\n  };\n}\n\nfunction comandoPromedio(gastos, hoy) {\n  const mes = hoy.slice(0, 7);\n  const delMes = gastos.filter(function (g) { return g.fecha.startsWith(mes); });\n  const diaActual = Number(hoy.slice(8, 10));\n  const diasEnMes = new Date(Date.UTC(Number(hoy.slice(0, 4)), Number(hoy.slice(5, 7)), 0)).getUTCDate();\n  const total = sumaDe(delMes);\n\n  let promedioPorCompra = 0;\n  if (delMes.length > 0) {\n    promedioPorCompra = total / delMes.length;\n  }\n\n  let mensaje = `📐 Promedios de ${mes}\\n\\n` +\n    `• Gastado: ${dinero(total)} en ${textoGastos(delMes.length)}\\n` +\n    `• Promedio diario: ${dinero(total / diaActual)}\\n` +\n    `• Gasto promedio por compra: ${dinero(promedioPorCompra)}\\n` +\n    `• Proyección a fin de mes: ${dinero(total / diaActual * diasEnMes)}`;\n\n  // Promedio de los meses anteriores\n  const totalesMesesAnteriores = {};\n  for (const g of gastos) {\n    const mesDelGasto = g.fecha.slice(0, 7);\n    if (/^\\d{4}-\\d{2}$/.test(mesDelGasto) && mesDelGasto < mes) {\n      totalesMesesAnteriores[mesDelGasto] = (totalesMesesAnteriores[mesDelGasto] || 0) + g.total;\n    }\n  }\n  const anteriores = Object.values(totalesMesesAnteriores);\n  if (anteriores.length > 0) {\n    const suma = anteriores.reduce(function (a, b) { return a + b; }, 0);\n    mensaje += `\\n\\nPromedio mensual de meses anteriores (${anteriores.length}): ${dinero(suma / anteriores.length)}`;\n  }\n\n  if (delMes.length > 0) {\n    const lineas = totalesPorCategoria(delMes).map(function (fila) {\n      const cantidad = delMes.filter(function (g) { return g.categoria === fila[0]; }).length;\n      return `• ${fila[0]}: ${dinero(fila[1])} (${textoGastos(cantidad)}, prom. ${dinero(fila[1] / cantidad)})`;\n    });\n    mensaje += '\\n\\nPor categoría este mes:\\n' + lineas.join('\\n');\n  }\n  return { mensaje };\n}\n\nfunction comandoGrafico(gastos, hoy, periodo) {\n  let seleccion;\n  let titulo;\n  if (periodo === 'semana') {\n    const desde = sumarDias(hoy, -6);\n    seleccion = gastos.filter(function (g) { return g.fecha >= desde && g.fecha <= hoy; });\n    titulo = `Gastos ${desde} → ${hoy}`;\n  } else {\n    seleccion = gastos.filter(function (g) { return g.fecha.startsWith(periodo); });\n    titulo = `Gastos de ${periodo}`;\n  }\n  if (seleccion.length === 0) {\n    return { mensaje: 'No tienes gastos en ese periodo.' };\n  }\n  return {\n    mensaje: `${titulo}\\n\\n${lineasPorCategoria(seleccion)}\\n\\nTotal: ${dinero(sumaDe(seleccion))} (${textoGastos(seleccion.length)})`,\n    chart_url: graficoAnillo(seleccion, titulo),\n    caption: titulo\n  };\n}\n\nfunction lineaQuedan(gastado, presupuesto) {\n  if (gastado > presupuesto) {\n    return 'te pasaste por ' + dinero(gastado - presupuesto);\n  }\n  return 'quedan ' + dinero(presupuesto - gastado);\n}\n\nfunction colorDeFila(fila) {\n  if (!fila.presupuesto || fila.porcentaje >= 100) {\n    return '#e15759'; // rojo: sin presupuesto o excedido\n  }\n  if (fila.porcentaje >= 80) {\n    return '#edc948'; // amarillo: cerca del límite\n  }\n  return '#59a14f'; // verde\n}\n\nfunction comandoPresupuesto(gastos, bd, hoy) {\n  const mes = hoy.slice(0, 7);\n  const delMes = gastos.filter(function (g) { return g.fecha.startsWith(mes); });\n\n  const filas = bd.categorias\n    .map(function (c) {\n      const gastado = redondear(sumaDe(delMes.filter(function (g) { return g.categoria === c.nombre; })));\n      const presupuesto = numero(c.presupuesto_mensual);\n      let pct = 0;\n      if (presupuesto) {\n        pct = Math.round(gastado * 100 / presupuesto);\n      } else if (gastado > 0) {\n        pct = 999;\n      }\n      return { categoria: c.nombre, gastado: gastado, presupuesto: presupuesto, porcentaje: pct };\n    })\n    .filter(function (f) { return f.presupuesto > 0 || f.gastado > 0; });\n\n  const presupuestoTotal = bd.presupuestoTotal;\n  if (presupuestoTotal === null) {\n    let mensaje = `Aún no tienes presupuesto para ${nombreDelMes(mes)}.\\n\\n` +\n      'Escríbeme cuánto tienes, por ejemplo: \"Tengo $200 para este mes\", y te pregunto cómo repartirlo.';\n    if (delMes.length > 0) {\n      mensaje += `\\n\\nEste mes llevas gastado ${dinero(sumaDe(delMes))}.`;\n    }\n    return { mensaje };\n  }\n\n  const totalGastado = sumaDe(delMes);\n  const totalAsignado = filas.reduce(function (suma, f) { return suma + f.presupuesto; }, 0);\n  const pctTotal = porcentaje(totalGastado, presupuestoTotal);\n\n  const bloques = filas.map(function (f) {\n    if (!f.presupuesto) {\n      return `${f.categoria}\\ngastado ${dinero(f.gastado)} (sin presupuesto)`;\n    }\n    let estado = 'quedan ' + dinero(f.presupuesto - f.gastado);\n    if (f.porcentaje >= 100) {\n      estado = 'te pasaste por ' + dinero(f.gastado - f.presupuesto);\n    }\n    return `${f.categoria}\\n${barra(f.porcentaje)} ${f.porcentaje}%\\n${dinero(f.gastado)} de ${dinero(f.presupuesto)} · ${estado}`;\n  });\n\n  let mensaje = `Presupuesto de ${nombreDelMes(mes)}\\n${barra(pctTotal)} ${pctTotal}%\\n` +\n    `${dinero(totalGastado)} de ${dinero(presupuestoTotal)} · ${lineaQuedan(totalGastado, presupuestoTotal)}\\n\\n` +\n    bloques.join('\\n\\n');\n\n  if (presupuestoTotal - totalAsignado > 0.004) {\n    mensaje += `\\n\\nSin repartir: ${dinero(presupuestoTotal - totalAsignado)}`;\n  }\n  const excedidas = filas\n    .filter(function (f) { return f.presupuesto && f.porcentaje >= 100; })\n    .map(function (f) { return f.categoria; });\n  if (excedidas.length > 0) {\n    mensaje += `\\n\\nTe pasaste en: ${excedidas.join(', ')}.`;\n  }\n  mensaje += '\\n\\nPara cambiarlo:\\n   comida 10\\n   súmale 2 a transporte';\n\n  const resultado = { mensaje };\n  if (filas.length > 0) {\n    const titulo = `Gastado vs presupuesto — ${nombreDelMes(mes)}`;\n    resultado.chart_url = urlGrafico({\n      type: 'horizontalBar',\n      data: {\n        labels: filas.map(function (f) { return f.categoria; }),\n        datasets: [\n          { label: 'Gastado', data: filas.map(function (f) { return f.gastado; }), backgroundColor: filas.map(colorDeFila) },\n          { label: 'Presupuesto', data: filas.map(function (f) { return f.presupuesto; }), backgroundColor: 'rgba(0,0,0,0.15)' }\n        ]\n      },\n      options: { title: { display: true, text: titulo }, scales: { xAxes: [{ ticks: { beginAtZero: true } }] } }\n    }, 700, 450);\n    resultado.caption = titulo;\n  }\n  return resultado;\n}\n\n// ---------- ejecución ----------\n\nconst peticion = $('Parsear comando').first().json;\nconst hoy = peticion.hoy;\nconst bd = datosDeSupabase('Cmd - Leer gastos');\nconst gastos = bd.gastos.filter(tieneTotal).map(limpiarGasto);\n\nif (gastos.length === 0 && peticion.comando !== 'presupuesto') {\n  return [{\n    json: {\n      mensaje: 'Aún no tienes gastos registrados. Envíame uno, por ejemplo: \"Almuerzo $4.50\" o una foto de tu ticket.',\n      chart_url: '',\n      caption: ''\n    }\n  }];\n}\n\nlet resultado;\nswitch (peticion.comando) {\n  case 'report':\n    resultado = comandoReport(gastos, peticion.fecha);\n    break;\n  case 'history':\n    resultado = comandoHistory(gastos);\n    break;\n  case 'resumen':\n    resultado = comandoResumen(gastos, hoy);\n    break;\n  case 'promedio':\n    resultado = comandoPromedio(gastos, hoy);\n    break;\n  case 'grafico':\n    resultado = comandoGrafico(gastos, hoy, peticion.periodo);\n    break;\n  case 'presupuesto':\n    resultado = comandoPresupuesto(gastos, bd, hoy);\n    break;\n  default:\n    resultado = { mensaje: 'Comando no reconocido. Usa /help' };\n}\n\nreturn [{\n  json: {\n    mensaje: resultado.mensaje,\n    chart_url: resultado.chart_url || '',\n    caption: resultado.caption || ''\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        -64
+      ],
+      "id": "9ad109de-6bf7-4bf8-8403-b75b2c136a77",
+      "name": "Procesar comando"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lee el JSON que devolvió Gemini (texto, voz, foto o PDF) y decide la ruta: gasto, consulta, presupuesto u otro\n\nconst MENSAJE_NO_ENTENDI = 'No entendí 🤔 Puedes registrar un gasto (\"Almuerzo $4.50\"), enviarme la foto del ticket o preguntarme \"¿cuánto gasté este mes?\". Usa /help para ver los comandos.';\nconst MENSAJE_SIN_TOTAL = 'No pude leer un total en ese comprobante 😕 Intenta con una foto más nítida, de frente, con buena luz y el ticket estirado.';\n\n// Gemini a veces divide su respuesta en varias partes: hay que unirlas todas\nfunction textoDeGemini(respuesta) {\n  if (respuesta.content && Array.isArray(respuesta.content.parts)) {\n    let unido = '';\n    for (const parte of respuesta.content.parts) {\n      if (parte && parte.text) {\n        unido += parte.text;\n      }\n    }\n    if (unido) {\n      return unido;\n    }\n  }\n  return String(respuesta.text || respuesta.output || '');\n}\n\n// Extrae el primer objeto JSON del texto (Gemini a veces lo envuelve en ```json ... ```)\nfunction leerJson(texto) {\n  const limpio = texto.replace(/```json|```/gi, '').trim();\n  const bloque = limpio.match(/\\{[\\s\\S]*\\}/);\n  try {\n    if (bloque) {\n      return JSON.parse(bloque[0]);\n    }\n    return JSON.parse(limpio);\n  } catch (e) {\n    return null;\n  }\n}\n\n// El texto que escribió el usuario (no existe si mandó foto o PDF)\nfunction textoDelUsuario() {\n  try {\n    return String($('Texto - con estado').first().json.entrada || '');\n  } catch (e) {\n    return '';\n  }\n}\n\n// Reglas fijas para frases de presupuesto que el modelo a veces no reconoce (\"tengo 15\", \"reiniciar\")\nfunction reglaDePresupuesto(texto) {\n  const t = texto.trim().toLowerCase();\n  // {0,1} = la parte entre paréntesis puede aparecer una vez o ninguna\n  const patronTotal = /^(tengo|cuento con|dispongo de|mi presupuesto( es| ser[aá]){0,1}( de){0,1}|presupuesto( de){0,1})\\s*\\${0,1}\\s*(\\d+([.,]\\d{1,2}){0,1})\\s*(\\$|d[oó]lares|usd){0,1}(\\s+(para|en|al|este|el|por)\\b.*){0,1}$/;\n  const total = t.match(patronTotal);\n  if (total) {\n    return { intencion: 'presupuesto', total: parseFloat(total[5].replace(',', '.')), asignaciones: [] };\n  }\n  if (/^(reiniciar|reinicia|empezar de cero|borrar (el |mi ){0,1}reparto)$/.test(t)) {\n    return { intencion: 'presupuesto', reiniciar: true, asignaciones: [] };\n  }\n  return null;\n}\n\nfunction tipoDeRuta(intencion, esArchivo) {\n  if (intencion === 'registrar_gasto') {\n    return 'gasto';\n  }\n  if (intencion === 'consulta') {\n    return 'consulta';\n  }\n  if (intencion === 'presupuesto' && !esArchivo) {\n    return 'presupuesto';\n  }\n  return 'otro';\n}\n\nconst tg = $('Telegram Trigger').first().json.message;\nconst esArchivo = Boolean(tg.photo || tg.document);\nconst raw = textoDeGemini($input.first().json);\nlet datos = leerJson(raw);\n\nif (!esArchivo) {\n  const regla = reglaDePresupuesto(textoDelUsuario());\n  if (regla) {\n    datos = regla;\n  }\n}\n\n// Texto para el nodo \"Responder no entendido\"\nlet textoNoEntendido = MENSAJE_NO_ENTENDI;\nif (esArchivo) {\n  textoNoEntendido = MENSAJE_SIN_TOTAL;\n}\n\nif (!datos) {\n  return [{ json: { tipo: 'error', esArchivo, raw, texto_no_entendido: textoNoEntendido } }];\n}\n\nconst tipo = tipoDeRuta(String(datos.intencion || '').toLowerCase(), esArchivo);\nconst pregunta = datos.pregunta || tg.text || tg.caption || '';\n\nreturn [{ json: { tipo, esArchivo, datos, pregunta, texto_no_entendido: textoNoEntendido } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        912
+      ],
+      "id": "4bf13348-7a93-462e-81c4-b543f6344b31",
+      "name": "Interpretar IA"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2ee1e84b-af84-4331-9d8d-d2efde251b1a",
+                    "leftValue": "={{ $json.tipo }}",
+                    "rightValue": "gasto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gasto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7505f996-c2a2-4990-bfe5-dadedabbbcc3",
+                    "leftValue": "={{ $json.tipo }}",
+                    "rightValue": "consulta",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "consulta"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b0d86287-4c50-465c-85fe-0dcea6cfc2bf",
+                    "leftValue": "={{ $json.tipo }}",
+                    "rightValue": "presupuesto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "presupuesto"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1632,
+        880
+      ],
+      "id": "3aa4ff5f-5f7d-477c-afa6-c55cc787d103",
+      "name": "Ruta IA"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.texto_no_entendido }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2576,
+        1856
+      ],
+      "id": "38469128-d042-4f38-8f4a-c8db41f9b4b4",
+      "name": "Responder no entendido",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepara los totales ya calculados para que el agente de consultas responda con precisión\n\nconst DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];\n\nfunction fechaDeHoy() {\n  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\n}\n\n// Convierte \"1.234,50\", \"1,234.50\" o 4.5 en número (0 si no se puede)\nfunction numero(valor) {\n  if (typeof valor === 'number') {\n    return valor;\n  }\n  let texto = String(valor || '').replace(/[^0-9,.-]/g, '');\n  if (texto.includes(',') && texto.includes('.')) {\n    if (texto.lastIndexOf(',') > texto.lastIndexOf('.')) {\n      texto = texto.replace(/\\./g, '').replace(',', '.');\n    } else {\n      texto = texto.replace(/,/g, '');\n    }\n  } else {\n    texto = texto.replace(',', '.');\n  }\n  return parseFloat(texto) || 0;\n}\n\n// Normaliza fechas que pueden llegar como 2026-12-10, 10/12/2026 o número de serie de hoja de cálculo\nfunction normalizarFecha(valor) {\n  if (typeof valor === 'number' && valor > 30000 && valor < 80000) {\n    return new Date(Math.round((valor - 25569) * 86400000)).toISOString().slice(0, 10);\n  }\n  const texto = String(valor || '').trim();\n  let partes = texto.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);\n  if (partes) {\n    return `${partes[1]}-${partes[2].padStart(2, '0')}-${partes[3].padStart(2, '0')}`;\n  }\n  partes = texto.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/);\n  if (partes) {\n    return `${partes[3]}-${partes[2].padStart(2, '0')}-${partes[1].padStart(2, '0')}`;\n  }\n  return texto;\n}\n\nfunction sumarDias(fecha, dias) {\n  const d = new Date(fecha + 'T12:00:00Z');\n  d.setUTCDate(d.getUTCDate() + dias);\n  return d.toISOString().slice(0, 10);\n}\n\nfunction redondear(valor) {\n  return Math.round(valor * 100) / 100;\n}\n\n// Respuesta de rpc/gastos_usuario: { gastos: [...], categorias: [...], presupuesto_total }\nfunction datosDeSupabase(nodo) {\n  let json = {};\n  const item = $(nodo).first();\n  if (item && item.json) {\n    json = item.json;\n  }\n  let gastos = [];\n  if (Array.isArray(json.gastos)) {\n    gastos = json.gastos;\n  }\n  let categorias = [];\n  if (Array.isArray(json.categorias)) {\n    categorias = json.categorias;\n  }\n  let presupuestoTotal = null;\n  if (json.presupuesto_total !== null && json.presupuesto_total !== undefined) {\n    presupuestoTotal = numero(json.presupuesto_total);\n  }\n  return { gastos, categorias, presupuestoTotal };\n}\n\nfunction tieneTotal(fila) {\n  return fila && fila.total !== undefined && fila.total !== null && fila.total !== '';\n}\n\nfunction limpiarGasto(fila) {\n  return {\n    id: numero(fila.id),\n    fecha: normalizarFecha(fila.fecha),\n    total: numero(fila.total),\n    categoria: fila.categoria || 'Otros',\n    comercio: fila.comercio || '',\n    descripcion: fila.descripcion || '',\n    estado: fila.estado || ''\n  };\n}\n\n// Total, cantidad y total por categoría de una lista de gastos\nfunction resumir(lista) {\n  const resumen = { total: 0, cantidad: 0, por_categoria: {} };\n  for (const gasto of lista) {\n    resumen.total += gasto.total;\n    resumen.cantidad += 1;\n    const previo = resumen.por_categoria[gasto.categoria] || 0;\n    resumen.por_categoria[gasto.categoria] = redondear(previo + gasto.total);\n  }\n  resumen.total = redondear(resumen.total);\n  return resumen;\n}\n\nfunction sumaDe(lista) {\n  return lista.reduce(function (suma, gasto) { return suma + gasto.total; }, 0);\n}\n\nconst mensaje = $('Telegram Trigger').first().json.message;\nconst pregunta = $('Interpretar IA').first().json.pregunta || mensaje.text || '';\nconst hoy = fechaDeHoy();\nconst mesActual = hoy.slice(0, 7);\n\nconst bd = datosDeSupabase('Consulta - Leer gastos');\nconst gastos = bd.gastos.filter(tieneTotal).map(limpiarGasto);\n\nfunction entre(desde, hasta) {\n  return gastos.filter(function (g) { return g.fecha >= desde && g.fecha <= hasta; });\n}\nfunction delMes(mes) {\n  return gastos.filter(function (g) { return g.fecha.startsWith(mes); });\n}\n\nconst diaSemana = new Date(hoy + 'T12:00:00Z').getUTCDay();\nconst lunes = sumarDias(hoy, -((diaSemana + 6) % 7));\n\n// Totales por mes\nconst porMes = {};\nconst meses = [...new Set(gastos.map(function (g) { return g.fecha.slice(0, 7); }))].sort();\nfor (const mes of meses) {\n  porMes[mes] = resumir(delMes(mes));\n}\n\n// Totales por día de los últimos 31 días\nconst porDia = {};\nconst desde31 = sumarDias(hoy, -30);\nconst dias = [...new Set(gastos.filter(function (g) { return g.fecha >= desde31; }).map(function (g) { return g.fecha; }))].sort();\nfor (const dia of dias) {\n  porDia[dia] = resumir(entre(dia, dia));\n}\n\n// Presupuesto personal por categoría en el mes actual\nconst presupuestos = {};\nfor (const c of bd.categorias) {\n  const presupuesto = numero(c.presupuesto_mensual);\n  if (!presupuesto) {\n    continue; // categoría sin presupuesto personal\n  }\n  const gastado = redondear(sumaDe(delMes(mesActual).filter(function (g) { return g.categoria === c.nombre; })));\n  presupuestos[c.nombre] = {\n    tipo: c.tipo,\n    presupuesto: presupuesto,\n    gastado: gastado,\n    disponible: redondear(presupuesto - gastado),\n    porcentaje: Math.round(gastado * 100 / presupuesto)\n  };\n}\n\nlet presupuestoTotalMes = 'no configurado';\nif (bd.presupuestoTotal !== null) {\n  presupuestoTotalMes = { presupuesto: bd.presupuestoTotal, gastado: redondear(sumaDe(delMes(mesActual))) };\n}\n\nconst ultimosGastos = [...gastos]\n  .sort(function (a, b) {\n    const porFecha = b.fecha.localeCompare(a.fecha);\n    if (porFecha !== 0) {\n      return porFecha;\n    }\n    return b.id - a.id;\n  })\n  .slice(0, 15)\n  .map(function (g) {\n    return { fecha: g.fecha, total: g.total, categoria: g.categoria, comercio: g.comercio, descripcion: g.descripcion };\n  });\n\nconst lunesPasado = sumarDias(lunes, -7);\nconst domingoPasado = sumarDias(lunes, -1);\n\nconst contexto = {\n  presupuesto_total_mes: presupuestoTotalMes,\n  presupuestos_mes_actual: presupuestos,\n  hoy: hoy,\n  dia_semana: DIAS[diaSemana],\n  mes_actual: mesActual,\n  hoy_total: resumir(entre(hoy, hoy)),\n  esta_semana: Object.assign({ desde: lunes, hasta: hoy }, resumir(entre(lunes, hoy))),\n  semana_pasada: Object.assign({ desde: lunesPasado, hasta: domingoPasado }, resumir(entre(lunesPasado, domingoPasado))),\n  ultimos_7_dias: resumir(entre(sumarDias(hoy, -6), hoy)),\n  por_mes: porMes,\n  por_dia_ultimos_31: porDia,\n  ultimos_gastos: ultimosGastos,\n  total_registros: gastos.length\n};\n\nreturn [{ json: { pregunta, contexto: JSON.stringify(contexto) } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        1152
+      ],
+      "id": "a2c97b8f-9dac-4522-85b9-2f0e4244c2f9",
+      "name": "Consulta - Contexto"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.pregunta }}",
+        "options": {
+          "systemMessage": "=Eres el copiloto financiero personal del usuario en Telegram (Ecuador, moneda USD).\nResponde en español, breve y claro (máximo 6 líneas), con montos en formato $0.00. No uses Markdown.\n\nReglas:\n- Usa EXCLUSIVAMENTE los datos JSON de abajo; nunca inventes cifras.\n- Los totales ya están calculados (por día, semana, mes y categoría): úsalos tal cual en vez de sumar a mano.\n- Usa el historial de la conversación para entender preguntas de seguimiento. Ej.: si antes preguntó \"¿cuánto he gastado este mes?\" y ahora \"¿y cuánto de eso fue en comida?\", responde con por_mes[mes_actual].por_categoria.Comida.\n- \"Este mes\" = por_mes[mes_actual]. \"Esta semana\" = esta_semana (empieza el lunes). Para rangos de hasta 31 días usa por_dia_ultimos_31.\n- Para preguntas de presupuesto (\"¿cuánto me queda en comida?\") usa presupuestos_mes_actual (disponible = presupuesto - gastado). Avisa si una categoría pasó el 100 %.\n- El presupuesto lo define el propio usuario. Si presupuesto_total_mes es \"no configurado\" o la categoría no aparece en presupuestos_mes_actual, dile que aún no lo tiene y que puede escribir \"Tengo $200 para este mes\" o \"comida 80\".\n- Si un dato no está disponible, dilo y sugiere un comando: /report, /resumen, /grafico, /history, /promedio o /presupuesto.\n- Si total_registros es 0, invita a registrar el primer gasto (ej. \"Almuerzo $4.50\" o una foto del ticket).\n\nDATOS DEL USUARIO (JSON):\n{{ $json.contexto }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        2720,
+        1152
+      ],
+      "id": "8c839697-ce21-4b53-a77f-ad8c07c2a6e0",
+      "name": "Agente consultas",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2656,
+        1360
+      ],
+      "id": "d1fcb9b4-92b4-4c00-a2f8-2b12ee281be9",
+      "name": "Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1i22sKOsAFV3Tvcg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ 'chat_' + $('Telegram Trigger').first().json.message.chat.id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2832,
+        1360
+      ],
+      "id": "6840e6d9-ea42-4423-81b3-61d0df84e005",
+      "name": "Memoria conversacional"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3056,
+        1152
+      ],
+      "id": "a561c9ba-6fee-4f02-8dee-e5f2ddc40e92",
+      "name": "Responder consulta",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/gastos_usuario",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_telegram_user_id: $json.telegram_user_id }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        -64
+      ],
+      "id": "cb93e189-bd14-40dc-b94a-bfa8e5e725d6",
+      "name": "Cmd - Leer gastos",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/gastos_usuario",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_telegram_user_id: String($('Telegram Trigger').first().json.message.from.id) }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2256,
+        1152
+      ],
+      "id": "7438f730-0d87-4dca-8417-28422e77010e",
+      "name": "Consulta - Leer gastos",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/registrar_gasto",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p: $json.p }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3600,
+        736
+      ],
+      "id": "8d4d9d5e-81fa-49cf-b0b5-15fd623234f5",
+      "name": "Guardar gasto (Supabase)",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Arma el paquete que recibe la función registrar_gasto de Supabase\n\n// De dónde vino el gasto: voz, foto, pdf o texto\nfunction fuenteDelMensaje(mensaje) {\n  if (mensaje.voice || mensaje.audio) {\n    return 'voz';\n  }\n  if (mensaje.photo) {\n    return 'foto';\n  }\n  if (mensaje.document) {\n    if (mensaje.document.mime_type === 'application/pdf') {\n      return 'pdf';\n    }\n    return 'foto';\n  }\n  return 'texto';\n}\n\n// Ruta del comprobante en Supabase Storage (comprobantes/...), si se subió\nfunction rutaEnStorage() {\n  try {\n    const subida = $('Subir comprobante (Storage)').first().json;\n    if (subida) {\n      return subida.Key || subida.key || '';\n    }\n  } catch (e) {\n    // no había comprobante en este mensaje\n  }\n  return '';\n}\n\n// Si no se subió a Storage, guardamos el file_id de Telegram como respaldo\nfunction respaldoDeTelegram(mensaje) {\n  if (mensaje.photo) {\n    const fotoMasGrande = mensaje.photo[mensaje.photo.length - 1];\n    return 'tg:' + fotoMasGrande.file_id;\n  }\n  if (mensaje.document) {\n    return 'tg:' + mensaje.document.file_id;\n  }\n  return '';\n}\n\nconst gasto = $('Validar gasto').first().json;\nconst mensaje = $('Telegram Trigger').first().json.message;\nconst usuario = mensaje.from || {};\n\nlet imagenUrl = rutaEnStorage();\nif (!imagenUrl) {\n  imagenUrl = respaldoDeTelegram(mensaje);\n}\n\nconst nombre = [usuario.first_name, usuario.last_name].filter(Boolean).join(' ') || 'Sin nombre';\n\nreturn [{\n  json: {\n    p: {\n      telegram_user_id: String(usuario.id),\n      nombre: nombre,\n      username: usuario.username || '',\n      fecha: gasto.fecha,\n      comercio: gasto.comercio,\n      descripcion: gasto.descripcion,\n      categoria: gasto.categoria,\n      subtotal: gasto.subtotal,\n      iva: gasto.iva,\n      total: gasto.total,\n      fuente: fuenteDelMensaje(mensaje),\n      estado: gasto.estado,\n      validado: gasto.validado,\n      errores: gasto.errores,\n      imagen_url: imagenUrl,\n      items: gasto.items\n    }\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3376,
+        736
+      ],
+      "id": "d9ac09fc-9aff-4be9-863d-a3e94ad6e30f",
+      "name": "Preparar registro"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "462dbbe6-b7ed-4a7f-9c27-043b3e917875",
+                    "leftValue": "={{ $json.message.text || '' }}",
+                    "rightValue": "^/(report|history|resumen|promedio|grafico|presupuesto)\\b",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "comandos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4a996b99-9953-416a-9013-56d6325275ba",
+                    "leftValue": "={{ $json.message.text || '' }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "e63cece3-4916-42ba-a952-84bcff083116",
+                    "leftValue": "={{ $json.message.text || '' }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "0082ff94-c660-41a3-99e7-e7b1ac1bd497",
+                    "leftValue": "={{ $json.message.text || '' }}",
+                    "rightValue": "/register_spent",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "registrar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b55775eb-5012-4916-a054-b45bdab4d723",
+                    "leftValue": "={{ $json.message.photo }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "foto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f216ba93-2d68-4911-ba81-06e69569a998",
+                    "leftValue": "={{ ($json.message.document || {}).mime_type || '' }}",
+                    "rightValue": "image/",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "imagen_archivo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8da1213a-04e7-4062-ac28-a33c112dc1a3",
+                    "leftValue": "={{ ($json.message.document || {}).mime_type || '' }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "94b315bd-8a67-4c0f-b93b-c61a45ee22fc",
+                    "leftValue": "={{ $json.message.voice }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voz"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a7d25916-cba8-4c10-90e3-14ea695e82f7",
+                    "leftValue": "={{ $json.message.audio }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio_mp3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "d1c3d7a8-964a-43e5-b55c-6c01187ae17d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "texto"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -624,
+        832
+      ],
+      "id": "b9cf5380-b873-4957-a32a-4ece009dd220",
+      "name": "Ruteo por tipo de mensaje"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "Solo puedo procesar mensajes de texto, fotos de tickets, PDF y notas de voz 😊",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        2000
+      ],
+      "id": "51a82160-4ec9-408b-bf13-8bacbfd54709",
+      "name": "Responder formato no soportado",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "¡Hola! Soy tu copiloto de gastos 💸\n\nRegistrar un gasto:\n• Escríbelo normal: \"Almuerzo $4.50\" o \"taxi 3,50 ayer\"\n• Envía la foto o el PDF de tu ticket/factura\n• Envía una nota de voz\n• /register_spent 5 almuerzo\n\nDespués de guardar:\n• Usa los botones para cambiar la categoría, el método de pago o deshacer\n• Desde cualquier chat: @Gestor_de_gastos_05_bot 12 pizza (también 50/50)\n\nTu presupuesto:\n• \"Tengo $200 para este mes\" → te pregunto cómo repartirlo (nunca me paso de ese total)\n• \"comida 80, transporte 40\" · \"súmale 10 a salud\" · \"sugerido\" · \"listo\" · \"reiniciar\"\n\nCategorías:\n• Comida: almuerzos, supermercado, cafetería, delivery\n• Transporte: taxi, bus, gasolina, parqueo\n• Servicios: luz, agua, internet, celular\n• Salud: farmacia, consultas, exámenes\n• Educación: matrícula, libros, cursos, copias\n• Entretenimiento: cine, salidas, streaming, juegos\n• Hogar: arriendo, limpieza, muebles, reparaciones\n• Compras: ropa, tecnología, regalos\n• Otros: lo que no encaje en las demás\n\nConsultar:\n• Pregúntame: \"¿Cuánto he gastado este mes?\" y luego \"¿y cuánto de eso fue en comida?\"\n• /report [AAAA-MM-DD] — gastos de un día (con gráfico)\n• /resumen — últimos 7 días (con gráfico de barras)\n• /grafico [semana | AAAA-MM] — gráfico de anillo por categoría\n• /history — tus últimos 10 gastos\n• /promedio — promedios y proyección del mes\n• /presupuesto — cómo vas con tu presupuesto (con gráfico)",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        464
+      ],
+      "id": "0cface77-bf26-42e5-a731-ddbd794c60f9",
+      "name": "Responder ayuda",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.error }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        112
+      ],
+      "id": "ed8a07f0-6a7d-4f02-8119-60359445a91e",
+      "name": "Responder error de comando",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "047f6e74-71e9-475c-9998-f92f3ace2b71",
+              "name": "=entrada",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        288,
+        1680
+      ],
+      "id": "fcd7fcb8-33ba-47a3-a4ed-e950bb493370",
+      "name": "Texto - entrada"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "abd6c384-68fe-42da-9d02-f07f8df8207b",
+              "name": "entrada",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        736,
+        1344
+      ],
+      "id": "bc62ecc6-5e8d-43fe-9ac6-9995e2cbd503",
+      "name": "Voz - transcripción"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "69c3897c-3098-4bf5-ab3c-faf1c8eee00d",
+              "name": "entrada",
+              "value": "={{ $json.message.text.replace('/register_spent', '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        288,
+        1520
+      ],
+      "id": "cb9efff5-6927-46d3-a145-edd50805d97c",
+      "name": "/register_spent - entrada"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ (($json.message.photo || []).slice(-1)[0] || $json.message.document).file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        832
+      ],
+      "id": "7042cbfa-1f7f-4553-bb48-e8121953c6c2",
+      "name": "Foto - descargar",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ ($json.message.voice || $json.message.audio).file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        1344
+      ],
+      "id": "2e4cfb88-a95f-4a29-b64b-5b59ae89b381",
+      "name": "Voz - descargar",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        1008
+      ],
+      "id": "77e9ab76-c589-4dcb-b15d-154f7e5c926c",
+      "name": "PDF - descargar",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Gemini 3 Flash Preview"
+        },
+        "text": "Eres un experto en lectura de comprobantes de compra de Ecuador (tickets, facturas, notas de venta). La imagen puede estar arrugada, doblada, inclinada, con sombras, reflejos, baja iluminación o algo desenfocada: léela con cuidado, usa la alineación de columnas y palabras clave (TOTAL, TOTAL A PAGAR, VALOR TOTAL, SUBTOTAL, SUBTOTAL 15%, SUBTOTAL 0%, SUBTOTAL SIN IMPUESTOS, IVA 15%, DESCUENTO, PROPINA, SERVICIO) para reconstruir cada número. NO inventes valores: si algo no es legible usa null.\n\nResponde SOLO con JSON válido, sin markdown ni explicaciones, con este formato exacto:\n{\"intencion\":\"registrar_gasto\",\"comercio\":\"\",\"descripcion\":\"\",\"categoria\":\"\",\"fecha\":\"YYYY-MM-DD\",\"items\":[{\"descripcion\":\"\",\"cantidad\":1,\"precio_unitario\":0,\"importe\":0}],\"subtotal\":null,\"iva\":null,\"descuento\":null,\"propina\":null,\"total\":0,\"legibilidad\":\"alta\"}\n\nReglas:\n- comercio: nombre comercial del establecimiento (no el RUC ni la razón social si hay nombre comercial).\n- descripcion: resumen corto de lo comprado (máx. 60 caracteres).\n- categoria: SOLO una de: Comida, Transporte, Servicios, Salud, Educación, Entretenimiento, Hogar, Compras, Otros.\n- fecha: en Ecuador las fechas se escriben día/mes/año; conviértela a YYYY-MM-DD. null si no se ve.\n- items: cada línea de artículo con cantidad, precio_unitario e importe (= cantidad x precio unitario, el total de la línea). [] si no se distinguen.\n- subtotal: base imponible antes de IVA (si hay SUBTOTAL 15% y SUBTOTAL 0%, súmalos). descuento solo si aparece impreso aparte.\n- total: el TOTAL A PAGAR final. Todos los montos como número con punto decimal (3,50 -> 3.50).\n- legibilidad: \"alta\", \"media\" o \"baja\" según qué tan seguro estás de los números.\n- Si la imagen NO es un comprobante o el total no se puede leer, responde {\"intencion\":\"otro\"}.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        832
+      ],
+      "id": "1afde57e-9505-46a8-8ca0-0278cf3d00c1",
+      "name": "Foto - leer ticket (visión)",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1i22sKOsAFV3Tvcg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Gemini 3 Flash Preview"
+        },
+        "text": "Eres un experto en lectura de comprobantes de compra de Ecuador (tickets, facturas, notas de venta). La imagen puede estar arrugada, doblada, inclinada, con sombras, reflejos, baja iluminación o algo desenfocada: léela con cuidado, usa la alineación de columnas y palabras clave (TOTAL, TOTAL A PAGAR, VALOR TOTAL, SUBTOTAL, SUBTOTAL 15%, SUBTOTAL 0%, SUBTOTAL SIN IMPUESTOS, IVA 15%, DESCUENTO, PROPINA, SERVICIO) para reconstruir cada número. NO inventes valores: si algo no es legible usa null.\n\nResponde SOLO con JSON válido, sin markdown ni explicaciones, con este formato exacto:\n{\"intencion\":\"registrar_gasto\",\"comercio\":\"\",\"descripcion\":\"\",\"categoria\":\"\",\"fecha\":\"YYYY-MM-DD\",\"items\":[{\"descripcion\":\"\",\"cantidad\":1,\"precio_unitario\":0,\"importe\":0}],\"subtotal\":null,\"iva\":null,\"descuento\":null,\"propina\":null,\"total\":0,\"legibilidad\":\"alta\"}\n\nReglas:\n- comercio: nombre comercial del establecimiento (no el RUC ni la razón social si hay nombre comercial).\n- descripcion: resumen corto de lo comprado (máx. 60 caracteres).\n- categoria: SOLO una de: Comida, Transporte, Servicios, Salud, Educación, Entretenimiento, Hogar, Compras, Otros.\n- fecha: en Ecuador las fechas se escriben día/mes/año; conviértela a YYYY-MM-DD. null si no se ve.\n- items: cada línea de artículo con cantidad, precio_unitario e importe (= cantidad x precio unitario, el total de la línea). [] si no se distinguen.\n- subtotal: base imponible antes de IVA (si hay SUBTOTAL 15% y SUBTOTAL 0%, súmalos). descuento solo si aparece impreso aparte.\n- total: el TOTAL A PAGAR final. Todos los montos como número con punto decimal (3,50 -> 3.50).\n- legibilidad: \"alta\", \"media\" o \"baja\" según qué tan seguro estás de los números.\n- Si la imagen NO es un comprobante o el total no se puede leer, responde {\"intencion\":\"otro\"}.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        1008
+      ],
+      "id": "5635b698-a1a6-49ba-a81b-ae0aa1cbcc5c",
+      "name": "PDF - leer factura",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1i22sKOsAFV3Tvcg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Gemini 3 Flash Preview"
+        },
+        "text": "Transcribe este audio en español. Devuelve solo la transcripción, sin comentarios.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        1344
+      ],
+      "id": "9ceafbd8-85c9-4ddc-b8c3-200a59ded972",
+      "name": "Voz - transcribir",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1i22sKOsAFV3Tvcg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 2.5 Flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.entrada }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "systemMessage": "=Eres el intérprete de un bot de gastos personales (Ecuador, moneda USD). Analiza el mensaje del usuario y responde SOLO con JSON válido, sin texto adicional ni ```.\n\n1) Si el mensaje REGISTRA un gasto (ej. \"Almuerzo $4.50\", \"pagué 20 de luz\", \"taxi 3,50 ayer\"):\n{\"intencion\":\"registrar_gasto\",\"comercio\":\"\",\"descripcion\":\"\",\"categoria\":\"\",\"fecha\":null,\"items\":[],\"subtotal\":null,\"iva\":null,\"descuento\":null,\"propina\":null,\"total\":0}\n\n2) Si el mensaje es una PREGUNTA o CONSULTA sobre sus gastos, saldo, totales, promedios, categorías o periodos (ej. \"¿Cuánto he gastado este mes?\", \"¿y cuánto de eso fue en comida?\", \"¿en qué gasto más?\", \"¿y la semana pasada?\", \"¿cuánto me queda de presupuesto en comida?\"), incluso si es una pregunta corta de seguimiento:\n{\"intencion\":\"consulta\",\"pregunta\":\"<copia literal del mensaje>\"}\n\n3) Si el mensaje DEFINE o AJUSTA su PRESUPUESTO (ej. \"tengo $200 para este mes\", \"tengo 15\", \"cuento con 50\", \"mi presupuesto es 300\", \"comida 80, transporte 40\" mientras reparte, \"presupuesto de salud 50\", \"súmale 10 a transporte\", \"quítale 5 a comida\", \"sugerido\", \"listo\", \"reiniciar\"):\n{\"intencion\":\"presupuesto\",\"mes\":null,\"total\":null,\"asignaciones\":[{\"categoria\":\"Comida\",\"monto\":80,\"operacion\":\"fijar\"}],\"sugerido\":false,\"terminar\":false,\"reiniciar\":false}\n- total = dinero total disponible del mes si lo dice (\"tengo 15\" = total 15, aunque no diga \"para este mes\"); si no, null.\n- asignaciones: categoría (de la lista) + monto. operacion \"fijar\" para un monto nuevo; \"sumar\" para aumentar (monto positivo) o disminuir (monto NEGATIVO).\n- Varios conceptos de la misma categoría (\"almuerzo 30, cena 20\") se suman en una sola asignación de Comida con 50.\n- sugerido = true si pide que el bot reparta lo que falta. terminar = true si dice que ya terminó (\"listo\", \"así está bien\"). reiniciar = true si pide borrar el reparto y empezar de cero (\"reiniciar\", \"borra mi reparto\").\n- mes = \"YYYY-MM\" solo si habla de otro mes (ej. \"para enero\"); si no, null.\n- Preguntas sobre el presupuesto (\"¿cuánto me queda en comida?\") son CONSULTA, no presupuesto.\n\n4) Cualquier otra cosa (saludos, mensajes sin monto, temas ajenos):\n{\"intencion\":\"otro\",\"pregunta\":\"<copia literal del mensaje>\"}\n\nReglas para registrar_gasto:\n- categoria SOLO una de: Comida (almuerzos, supermercado, cafetería, delivery), Transporte (taxi, bus, gasolina, parqueo), Servicios (luz, agua, internet, celular), Salud (farmacia, consultas, exámenes), Educación (matrícula, libros, cursos, copias), Entretenimiento (cine, salidas, streaming, juegos), Hogar (arriendo, limpieza, muebles, reparaciones), Compras (ropa, tecnología, regalos), Otros (lo que no encaje). Usa estas mismas categorías también en las asignaciones de presupuesto (\"almuerzo\" = Comida, \"pasajes\" = Transporte).\n- total = monto pagado en dólares, número con punto decimal (no la cantidad de unidades). \"3,50\" = 3.50.\n- comercio = nombre del establecimiento si se menciona; si no, \"\".\n- descripcion = qué se compró, breve.\n- fecha en formato YYYY-MM-DD. Hoy es {{ $now.setZone('America/Guayaquil').toFormat('yyyy-MM-dd (cccc)') }}; interpreta \"ayer\", \"el lunes\", etc. respecto a hoy. null si no se menciona.\n- Si el texto viene de una nota de voz que describe un ticket: total = TOTAL A PAGAR y subtotal/iva/descuento/propina solo si se mencionan.\n- Si no hay un monto claro, usa \"intencion\":\"otro\".\n\nCONTEXTO DEL USUARIO:\n{{ $json.contexto_presupuesto }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        1600
+      ],
+      "id": "b7adf4f1-9b52-42a3-9567-f8e8e6acb2a7",
+      "name": "Texto - extraer o clasificar",
+      "retryOnFail": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1i22sKOsAFV3Tvcg",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2781fbd6-4412-4149-879b-77a60d4d329c",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        432,
+        16
+      ],
+      "id": "3f77ff42-2eed-4d07-9ffa-29016e8da335",
+      "name": "Si comando válido"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validaciones de integridad: categoría, fecha, total, subtotal + IVA = total y suma de artículos\n\nconst CATEGORIAS = ['Comida', 'Transporte', 'Servicios', 'Salud', 'Educación', 'Entretenimiento', 'Hogar', 'Compras', 'Otros'];\nconst TOLERANCIA = 0.02; // diferencia de redondeo permitida, en dólares\n\nfunction fechaDeHoy() {\n  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\n}\n\n// Convierte \"4,50\", \"$4.50\" o 4.5 en número; devuelve null si no hay número\nfunction numeroONulo(valor) {\n  if (valor === null || valor === undefined || valor === '') {\n    return null;\n  }\n  if (typeof valor === 'number') {\n    return valor;\n  }\n  const numero = parseFloat(String(valor).replace(',', '.').replace(/[^0-9.-]/g, ''));\n  if (Number.isFinite(numero)) {\n    return numero;\n  }\n  return null;\n}\n\n// Igual que numeroONulo, pero usa un valor por defecto cuando no hay número\nfunction numeroOPorDefecto(valor, porDefecto) {\n  const numero = numeroONulo(valor);\n  if (numero === null) {\n    return porDefecto;\n  }\n  return numero;\n}\n\nfunction redondear(valor) {\n  return Math.round(valor * 100) / 100;\n}\n\nfunction dinero(valor) {\n  return '$' + valor.toFixed(2);\n}\n\nfunction esFechaValida(fecha) {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(fecha)) {\n    return false;\n  }\n  const d = new Date(fecha + 'T12:00:00Z');\n  if (isNaN(d)) {\n    return false;\n  }\n  return d.toISOString().slice(0, 10) === fecha;\n}\n\nconst datos = $json.datos;\nconst mensaje = $('Telegram Trigger').first().json.message;\nconst esArchivo = Boolean(mensaje.photo || mensaje.document);\nconst hoy = fechaDeHoy();\n\nconst total = numeroOPorDefecto(datos.total, 0);\nlet subtotal = numeroONulo(datos.subtotal);\nlet iva = numeroONulo(datos.iva);\nconst descuento = numeroOPorDefecto(datos.descuento, 0);\nconst propina = numeroOPorDefecto(datos.propina, 0);\nlet fecha = datos.fecha || hoy;\nconst categoria = datos.categoria || '';\nconst comercio = String(datos.comercio || '').trim();\nconst descripcion = String(datos.descripcion || '').trim();\n\nlet items = [];\nif (Array.isArray(datos.items)) {\n  items = datos.items.filter(function (item) { return item && numeroONulo(item.importe) !== null; });\n}\n\nconst errores = [];\n\nif (!comercio && esArchivo) {\n  errores.push('no se leyó el comercio');\n}\nif (!(total > 0)) {\n  errores.push('total inválido');\n}\nif (!CATEGORIAS.includes(categoria)) {\n  errores.push(`categoría \"${categoria}\" fuera de lista (se guardó como Otros)`);\n}\nif (!esFechaValida(fecha)) {\n  errores.push(`fecha inválida (${fecha}), se usó la de hoy`);\n  fecha = hoy;\n} else if (fecha > hoy) {\n  errores.push(`fecha futura (${fecha})`);\n}\n\n// 1) subtotal + IVA - descuento + propina debe ser igual al total (solo si ambos están impresos)\nif (subtotal !== null && iva !== null) {\n  const esperado = subtotal + iva - descuento + propina;\n  if (Math.abs(esperado - total) > TOLERANCIA) {\n    let detalle = `subtotal ${dinero(subtotal)} + IVA ${dinero(iva)}`;\n    if (descuento) {\n      detalle += ' - desc. ' + dinero(descuento);\n    }\n    if (propina) {\n      detalle += ' + propina ' + dinero(propina);\n    }\n    errores.push(`${detalle} = ${dinero(esperado)}, pero el total dice ${dinero(total)}`);\n  }\n}\n\n// 2) La suma de los artículos debe cuadrar con el subtotal (o con el total si no hay subtotal)\nlet sumaItems = null;\nif (items.length > 0) {\n  sumaItems = redondear(items.reduce(function (suma, item) { return suma + numeroONulo(item.importe); }, 0));\n\n  let base = total;\n  if (subtotal !== null) {\n    base = subtotal;\n  } else if (iva !== null) {\n    base = total - iva;\n  }\n  const tolerancia = Math.max(TOLERANCIA, items.length * 0.01);\n  const cuadra = [base, base + descuento, total].some(function (valor) { return Math.abs(sumaItems - valor) <= tolerancia; });\n  if (!cuadra) {\n    errores.push(`la suma de ${items.length} artículos es ${dinero(sumaItems)} y no coincide con el subtotal ${dinero(base)}`);\n  }\n}\n\n// 3) Lectura dudosa del modelo de visión\nif (String(datos.legibilidad || '').toLowerCase() === 'baja') {\n  errores.push('el comprobante tenía baja legibilidad, verifica los montos');\n}\n\n// Completar valores faltantes para guardar\nif (subtotal === null) {\n  if (iva !== null) {\n    subtotal = redondear(total - iva);\n  } else {\n    subtotal = total;\n  }\n}\nif (iva === null) {\n  iva = redondear(Math.max(0, total - subtotal));\n}\n\nconst sinErrores = errores.length === 0;\nlet categoriaFinal = 'Otros';\nif (CATEGORIAS.includes(categoria)) {\n  categoriaFinal = categoria;\n}\nconst registrable = total > 0;\n\n// Mensaje de respaldo (se usa cuando el gasto no se puede registrar)\nlet detalle = `${dinero(total)} en ${categoriaFinal}`;\nif (comercio) {\n  detalle += ' (' + comercio + ')';\n}\ndetalle += ' — ' + fecha;\n\nlet respuesta;\nif (!registrable) {\n  respuesta = '❌ No pude registrar el gasto: no encontré un total válido. Envíalo de nuevo indicando el monto (ej. \"Almuerzo $4.50\").';\n} else if (sinErrores) {\n  respuesta = `✅ Registré ${detalle}`;\n  if (items.length > 0) {\n    respuesta += `\\n🧾 ${items.length} artículos, subtotal ${dinero(subtotal)} + IVA ${dinero(iva)}: cuadra con el total.`;\n  }\n} else {\n  const lista = errores.map(function (e) { return '• ' + e; }).join('\\n');\n  respuesta = `⚠️ Registré ${detalle}, pero quedó EN REVISIÓN:\\n${lista}\\n\\nRevisa el comprobante y corrígelo en Supabase si hace falta.`;\n}\n\nconst itemsLimpios = items.map(function (item) {\n  const cantidad = numeroONulo(item.cantidad) || 1;\n  const importe = redondear(numeroONulo(item.importe));\n  return {\n    descripcion: String(item.descripcion || '').slice(0, 200),\n    cantidad: cantidad,\n    precio_unitario: numeroOPorDefecto(item.precio_unitario, redondear(importe / cantidad)),\n    importe: importe\n  };\n});\n\nlet estado = 'revision';\nif (sinErrores) {\n  estado = 'confirmado';\n}\n\nreturn [{\n  json: {\n    fecha,\n    comercio,\n    descripcion,\n    categoria: categoriaFinal,\n    subtotal: redondear(subtotal),\n    iva: redondear(iva),\n    total: redondear(total),\n    items_suma: sumaItems,\n    items_count: items.length,\n    items: itemsLimpios,\n    registrable,\n    estado,\n    validado: sinErrores,\n    errores: errores.join('; '),\n    respuesta\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2256,
+        736
+      ],
+      "id": "1d84b7d7-26b5-4072-a5ba-e1667bd42523",
+      "name": "Validar gasto"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2566a937-7dc5-4e25-a449-7f596266fe28",
+              "leftValue": "={{ $json.registrable }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2480,
+        736
+      ],
+      "id": "f9268d8c-500d-4b05-8dbc-686d51f87b56",
+      "name": "Si tiene total válido"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed0fbc17-1f1d-4411-9bbd-4425ed7b2227",
+              "leftValue": "={{ $json.chart_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1088,
+        -64
+      ],
+      "id": "d8c2ca27-3989-4237-859f-53ef42c7c066",
+      "name": "Si tiene gráfico"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "file": "={{ $json.chart_url }}",
+        "additionalFields": {
+          "caption": "={{ $json.caption }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        -80
+      ],
+      "id": "fdee327b-44f4-4803-b53b-cd83fafcd9bd",
+      "name": "Enviar gráfico",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $('Procesar comando').first().json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1520,
+        96
+      ],
+      "id": "74f4cbf8-c72d-49c1-9d01-800ae733a6f1",
+      "name": "Responder reporte",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## ⑨ Presupuesto personal (conversación)\nEl usuario dice cuánto tiene (\"tengo 200\") y el bot pregunta cómo repartirlo: \"comida 80, transporte 40\", \"súmale 10 a salud\", \"sugerido\", \"listo\" o \"reiniciar\".\nEl total es un **límite**: si el reparto lo supera, `rpc/configurar_presupuesto` no lo guarda y el bot dice cuánto queda disponible.\n**Guardar presupuesto** usa las tablas `presupuesto_mes` y `presupuesto_categoria`; el reparto queda abierto 30 min.",
+        "height": 480,
+        "width": 980,
+        "color": 5
+      },
+      "id": "48659dda-f028-432f-ad7e-4b90c3222fab",
+      "name": "Nota - Presupuesto",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3408,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1151bc0-2602-4238-90be-583f567b0c0c",
+              "leftValue": "={{ !!($('Telegram Trigger').first().json.message.photo || $('Telegram Trigger').first().json.message.document) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1e5b86e-80a0-49ec-8866-601006e3a3f1",
+      "name": "Si tiene comprobante",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2704,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Toma la foto o el PDF que se descargó de Telegram y arma la ruta donde se guardará en Storage\n\n// Busca el archivo descargado en el camino que se ejecutó (foto o PDF)\nfunction archivoDescargado() {\n  const nodos = ['Foto - descargar', 'PDF - descargar'];\n  for (const nodo of nodos) {\n    try {\n      const item = $(nodo).first();\n      if (item && item.binary && item.binary.data) {\n        return item.binary.data;\n      }\n    } catch (e) {\n      // ese camino no se ejecutó\n    }\n  }\n  return null;\n}\n\nfunction tipoDeArchivo(archivo, mensaje) {\n  if (archivo.mimeType) {\n    return archivo.mimeType;\n  }\n  if (mensaje.document && mensaje.document.mime_type) {\n    return mensaje.document.mime_type;\n  }\n  return 'image/jpeg';\n}\n\nconst mensaje = $('Telegram Trigger').first().json.message;\nconst gasto = $('Validar gasto').first().json;\nconst archivo = archivoDescargado();\n\nif (!archivo) {\n  return [{ json: { ruta: '', mime: '' } }];\n}\n\nconst mime = tipoDeArchivo(archivo, mensaje);\nlet extension = (archivo.fileExtension || mime.split('/')[1] || 'jpg').toLowerCase();\nif (extension === 'jpeg') {\n  extension = 'jpg';\n}\n\n// Carpeta por usuario: comprobantes/<telegram_user_id>/<fecha>_<id del mensaje>.<extension>\nconst ruta = `${mensaje.from.id}/${gasto.fecha}_${mensaje.message_id}.${extension}`;\n\nreturn [{ json: { ruta, mime }, binary: { data: archivo } }];\n"
+      },
+      "id": "a3c41b89-3b83-4662-a061-063c38160aa9",
+      "name": "Recuperar archivo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2928,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://winjzskdqdwupxovmksd.supabase.co/storage/v1/object/comprobantes/' + $json.ruta }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-upsert",
+              "value": "true"
+            },
+            {
+              "name": "Content-Type",
+              "value": "={{ $json.mime }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "441876d1-215a-44a4-a174-15e2fe1d44fa",
+      "name": "Subir comprobante (Storage)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3152,
+        576
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Arma el mensaje que confirma qué se guardó y cómo va el presupuesto de esa categoría\n\nconst MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];\nconst DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];\n\nfunction dinero(valor) {\n  return '$' + Number(valor).toFixed(2);\n}\n\nfunction fechaDeHoy() {\n  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\n}\n\n// \"hoy, jueves 10 de diciembre\" o \"lunes 3 de noviembre de 2025\"\nfunction fechaEnPalabras(fecha, hoy) {\n  const d = new Date(fecha + 'T12:00:00Z');\n  let texto = `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;\n  if (fecha.slice(0, 4) !== hoy.slice(0, 4)) {\n    texto += ' de ' + fecha.slice(0, 4);\n  }\n  if (fecha === hoy) {\n    return 'hoy, ' + texto;\n  }\n  return texto;\n}\n\nfunction rutaDelComprobante() {\n  try {\n    return $('Preparar registro').first().json.p.imagen_url || '';\n  } catch (e) {\n    return '';\n  }\n}\n\nfunction lineasPresupuestoCategoria(gasto, respuesta, nombreMes) {\n  const presupuesto = Number(respuesta.presupuesto) || 0;\n  if (presupuesto <= 0) {\n    return [];\n  }\n  const gastado = Number(respuesta.gastado_mes) || 0;\n  const pct = Math.round(gastado * 100 / presupuesto);\n  const lineas = ['', `Presupuesto de ${gasto.categoria} en ${nombreMes}: ${dinero(gastado)} de ${dinero(presupuesto)} (${pct}%).`];\n  if (pct >= 100) {\n    lineas.push(`Te pasaste por ${dinero(gastado - presupuesto)}.`);\n  } else if (pct >= 80) {\n    lineas.push(`Atención: te quedan solo ${dinero(presupuesto - gastado)}.`);\n  } else {\n    lineas.push(`Te quedan ${dinero(presupuesto - gastado)}.`);\n  }\n  return lineas;\n}\n\nfunction lineasPresupuestoTotal(gasto, respuesta, nombreMes) {\n  const tienePresupuestoCategoria = (Number(respuesta.presupuesto) || 0) > 0;\n  let presupuestoTotal = null;\n  if (respuesta.presupuesto_total !== null && respuesta.presupuesto_total !== undefined) {\n    presupuestoTotal = Number(respuesta.presupuesto_total);\n  }\n  if (!presupuestoTotal) {\n    return ['', `Aún no tienes presupuesto para ${nombreMes}. Escríbeme, por ejemplo: \"Tengo $200 para este mes\".`];\n  }\n\n  const gastadoTotal = Number(respuesta.gastado_total_mes) || 0;\n  let estado = 'Te quedan ' + dinero(presupuestoTotal - gastadoTotal);\n  if (gastadoTotal > presupuestoTotal) {\n    estado = 'Te pasaste por ' + dinero(gastadoTotal - presupuestoTotal);\n  }\n  const lineaTotal = `Total de ${nombreMes}: ${dinero(gastadoTotal)} de ${dinero(presupuestoTotal)}. ${estado}.`;\n\n  if (tienePresupuestoCategoria) {\n    return ['\\n' + lineaTotal];\n  }\n  return ['', `${gasto.categoria} no tiene presupuesto asignado este mes.`, lineaTotal];\n}\n\nconst gasto = $('Validar gasto').first().json;\nif (!gasto.registrable) {\n  return [{ json: { texto: gasto.respuesta } }];\n}\n\nconst respuesta = $json; // respuesta de rpc/registrar_gasto\nif (!respuesta.id) {\n  return [{ json: { texto: '❌ No pude guardar el gasto en la base de datos. Intenta de nuevo en un momento.' } }];\n}\n\nconst hoy = fechaDeHoy();\nconst comprobante = rutaDelComprobante();\nconst nombreMes = MESES[Number(String(respuesta.mes).slice(5, 7)) - 1] || respuesta.mes;\n\nconst lineas = [];\nif (gasto.validado) {\n  lineas.push('✅ Gasto guardado');\n} else {\n  lineas.push('⚠️ Gasto guardado, pero quedó en revisión');\n}\nlineas.push('');\n\nlet lineaPrincipal = `${gasto.categoria}: ${dinero(gasto.total)}`;\nif (gasto.descripcion) {\n  lineaPrincipal += ' · ' + gasto.descripcion;\n}\nlineas.push(lineaPrincipal);\n\nif (gasto.comercio && gasto.comercio !== gasto.descripcion) {\n  lineas.push(`Comercio: ${gasto.comercio}`);\n}\nlineas.push(`Fecha: ${fechaEnPalabras(gasto.fecha, hoy)}`);\n\nif (gasto.items_count) {\n  let lineaItems = `Artículos: ${gasto.items_count} · subtotal ${dinero(gasto.subtotal)} + IVA ${dinero(gasto.iva)}`;\n  if (gasto.validado) {\n    lineaItems += ' (cuadra con el total)';\n  }\n  lineas.push(lineaItems);\n}\nif (comprobante.startsWith('comprobantes/')) {\n  lineas.push('Comprobante guardado en Supabase.');\n}\n\nif (!gasto.validado) {\n  lineas.push('', 'Motivo:');\n  const motivos = String(gasto.errores).split('; ').filter(Boolean);\n  for (const motivo of motivos) {\n    lineas.push(`• ${motivo}`);\n  }\n  lineas.push('Revisa el comprobante; puedes corregirlo en Supabase (tabla transacciones).');\n}\n\nfor (const linea of lineasPresupuestoCategoria(gasto, respuesta, nombreMes)) {\n  lineas.push(linea);\n}\nfor (const linea of lineasPresupuestoTotal(gasto, respuesta, nombreMes)) {\n  lineas.push(linea);\n}\n\n// id del gasto: lo usan los botones Cambiar categoría / Método de pago / Deshacer\nreturn [{ json: { texto: lineas.join('\\n'), id: respuesta.id } }];\n"
+      },
+      "id": "77f7eb0a-3d07-41ae-8378-ea27377d2cea",
+      "name": "Armar respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3824,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/estado_usuario",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_telegram_user_id: String($('Telegram Trigger').first().json.message.from.id) }) }}",
+        "options": {}
+      },
+      "id": "98ca73e3-5250-44b9-8bea-1372a5c1b209",
+      "name": "Leer estado (Supabase)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        512,
+        1600
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Junta el texto del usuario con su presupuesto y el estado de la conversación (para el clasificador de Gemini)\n\nconst ESTADO_REPARTIENDO =\n  'ESTADO: el bot le acaba de preguntar al usuario cómo quiere REPARTIR su presupuesto. ' +\n  'Los montos con un concepto o categoría SIN verbo de gasto (\"almuerzo 30\", \"comida 80, transporte 40\", \"30 para salud\") ' +\n  'son asignaciones de PRESUPUESTO, no gastos. Solo es gasto si dice \"gasté\", \"pagué\", \"compré\", \"me costó\", etc. ' +\n  '\"listo\", \"ya\", \"así está bien\", \"nada más\" = terminar. \"sugerido\", \"repártelo tú\", \"tú decide\" = sugerido.';\nconst ESTADO_NORMAL = 'ESTADO: conversación normal. \"almuerzo 30\" sin más contexto es un GASTO.';\n\nfunction dinero(valor) {\n  return '$' + Number(valor || 0).toFixed(2);\n}\n\n// El texto llega por uno de estos tres caminos\nfunction textoDeEntrada() {\n  const nodos = ['Texto - entrada', 'Voz - transcripción', '/register_spent - entrada'];\n  for (const nodo of nodos) {\n    try {\n      const valor = $(nodo).first().json.entrada;\n      if (valor) {\n        return valor;\n      }\n    } catch (e) {\n      // ese camino no se ejecutó\n    }\n  }\n  return '';\n}\n\nfunction describirPresupuesto(estadoBD) {\n  if (estadoBD.total === null || estadoBD.total === undefined) {\n    return 'El usuario aún NO ha definido su presupuesto de este mes.';\n  }\n  const total = Number(estadoBD.total);\n  const asignado = Number(estadoBD.asignado) || 0;\n  let texto = `Presupuesto del mes: ${dinero(total)}. Repartido: ${dinero(asignado)}. Sin repartir: ${dinero(total - asignado)}.`;\n\n  let categorias = [];\n  if (Array.isArray(estadoBD.categorias)) {\n    categorias = estadoBD.categorias;\n  }\n  if (categorias.length > 0) {\n    const lista = categorias.map(function (c) { return `${c.categoria} ${dinero(c.monto)}`; });\n    texto += ' Por categoría: ' + lista.join(', ') + '.';\n  }\n  return texto;\n}\n\nconst estadoBD = $json || {}; // respuesta de rpc/estado_usuario\n\nlet descripcionEstado = ESTADO_NORMAL;\nif (estadoBD.estado === 'repartiendo_presupuesto') {\n  descripcionEstado = ESTADO_REPARTIENDO;\n}\n\nreturn [{\n  json: {\n    entrada: textoDeEntrada(),\n    estado: estadoBD.estado || '',\n    contexto_presupuesto: describirPresupuesto(estadoBD) + '\\n' + descripcionEstado\n  }\n}];\n"
+      },
+      "id": "6ff01ddb-bfb1-47d5-9538-1f059140961b",
+      "name": "Texto - con estado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        1600
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Limpia lo que entendió Gemini y arma el pedido para rpc/configurar_presupuesto\n\nconst CATEGORIAS = ['Comida', 'Transporte', 'Servicios', 'Salud', 'Educación', 'Entretenimiento', 'Hogar', 'Compras', 'Otros'];\n\n// \"Educación\" → \"educacion\" para comparar sin importar tildes ni mayúsculas\nfunction sinTildes(texto) {\n  return String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();\n}\n\n// Convierte \"30\", \"$30\" o \"30,50\" en número; devuelve null si no hay número\nfunction numeroONulo(valor) {\n  if (typeof valor === 'number') {\n    return valor;\n  }\n  const texto = String(valor || '').replace(/[^0-9,.-]/g, '').replace(',', '.');\n  const numero = parseFloat(texto);\n  if (Number.isFinite(numero)) {\n    return numero;\n  }\n  return null;\n}\n\nfunction redondear(valor) {\n  return Math.round(valor * 100) / 100;\n}\n\nfunction buscarCategoria(nombre) {\n  const buscado = sinTildes(nombre);\n  return CATEGORIAS.find(function (c) { return sinTildes(c) === buscado; });\n}\n\n// Une asignaciones repetidas de la misma categoría y operación (\"almuerzo 30, cena 20\" → Comida 50)\nfunction unirAsignaciones(lista) {\n  const porClave = {};\n  for (const asignacion of lista) {\n    const categoria = buscarCategoria(asignacion.categoria);\n    const monto = numeroONulo(asignacion.monto);\n    if (!categoria || monto === null) {\n      continue;\n    }\n    let operacion = 'fijar';\n    if (asignacion.operacion === 'sumar') {\n      operacion = 'sumar';\n    }\n    if (operacion === 'fijar' && monto < 0) {\n      continue;\n    }\n    const clave = categoria + '|' + operacion;\n    let acumulado = 0;\n    if (porClave[clave]) {\n      acumulado = porClave[clave].monto;\n    }\n    porClave[clave] = { categoria: categoria, operacion: operacion, monto: redondear(acumulado + monto) };\n  }\n  return Object.values(porClave);\n}\n\nfunction estadoAnterior() {\n  try {\n    return $('Texto - con estado').first().json.estado || '';\n  } catch (e) {\n    return '';\n  }\n}\n\nconst usuario = $('Telegram Trigger').first().json.message.from;\nconst datos = $json.datos || {};\n\nlet listaAsignaciones = [];\nif (Array.isArray(datos.asignaciones)) {\n  listaAsignaciones = datos.asignaciones;\n}\n\nlet total = null;\nconst totalLeido = numeroONulo(datos.total);\nif (totalLeido !== null && totalLeido > 0) {\n  total = redondear(totalLeido);\n}\n\nlet mes = null;\nif (/^\\d{4}-\\d{2}$/.test(String(datos.mes || ''))) {\n  mes = datos.mes;\n}\n\nconst p = {\n  telegram_user_id: usuario.id,\n  nombre: [usuario.first_name, usuario.last_name].filter(Boolean).join(' '),\n  username: usuario.username || '',\n  mes: mes,\n  total: total,\n  asignaciones: unirAsignaciones(listaAsignaciones),\n  sugerido: datos.sugerido === true,\n  terminar: datos.terminar === true,\n  reiniciar: datos.reiniciar === true\n};\n\nconst estadoPrevio = estadoAnterior();\n// Solo se pregunta cómo repartir si acaba de dar el total, reinició o ya estaba repartiendo\np.continuar = p.total !== null || p.reiniciar || estadoPrevio === 'repartiendo_presupuesto';\n\nreturn [{ json: { p, estadoPrevio } }];\n"
+      },
+      "id": "79ab2209-75c5-4757-a93d-7905550fb4d8",
+      "name": "Preparar presupuesto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3456,
+        1152
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/configurar_presupuesto",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p: $json.p }) }}",
+        "options": {}
+      },
+      "id": "5babe62c-75c0-487a-8992-48c1dabede8a",
+      "name": "Guardar presupuesto (Supabase)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3680,
+        1152
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Explica cómo quedó el presupuesto en formato de lista corta.\n// El total es un LÍMITE: si el reparto pedido lo supera, no se guarda.\n\nconst MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];\nconst LISTA_CATEGORIAS = [\n  '• Comida', '• Transporte', '• Servicios (luz, agua, internet)', '• Salud', '• Educación',\n  '• Entretenimiento', '• Hogar', '• Compras (ropa, tecnología)', '• Otros'\n];\nconst OPCIONES = ['\"sugerido\" → lo reparto yo', '\"listo\" → lo dejas así'];\n\nfunction dinero(valor) {\n  return '$' + Number(valor || 0).toFixed(2);\n}\n\nfunction redondear(valor) {\n  return Math.round(valor * 100) / 100;\n}\n\n// Primera línea: qué pasó con el pedido\nfunction titulo(pedido, respuesta, total, libre, nombreMes) {\n  if (respuesta.rechazado) {\n    const intentado = Number(respuesta.intentado) || 0;\n    return [\n      `No lo guardé: te pasarías por ${dinero(intentado - total)}.`,\n      `Tu límite: ${dinero(total)} · Disponible: ${dinero(Math.max(0, libre))}`\n    ];\n  }\n  if (pedido.reiniciar) {\n    return [`✅ Reparto borrado. Tu presupuesto de ${nombreMes}: ${dinero(total)}`];\n  }\n  if (pedido.total !== null && pedido.total !== undefined) {\n    return [`✅ Tu presupuesto de ${nombreMes}: ${dinero(total)}`];\n  }\n  if (pedido.sugerido) {\n    return ['✅ Repartí lo que faltaba'];\n  }\n  return ['✅ Presupuesto actualizado'];\n}\n\n// Lista del reparto actual\nfunction reparto(categorias, asignado, total, nombreMes) {\n  if (categorias.length === 0) {\n    return [];\n  }\n  const lineas = ['', `Reparto de ${nombreMes}`];\n  for (const c of categorias) {\n    const gastado = Number(c.gastado) || 0;\n    const monto = Number(c.monto) || 0;\n    let extra = '';\n    if (gastado > monto) {\n      extra = ` (gastado ${dinero(gastado)}, te pasaste)`;\n    } else if (gastado > 0) {\n      extra = ` (gastado ${dinero(gastado)})`;\n    }\n    lineas.push(`• ${c.categoria}: ${dinero(monto)}${extra}`);\n  }\n  lineas.push(`Total: ${dinero(asignado)} de ${dinero(total)}`);\n  return lineas;\n}\n\n// Qué puede hacer el usuario a continuación\nfunction siguientePaso(respuesta, categorias, asignado, total, libre) {\n  if (respuesta.excedido) {\n    return ['', `Te pasas por ${dinero(asignado - total)}. Baja una categoría:`, '   transporte 5', '', 'O escribe \"reiniciar\" para empezar de cero.'];\n  }\n  if (respuesta.en_reparto) {\n    let lineas;\n    if (respuesta.rechazado) {\n      lineas = ['', 'Prueba con montos más bajos, por ejemplo:', '   comida 10, transporte 5'];\n    } else if (categorias.length === 0) {\n      lineas = ['', '¿Cómo lo repartes? Escribe categoría y monto:', '   comida 10, transporte 5', '', 'Categorías:'].concat(LISTA_CATEGORIAS);\n    } else {\n      lineas = ['', `Te quedan ${dinero(libre)}. ¿A qué categoría van?`, '   salud 3'];\n    }\n    return lineas.concat([''], OPCIONES);\n  }\n  if (respuesta.rechazado) {\n    return [];\n  }\n  let estado = 'Repartiste todo tu presupuesto.';\n  if (libre > 0.004) {\n    estado = `Quedan ${dinero(libre)} sin asignar.`;\n  }\n  return ['', estado, 'Usa /presupuesto para ver cómo vas.'];\n}\n\nconst pedido = $('Preparar presupuesto').first().json.p;\nconst respuesta = $json; // respuesta de rpc/configurar_presupuesto\n\nif (!respuesta || respuesta.mes === undefined) {\n  return [{ json: { texto: 'No pude guardar tu presupuesto. Intenta de nuevo en un momento.' } }];\n}\n\nconst nombreMes = MESES[Number(String(respuesta.mes).slice(5, 7)) - 1] || respuesta.mes;\n\nif (respuesta.total === null || respuesta.total === undefined) {\n  const texto = ['Aún no tienes presupuesto este mes.', '', 'Escríbeme cuánto tienes, por ejemplo:', '   tengo 200'].join('\\n');\n  return [{ json: { texto } }];\n}\n\nconst total = Number(respuesta.total);\nconst asignado = Number(respuesta.asignado) || 0;\nconst libre = redondear(total - asignado);\n\n// No mostramos categorías en $0 sin gastos (por ejemplo \"salud 0\")\nlet categorias = [];\nif (Array.isArray(respuesta.categorias)) {\n  categorias = respuesta.categorias.filter(function (c) { return Number(c.monto) > 0 || Number(c.gastado) > 0; });\n}\n\nconst lineas = []\n  .concat(titulo(pedido, respuesta, total, libre, nombreMes))\n  .concat(reparto(categorias, asignado, total, nombreMes))\n  .concat(siguientePaso(respuesta, categorias, asignado, total, libre));\n\nreturn [{ json: { texto: lineas.join('\\n') } }];\n"
+      },
+      "id": "9b95e0ab-bf66-4565-a6d9-7275d5cb981d",
+      "name": "Armar respuesta presupuesto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3904,
+        1152
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "61f7ec46-9342-4e6b-82a7-816368a1b6e1",
+      "name": "Responder presupuesto",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4128,
+        1152
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lee qué botón tocó el usuario debajo de un gasto.\n// Formato de callback_data:\n//   c:ID   → mostrar categorías        p:ID   → mostrar métodos de pago\n//   x:ID   → preguntar si borra        v:ID   → volver a las opciones\n//   k:ID:n → elegir la categoría n     m:ID:código → elegir método de pago\n//   xx:ID  → borrar de verdad\n\nconst CATEGORIAS = ['Comida', 'Transporte', 'Servicios', 'Salud', 'Educación', 'Entretenimiento', 'Hogar', 'Compras', 'Otros'];\nconst PAGOS = {\n  ef: { valor: 'efectivo', texto: 'Efectivo' },\n  td: { valor: 'tarjeta_debito', texto: 'Tarjeta de débito' },\n  tc: { valor: 'tarjeta_credito', texto: 'Tarjeta de crédito' },\n  tr: { valor: 'transferencia', texto: 'Transferencia' }\n};\nconst MENUS = { c: 'menu_categorias', p: 'menu_pago', x: 'confirmar_borrado', v: 'volver', xx: 'borrar' };\n\nconst toque = $('Telegram Trigger').first().json.callback_query;\nconst partes = String(toque.data || '').split(':');\nconst codigo = partes[0];\nconst id = Number(partes[1]) || 0;\nconst extra = partes[2];\n\nlet chatId = null;\nlet messageId = null;\nlet texto = '';\nif (toque.message) {\n  messageId = toque.message.message_id;\n  texto = toque.message.text || '';\n  if (toque.message.chat) {\n    chatId = toque.message.chat.id;\n  }\n}\n\nlet accion = 'nada';\nlet cambio = null;\nlet pagoTexto = '';\n\nif (id && chatId) {\n  if (MENUS[codigo]) {\n    accion = MENUS[codigo];\n  } else if (codigo === 'k' && CATEGORIAS[Number(extra)]) {\n    accion = 'editar';\n    cambio = { categoria: CATEGORIAS[Number(extra)] };\n  } else if (codigo === 'm' && PAGOS[extra]) {\n    accion = 'editar';\n    cambio = { metodo_pago: PAGOS[extra].valor };\n    pagoTexto = PAGOS[extra].texto;\n  }\n}\n\n// Paquete para Supabase: la función revisa que el gasto sea de este usuario\nconst pedido = Object.assign({ telegram_user_id: toque.from.id, id: id }, cambio || {});\n\nreturn [{\n  json: {\n    query_id: toque.id,\n    telegram_user_id: toque.from.id,\n    id: id,\n    chat_id: chatId,\n    message_id: messageId,\n    texto: texto,\n    accion: accion,\n    cambio: cambio,\n    pago_txt: pagoTexto,\n    rpc: { p: pedido }\n  }\n}];\n"
+      },
+      "id": "20880e44-230c-4c9a-9307-c3bd44b8b70b",
+      "name": "Botón - interpretar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        2736
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Decide el nuevo texto del mensaje y qué teclado mostrar debajo\n\nconst CATEGORIAS = ['Comida', 'Transporte', 'Servicios', 'Salud', 'Educación', 'Entretenimiento', 'Hogar', 'Compras', 'Otros'];\nconst LINEA_CATEGORIA = new RegExp('^(' + CATEGORIAS.join('|') + '): ');\n// Líneas de presupuesto que dejan de ser exactas si cambia la categoría\nconst LINEA_PRESUPUESTO = /^(Presupuesto de |Te quedan|Atención: |Te pasaste|Total de |Aún no tienes presupuesto|Categoría cambiada|.+ no tiene presupuesto asignado)/;\n\n// Quita líneas vacías repetidas y espacios al inicio y al final\nfunction limpiar(texto) {\n  return texto.replace(/\\n{3,}/g, '\\n\\n').trim();\n}\n\nfunction cambiarCategoria(texto, categoria) {\n  const lineas = texto.split('\\n')\n    .filter(function (linea) { return !LINEA_PRESUPUESTO.test(linea); })\n    .map(function (linea) { return linea.replace(LINEA_CATEGORIA, categoria + ': '); });\n  lineas.push('', `Categoría cambiada a ${categoria}. Usa /presupuesto para ver cómo vas.`);\n  return limpiar(lineas.join('\\n'));\n}\n\nfunction cambiarPago(texto, pago) {\n  const lineas = texto.split('\\n').filter(function (linea) { return !linea.startsWith('Pago: '); });\n  const posicionFecha = lineas.findIndex(function (linea) { return linea.startsWith('Fecha: '); });\n  let posicion = Math.min(3, lineas.length);\n  if (posicionFecha >= 0) {\n    posicion = posicionFecha + 1;\n  }\n  lineas.splice(posicion, 0, 'Pago: ' + pago);\n  return limpiar(lineas.join('\\n'));\n}\n\nfunction textoBorrado(texto) {\n  const lineaGasto = texto.split('\\n').find(function (linea) { return LINEA_CATEGORIA.test(linea); });\n  let resultado = 'Gasto borrado';\n  if (lineaGasto) {\n    resultado += '\\n\\n' + lineaGasto;\n  }\n  return resultado + '\\n\\nYa no cuenta en tus totales ni en tu presupuesto.';\n}\n\nconst boton = $('Botón - interpretar').first().json;\nconst respuesta = $json; // respuesta de Supabase (si hubo cambio)\nconst cambioGuardado = Boolean(respuesta) && respuesta.ok === true;\n\nlet texto = boton.texto;\nlet teclado = 'principal';\nlet aviso = '';\n\nswitch (boton.accion) {\n  case 'menu_categorias':\n    teclado = 'categorias';\n    break;\n  case 'menu_pago':\n    teclado = 'pago';\n    break;\n  case 'confirmar_borrado':\n    teclado = 'borrar';\n    aviso = '¿Seguro? Toca \"Sí, borrar\" para confirmar.';\n    break;\n  case 'volver':\n    break;\n  case 'editar':\n    if (!cambioGuardado) {\n      aviso = 'No pude actualizarlo. Intenta de nuevo.';\n    } else if (boton.cambio.categoria) {\n      texto = cambiarCategoria(texto, respuesta.categoria);\n      aviso = 'Categoría: ' + respuesta.categoria;\n    } else {\n      texto = cambiarPago(texto, boton.pago_txt);\n      aviso = 'Pago: ' + boton.pago_txt;\n    }\n    break;\n  case 'borrar':\n    teclado = 'ninguno';\n    if (cambioGuardado) {\n      texto = textoBorrado(texto);\n      aviso = 'Gasto borrado';\n    } else {\n      texto = limpiar(texto) + '\\n\\nEste gasto ya no existe.';\n      aviso = 'Ese gasto ya fue borrado.';\n    }\n    break;\n  default:\n    teclado = 'sin_cambios';\n    aviso = 'Este botón ya no está disponible.';\n}\n\nreturn [{\n  json: {\n    texto: texto,\n    teclado: teclado,\n    aviso: aviso,\n    id: boton.id,\n    chat_id: boton.chat_id,\n    message_id: boton.message_id,\n    query_id: boton.query_id\n  }\n}];\n"
+      },
+      "id": "26c8d549-e430-473c-b426-61d99e8ca4f0",
+      "name": "Botón - armar mensaje",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        2736
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tarjetas que aparecen al escribir @Gestor_de_gastos_05_bot 12 pizza en cualquier chat\n\n// Palabras clave para adivinar la categoría sin llamar a la IA (el modo inline debe responder rápido)\nconst PALABRAS_CLAVE = {\n  Comida: ['almuerzo', 'desayuno', 'cena', 'comida', 'pizza', 'hamburguesa', 'cafe', 'snack', 'supermercado', 'super', 'restaurante', 'delivery', 'pollo', 'helado', 'jugo', 'pan', 'sushi', 'tacos'],\n  Transporte: ['taxi', 'uber', 'bus', 'pasaje', 'pasajes', 'gasolina', 'parqueo', 'metrovia', 'cabify', 'peaje'],\n  Servicios: ['luz', 'internet', 'celular', 'recarga', 'plan', 'telefono'],\n  Salud: ['farmacia', 'medicina', 'medicinas', 'doctor', 'consulta', 'examen', 'dentista'],\n  'Educación': ['libro', 'libros', 'curso', 'matricula', 'copias', 'universidad', 'cuaderno'],\n  Entretenimiento: ['cine', 'netflix', 'spotify', 'juego', 'fiesta', 'salida', 'concierto', 'bar'],\n  Hogar: ['arriendo', 'alquiler', 'limpieza', 'mueble', 'reparacion', 'gas'],\n  Compras: ['ropa', 'zapatos', 'regalo', 'audifonos', 'tecnologia', 'camisa']\n};\n\nfunction sinTildes(texto) {\n  return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();\n}\n\nfunction adivinarCategoria(concepto) {\n  const palabras = sinTildes(concepto).split(/[^a-z0-9]+/);\n  for (const categoria of Object.keys(PALABRAS_CLAVE)) {\n    const coincide = PALABRAS_CLAVE[categoria].some(function (clave) { return palabras.includes(clave); });\n    if (coincide) {\n      return categoria;\n    }\n  }\n  return 'Otros';\n}\n\n// \"12\", \"$12\", \"3,50\" o \"3.50$\" → número; cualquier otra palabra → null\nfunction leerMonto(palabra) {\n  const partes = palabra.match(/^\\${0,1}(\\d+([.,]\\d{1,2}){0,1})\\${0,1}$/);\n  if (!partes) {\n    return null;\n  }\n  return parseFloat(partes[1].replace(',', '.'));\n}\n\nfunction esMoneda(palabra) {\n  return /^(\\$|usd|d[oó]lares)$/i.test(palabra);\n}\n\nfunction dinero(valor) {\n  return '$' + Number(valor).toFixed(2);\n}\n\n// Acepta \"12 pizza\", \"pizza 12\", \"$12.50 taxi\" o solo \"12\"\nfunction leerGasto(consulta) {\n  const palabras = String(consulta || '').trim().split(/\\s+/).filter(function (p) { return p && !esMoneda(p); });\n  if (palabras.length === 0) {\n    return null;\n  }\n\n  let monto = leerMonto(palabras[0]);\n  let concepto = palabras.slice(1).join(' ');\n  if (monto === null && palabras.length > 1) {\n    monto = leerMonto(palabras[palabras.length - 1]);\n    concepto = palabras.slice(0, -1).join(' ');\n  }\n  if (monto === null) {\n    return null;\n  }\n\n  const total = Math.round(monto * 100) / 100;\n  if (!(total > 0) || total > 100000) {\n    return null;\n  }\n  concepto = concepto.trim().slice(0, 60) || 'Gasto';\n  concepto = concepto.charAt(0).toUpperCase() + concepto.slice(1);\n  return {\n    total: total,\n    concepto: concepto,\n    categoria: adivinarCategoria(concepto),\n    mitad: Math.round(total * 50) / 100\n  };\n}\n\nfunction tarjetaDeAyuda() {\n  return {\n    type: 'article',\n    id: 'ayuda',\n    title: 'Escribe monto y concepto',\n    description: 'Ejemplo: 12 pizza',\n    input_message_content: { message_text: 'Registro mis gastos con @Gestor_de_gastos_05_bot. Prueba: @Gestor_de_gastos_05_bot 12 pizza' }\n  };\n}\n\nfunction tarjetasDeGasto(gasto) {\n  return [\n    {\n      type: 'article',\n      id: 's',\n      title: `Registrar ${dinero(gasto.total)} · ${gasto.concepto}`,\n      description: `${gasto.categoria} · se guarda en tu cuenta`,\n      input_message_content: { message_text: `${gasto.concepto}: ${dinero(gasto.total)}` }\n    },\n    {\n      type: 'article',\n      id: 'm',\n      title: `Compartido 50/50 · ${dinero(gasto.mitad)} cada uno`,\n      description: `Total ${dinero(gasto.total)} · se guarda tu mitad`,\n      input_message_content: { message_text: `${gasto.concepto}: ${dinero(gasto.total)} entre 2 → ${dinero(gasto.mitad)} cada uno.` }\n    }\n  ];\n}\n\nconst consulta = $('Telegram Trigger').first().json.inline_query;\nconst gasto = leerGasto(consulta.query);\n\nlet tarjetas = [tarjetaDeAyuda()];\nif (gasto) {\n  tarjetas = tarjetasDeGasto(gasto);\n}\n\nreturn [{ json: { query_id: consulta.id, results: JSON.stringify(tarjetas) } }];\n"
+      },
+      "id": "f994fd2f-451d-4f50-8fcc-a00844ae4813",
+      "name": "Inline - armar resultados",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        3456
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// El usuario eligió una tarjeta del modo inline: arma el gasto para Supabase\n\n// Palabras clave para adivinar la categoría sin llamar a la IA (el modo inline debe responder rápido)\nconst PALABRAS_CLAVE = {\n  Comida: ['almuerzo', 'desayuno', 'cena', 'comida', 'pizza', 'hamburguesa', 'cafe', 'snack', 'supermercado', 'super', 'restaurante', 'delivery', 'pollo', 'helado', 'jugo', 'pan', 'sushi', 'tacos'],\n  Transporte: ['taxi', 'uber', 'bus', 'pasaje', 'pasajes', 'gasolina', 'parqueo', 'metrovia', 'cabify', 'peaje'],\n  Servicios: ['luz', 'internet', 'celular', 'recarga', 'plan', 'telefono'],\n  Salud: ['farmacia', 'medicina', 'medicinas', 'doctor', 'consulta', 'examen', 'dentista'],\n  'Educación': ['libro', 'libros', 'curso', 'matricula', 'copias', 'universidad', 'cuaderno'],\n  Entretenimiento: ['cine', 'netflix', 'spotify', 'juego', 'fiesta', 'salida', 'concierto', 'bar'],\n  Hogar: ['arriendo', 'alquiler', 'limpieza', 'mueble', 'reparacion', 'gas'],\n  Compras: ['ropa', 'zapatos', 'regalo', 'audifonos', 'tecnologia', 'camisa']\n};\n\nfunction sinTildes(texto) {\n  return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();\n}\n\nfunction adivinarCategoria(concepto) {\n  const palabras = sinTildes(concepto).split(/[^a-z0-9]+/);\n  for (const categoria of Object.keys(PALABRAS_CLAVE)) {\n    const coincide = PALABRAS_CLAVE[categoria].some(function (clave) { return palabras.includes(clave); });\n    if (coincide) {\n      return categoria;\n    }\n  }\n  return 'Otros';\n}\n\n// \"12\", \"$12\", \"3,50\" o \"3.50$\" → número; cualquier otra palabra → null\nfunction leerMonto(palabra) {\n  const partes = palabra.match(/^\\${0,1}(\\d+([.,]\\d{1,2}){0,1})\\${0,1}$/);\n  if (!partes) {\n    return null;\n  }\n  return parseFloat(partes[1].replace(',', '.'));\n}\n\nfunction esMoneda(palabra) {\n  return /^(\\$|usd|d[oó]lares)$/i.test(palabra);\n}\n\nfunction dinero(valor) {\n  return '$' + Number(valor).toFixed(2);\n}\n\n// Acepta \"12 pizza\", \"pizza 12\", \"$12.50 taxi\" o solo \"12\"\nfunction leerGasto(consulta) {\n  const palabras = String(consulta || '').trim().split(/\\s+/).filter(function (p) { return p && !esMoneda(p); });\n  if (palabras.length === 0) {\n    return null;\n  }\n\n  let monto = leerMonto(palabras[0]);\n  let concepto = palabras.slice(1).join(' ');\n  if (monto === null && palabras.length > 1) {\n    monto = leerMonto(palabras[palabras.length - 1]);\n    concepto = palabras.slice(0, -1).join(' ');\n  }\n  if (monto === null) {\n    return null;\n  }\n\n  const total = Math.round(monto * 100) / 100;\n  if (!(total > 0) || total > 100000) {\n    return null;\n  }\n  concepto = concepto.trim().slice(0, 60) || 'Gasto';\n  concepto = concepto.charAt(0).toUpperCase() + concepto.slice(1);\n  return {\n    total: total,\n    concepto: concepto,\n    categoria: adivinarCategoria(concepto),\n    mitad: Math.round(total * 50) / 100\n  };\n}\n\nfunction fechaDeHoy() {\n  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\n}\n\nconst elegido = $('Telegram Trigger').first().json.chosen_inline_result;\n\n// La tarjeta de ayuda no guarda nada\nif (elegido.result_id !== 's' && elegido.result_id !== 'm') {\n  return [];\n}\nconst gasto = leerGasto(elegido.query);\nif (!gasto) {\n  return [];\n}\n\nconst compartido = elegido.result_id === 'm';\nconst usuario = elegido.from || {};\n\n// En el presupuesto solo cuenta la parte del usuario\nlet total = gasto.total;\nlet descripcion = gasto.concepto;\nif (compartido) {\n  total = gasto.mitad;\n  descripcion = `${gasto.concepto} (compartido 50/50, total ${dinero(gasto.total)})`;\n}\n\nreturn [{\n  json: {\n    g: gasto,\n    compartido: compartido,\n    p: {\n      telegram_user_id: String(usuario.id),\n      nombre: [usuario.first_name, usuario.last_name].filter(Boolean).join(' ') || 'Sin nombre',\n      username: usuario.username || '',\n      fecha: fechaDeHoy(),\n      comercio: '',\n      descripcion: descripcion,\n      categoria: gasto.categoria,\n      subtotal: null,\n      iva: null,\n      total: total,\n      fuente: 'texto',\n      estado: 'confirmado',\n      validado: true,\n      errores: '',\n      imagen_url: '',\n      items: [],\n      compartido: compartido\n    }\n  }\n}];\n"
+      },
+      "id": "c3396b59-71d2-4dc9-8488-45067b15629e",
+      "name": "Inline - preparar registro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        3632
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Mensaje privado que confirma el gasto registrado desde el modo inline\n\nfunction dinero(valor) {\n  return '$' + Number(valor).toFixed(2);\n}\n\nconst registro = $('Inline - preparar registro').first().json;\nconst respuesta = $json; // respuesta de rpc/registrar_gasto_inline\nconst chatId = registro.p.telegram_user_id;\n\nif (!respuesta.id) {\n  return [{ json: { chat_id: chatId, id: 0, texto: 'No pude guardar el gasto del modo inline. Intenta de nuevo.' } }];\n}\n\nconst lineas = [\n  '✅ Gasto guardado desde el modo inline',\n  '',\n  `${registro.g.categoria}: ${dinero(registro.p.total)} · ${registro.g.concepto}`\n];\nif (registro.compartido) {\n  lineas.push(`Compartido 50/50: total ${dinero(registro.g.total)}, tu parte ${dinero(registro.g.mitad)}.`);\n}\n\nlet presupuestoTotal = null;\nif (respuesta.presupuesto_total !== null && respuesta.presupuesto_total !== undefined) {\n  presupuestoTotal = Number(respuesta.presupuesto_total);\n}\nif (presupuestoTotal) {\n  const gastado = Number(respuesta.gastado_total_mes) || 0;\n  let estado = 'Te quedan ' + dinero(presupuestoTotal - gastado);\n  if (gastado > presupuestoTotal) {\n    estado = 'Te pasaste por ' + dinero(gastado - presupuestoTotal);\n  }\n  lineas.push('', `Total del mes: ${dinero(gastado)} de ${dinero(presupuestoTotal)}. ${estado}.`);\n}\nlineas.push('', 'Si la categoría no es correcta, cámbiala con los botones.');\n\nreturn [{ json: { chat_id: chatId, id: respuesta.id, texto: lineas.join('\\n') } }];\n"
+      },
+      "id": "8aafb8ae-633f-4b97-9bbc-2884af1422a9",
+      "name": "Inline - armar aviso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        3632
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "97d55aeb-c03a-4b19-863c-2d1f4f1455ba",
+                    "leftValue": "={{ $json.callback_query }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "boton"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e1ff49e4-dcbd-45f2-93b8-2cda2919caba",
+                    "leftValue": "={{ $json.inline_query }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "inline"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1d57333c-ce84-45c1-9664-ff9f6a1ff79e",
+                    "leftValue": "={{ $json.chosen_inline_result }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "inline_elegido"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "21ade62b-dc89-4897-97c1-11bc172208a6",
+                    "leftValue": "={{ $json.message }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "mensaje"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "860e75f2-945f-47df-96b9-880eb0e3fd4e",
+      "name": "Tipo de update",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -864,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ad75834a-6b07-43af-b9aa-17fb04ae599e",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "editar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "editar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dcd50c77-1530-4091-b3ed-418d2e06659d",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "borrar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "borrar"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "solo_menu"
+        }
+      },
+      "id": "1e2774d5-e461-4b1e-8c11-bff2a44c70ae",
+      "name": "Botón - decidir acción",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -176,
+        2736
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/editar_gasto",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.rpc) }}",
+        "options": {}
+      },
+      "id": "1a383ae6-feaa-40d0-a7d1-a6e348a52f96",
+      "name": "Botón - editar gasto (Supabase)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        64,
+        2608
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/eliminar_gasto",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.rpc) }}",
+        "options": {}
+      },
+      "id": "a5d9ff31-2d95-4db4-a7a3-a883b60a2aa3",
+      "name": "Botón - borrar gasto (Supabase)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        64,
+        2864
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $json.query_id }}",
+        "additionalFields": {
+          "text": "={{ $json.aviso }}"
+        }
+      },
+      "id": "76bd1292-d8c1-4cb6-af3f-5f94311369b4",
+      "name": "Botón - responder toque",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        2736
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "96fd9b3d-3c77-4a22-8448-00b02c05ece3",
+                    "leftValue": "={{ $('Botón - armar mensaje').first().json.teclado }}",
+                    "rightValue": "principal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "principal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f001b1b8-f556-4bf7-9534-a2c731010d99",
+                    "leftValue": "={{ $('Botón - armar mensaje').first().json.teclado }}",
+                    "rightValue": "categorias",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "categorias"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d9ad6071-fe6a-485c-92cd-9810bdb35efa",
+                    "leftValue": "={{ $('Botón - armar mensaje').first().json.teclado }}",
+                    "rightValue": "pago",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pago"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "620c3f86-c4ee-4b7d-87d1-c0a407d712d5",
+                    "leftValue": "={{ $('Botón - armar mensaje').first().json.teclado }}",
+                    "rightValue": "borrar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "borrar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2d4ac9f9-85b7-4530-b45f-5562d27ed954",
+                    "leftValue": "={{ $('Botón - armar mensaje').first().json.teclado }}",
+                    "rightValue": "ninguno",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ninguno"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b0cde8b9-1c75-407a-8698-6196253b6e1e",
+      "name": "Botón - elegir teclado",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        752,
+        2736
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Botón - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Botón - armar mensaje').first().json.message_id }}",
+        "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Botón - armar mensaje').first().json.texto }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Cambiar categoría",
+                    "additionalFields": {
+                      "callback_data": "=c:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  },
+                  {
+                    "text": "Método de pago",
+                    "additionalFields": {
+                      "callback_data": "=p:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Deshacer",
+                    "additionalFields": {
+                      "callback_data": "=x:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "id": "c1a1e898-394b-4e9b-b44c-b6df406f9b6a",
+      "name": "Botón - mostrar opciones",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        2480
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Botón - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Botón - armar mensaje').first().json.message_id }}",
+        "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Botón - armar mensaje').first().json.texto }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Comida",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:0"
+                    }
+                  },
+                  {
+                    "text": "Transporte",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:1"
+                    }
+                  },
+                  {
+                    "text": "Servicios",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:2"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Salud",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:3"
+                    }
+                  },
+                  {
+                    "text": "Educación",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:4"
+                    }
+                  },
+                  {
+                    "text": "Entretenimiento",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:5"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Hogar",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:6"
+                    }
+                  },
+                  {
+                    "text": "Compras",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:7"
+                    }
+                  },
+                  {
+                    "text": "Otros",
+                    "additionalFields": {
+                      "callback_data": "=k:{{ $('Botón - armar mensaje').first().json.id }}:8"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "← Volver",
+                    "additionalFields": {
+                      "callback_data": "=v:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "id": "bdbf57f1-21b7-410f-808e-fde24d2b7752",
+      "name": "Botón - mostrar categorías",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        2608
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Botón - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Botón - armar mensaje').first().json.message_id }}",
+        "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Botón - armar mensaje').first().json.texto }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Efectivo",
+                    "additionalFields": {
+                      "callback_data": "=m:{{ $('Botón - armar mensaje').first().json.id }}:ef"
+                    }
+                  },
+                  {
+                    "text": "Débito",
+                    "additionalFields": {
+                      "callback_data": "=m:{{ $('Botón - armar mensaje').first().json.id }}:td"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Crédito",
+                    "additionalFields": {
+                      "callback_data": "=m:{{ $('Botón - armar mensaje').first().json.id }}:tc"
+                    }
+                  },
+                  {
+                    "text": "Transferencia",
+                    "additionalFields": {
+                      "callback_data": "=m:{{ $('Botón - armar mensaje').first().json.id }}:tr"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "← Volver",
+                    "additionalFields": {
+                      "callback_data": "=v:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "id": "0a2f9d1e-b0ad-49df-af30-90a757b4e61e",
+      "name": "Botón - mostrar pagos",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        2736
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Botón - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Botón - armar mensaje').first().json.message_id }}",
+        "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Botón - armar mensaje').first().json.texto }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Sí, borrar",
+                    "additionalFields": {
+                      "callback_data": "=xx:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "=v:{{ $('Botón - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "id": "8661954e-fc8f-4824-b16d-ebf8dab97a5a",
+      "name": "Botón - confirmar borrado",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        2864
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Botón - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Botón - armar mensaje').first().json.message_id }}",
+        "text": "={{ $('Botón - armar mensaje').first().json.texto }}",
+        "additionalFields": {}
+      },
+      "id": "b9cefd84-6eb4-4812-a3c7-8a14f29eeec9",
+      "name": "Botón - quitar botones",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        2992
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2db151ac-57bc-4e63-83b9-eda54162e273",
+              "leftValue": "={{ Number($json.id) || 0 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8bee68f8-aaf4-4d24-a194-b7acf02d0f47",
+      "name": "Si gasto guardado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4048,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.texto }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Cambiar categoría",
+                    "additionalFields": {
+                      "callback_data": "=c:{{ $json.id }}"
+                    }
+                  },
+                  {
+                    "text": "Método de pago",
+                    "additionalFields": {
+                      "callback_data": "=p:{{ $json.id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Deshacer",
+                    "additionalFields": {
+                      "callback_data": "=x:{{ $json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "96194591-9b86-4819-9c80-babe0e0ba5e1",
+      "name": "Responder gasto con botones",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4288,
+        656
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerInlineQuery",
+        "queryId": "={{ $json.query_id }}",
+        "results": "={{ $json.results }}",
+        "additionalFields": {
+          "cache_time": 0
+        }
+      },
+      "id": "f7c441d4-f74c-40c7-836f-a6a55377f102",
+      "name": "Inline - mostrar tarjetas",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -176,
+        3456
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://winjzskdqdwupxovmksd.supabase.co/rest/v1/rpc/registrar_gasto_inline",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p: $json.p }) }}",
+        "options": {}
+      },
+      "id": "42f45193-aec9-4df3-8929-056c64d854cd",
+      "name": "Inline - guardar gasto (Supabase)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -176,
+        3632
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zMyBFELOrRD4GrQP",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.texto }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Cambiar categoría",
+                    "additionalFields": {
+                      "callback_data": "=c:{{ $json.id }}"
+                    }
+                  },
+                  {
+                    "text": "Método de pago",
+                    "additionalFields": {
+                      "callback_data": "=p:{{ $json.id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Deshacer",
+                    "additionalFields": {
+                      "callback_data": "=x:{{ $json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9659c86a-635b-4580-af1c-ac2cc47eb913",
+      "name": "Inline - avisar en privado",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        3632
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "RZei5iOhkQiODLfJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "638de152-767d-47bc-8b8b-36f4da14cea4",
+      "name": "Nota - Novedades",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1152,
+        -640
+      ],
+      "parameters": {
+        "content": "## 🆕 Últimos cambios (v8 → v12)\n**Presupuesto con límite**: el total del mes es un tope; si el reparto lo supera no se guarda. \"tengo 15\" y \"reiniciar\" siempre se reconocen (regla fija en *Interpretar IA*). Mensajes en lista corta.\n**/presupuesto con barras** ▰▱ por categoría; gráficos de anillo con el total al centro.\n**Botones debajo de cada gasto** → sección ⑩: cambiar categoría, método de pago o deshacer.\n**Modo inline** → sección ⑪: `@Gestor_de_gastos_05_bot 12 pizza` desde cualquier chat, con opción 50/50.\n**Respuesta de Gemini en varias partes**: *Interpretar IA* las une todas (antes \"almuerzo 6.50\" daba \"No entendí\").\n**Código limpio (v12)**: funciones con nombre, if/else y comentarios; sin `?.`, `??` ni ternarios. Los nodos *Si …* ya no llevan ¿?.",
+        "width": 704,
+        "height": 600,
+        "color": 1
+      }
+    },
+    {
+      "id": "53885cb3-c612-4c3a-8e43-96c798adbf92",
+      "name": "Nota - Botones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        2240
+      ],
+      "parameters": {
+        "content": "## ⑩ Botones debajo de cada gasto\nCada gasto guardado trae **Cambiar categoría · Método de pago · Deshacer**. Al tocarlos se **edita el mismo mensaje** (no llegan mensajes nuevos).\n**Botón - interpretar** lee el código del botón (`c:ID`, `k:ID:n`, `p:ID`, `m:ID:tc`, `x:ID`, `xx:ID`, `v:ID`).\n**Botón - decidir acción**: cambiar → `rpc/editar_gasto` · borrar → `rpc/eliminar_gasto` (las dos revisan que el gasto sea de ese usuario) · solo abrir un menú → sigue directo.\n**Botón - armar mensaje** escribe el texto nuevo, **Botón - responder toque** muestra el aviso corto arriba del chat y **Botón - elegir teclado** pone el teclado que corresponde: opciones, categorías, pagos, confirmar borrado o ninguno.",
+        "width": 1760,
+        "height": 880,
+        "color": 6
+      }
+    },
+    {
+      "id": "a0f93755-6403-4372-b335-c5e72b434d6b",
+      "name": "Nota - Inline",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        3200
+      ],
+      "parameters": {
+        "content": "## ⑪ Modo inline — `@Gestor_de_gastos_05_bot 12 pizza`\nDesde **cualquier chat** se escribe el usuario del bot, un monto y un concepto. **Inline - armar resultados** adivina la categoría por palabras clave (sin IA, para responder rápido) y muestra 2 tarjetas: **Registrar** el total o **Compartido 50/50**.\nAl elegir una, **Inline - preparar registro** arma el gasto (en 50/50 guarda solo tu mitad), **Inline - guardar gasto** llama a `rpc/registrar_gasto_inline` e **Inline - avisar en privado** confirma en el chat del bot, con los botones de ⑩.\nRequiere `/setinlinefeedback` → Enabled en @BotFather.",
+        "width": 1200,
+        "height": 600,
+        "color": 6
+      }
+    }
+  ],
+  "connections": {
+    "Parsear comando": {
+      "main": [
+        [
+          {
+            "node": "Si comando válido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procesar comando": {
+      "main": [
+        [
+          {
+            "node": "Si tiene gráfico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpretar IA": {
+      "main": [
+        [
+          {
+            "node": "Ruta IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ruta IA": {
+      "main": [
+        [
+          {
+            "node": "Validar gasto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consulta - Leer gastos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar presupuesto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder no entendido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consulta - Contexto": {
+      "main": [
+        [
+          {
+            "node": "Agente consultas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente consultas": {
+      "main": [
+        [
+          {
+            "node": "Responder consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente consultas",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria conversacional": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente consultas",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cmd - Leer gastos": {
+      "main": [
+        [
+          {
+            "node": "Procesar comando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consulta - Leer gastos": {
+      "main": [
+        [
+          {
+            "node": "Consulta - Contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro": {
+      "main": [
+        [
+          {
+            "node": "Guardar gasto (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ruteo por tipo de mensaje": {
+      "main": [
+        [
+          {
+            "node": "Parsear comando",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder ayuda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder ayuda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "/register_spent - entrada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Foto - descargar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Foto - descargar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PDF - descargar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Voz - descargar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Voz - descargar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Texto - entrada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder formato no soportado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Foto - descargar": {
+      "main": [
+        [
+          {
+            "node": "Foto - leer ticket (visión)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voz - descargar": {
+      "main": [
+        [
+          {
+            "node": "Voz - transcribir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF - descargar": {
+      "main": [
+        [
+          {
+            "node": "PDF - leer factura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Foto - leer ticket (visión)": {
+      "main": [
+        [
+          {
+            "node": "Interpretar IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF - leer factura": {
+      "main": [
+        [
+          {
+            "node": "Interpretar IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voz - transcribir": {
+      "main": [
+        [
+          {
+            "node": "Voz - transcripción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Texto - extraer o clasificar": {
+      "main": [
+        [
+          {
+            "node": "Interpretar IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar gasto": {
+      "main": [
+        [
+          {
+            "node": "Si tiene total válido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar gráfico": {
+      "main": [
+        [
+          {
+            "node": "Responder reporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "/register_spent - entrada": {
+      "main": [
+        [
+          {
+            "node": "Leer estado (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar respuesta presupuesto": {
+      "main": [
+        [
+          {
+            "node": "Responder presupuesto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar gasto (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Armar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar presupuesto (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Armar respuesta presupuesto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer estado (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Texto - con estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar presupuesto": {
+      "main": [
+        [
+          {
+            "node": "Guardar presupuesto (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recuperar archivo": {
+      "main": [
+        [
+          {
+            "node": "Subir comprobante (Storage)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Subir comprobante (Storage)": {
+      "main": [
+        [
+          {
+            "node": "Preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Texto - con estado": {
+      "main": [
+        [
+          {
+            "node": "Texto - extraer o clasificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Texto - entrada": {
+      "main": [
+        [
+          {
+            "node": "Leer estado (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voz - transcripción": {
+      "main": [
+        [
+          {
+            "node": "Leer estado (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Si gasto guardado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - armar mensaje": {
+      "main": [
+        [
+          {
+            "node": "Botón - responder toque",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - borrar gasto (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Botón - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - editar gasto (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Botón - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - interpretar": {
+      "main": [
+        [
+          {
+            "node": "Botón - decidir acción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - responder toque": {
+      "main": [
+        [
+          {
+            "node": "Botón - elegir teclado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inline - armar aviso": {
+      "main": [
+        [
+          {
+            "node": "Inline - avisar en privado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inline - armar resultados": {
+      "main": [
+        [
+          {
+            "node": "Inline - mostrar tarjetas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inline - guardar gasto (Supabase)": {
+      "main": [
+        [
+          {
+            "node": "Inline - armar aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inline - preparar registro": {
+      "main": [
+        [
+          {
+            "node": "Inline - guardar gasto (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Tipo de update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de update": {
+      "main": [
+        [
+          {
+            "node": "Botón - interpretar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Inline - armar resultados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Inline - preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ruteo por tipo de mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si comando válido": {
+      "main": [
+        [
+          {
+            "node": "Cmd - Leer gastos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder error de comando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si tiene total válido": {
+      "main": [
+        [
+          {
+            "node": "Si tiene comprobante",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Armar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si tiene gráfico": {
+      "main": [
+        [
+          {
+            "node": "Enviar gráfico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder reporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si tiene comprobante": {
+      "main": [
+        [
+          {
+            "node": "Recuperar archivo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si gasto guardado": {
+      "main": [
+        [
+          {
+            "node": "Responder gasto con botones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder gasto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - decidir acción": {
+      "main": [
+        [
+          {
+            "node": "Botón - editar gasto (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Botón - borrar gasto (Supabase)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Botón - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Botón - elegir teclado": {
+      "main": [
+        [
+          {
+            "node": "Botón - mostrar opciones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Botón - mostrar categorías",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Botón - mostrar pagos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Botón - confirmar borrado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Botón - quitar botones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "active": true,
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

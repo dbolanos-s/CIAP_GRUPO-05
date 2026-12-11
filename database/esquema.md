@@ -1,5 +1,7 @@
 # Esquema relacional (Supabase / PostgreSQL)
 
+> **Versión inicial** (migración desde Google Sheets). El esquema que usa el bot hoy, con presupuestos, botones y modo inline, está en [`sql/schema.sql`](sql/schema.sql) y las migraciones de [`sql/`](sql/). El README resume las tablas actuales.
+
 Convertido desde las pestañas de Google Sheets `Usuarios`, `Categorias`, `Transacciones`, `Items` y `Resumen`.
 Script único: [`migracion_supabase.sql`](migracion_supabase.sql). Los CSV originales están en [`origen_sheets/`](origen_sheets/).
 
