@@ -1,4 +1,5 @@
 {
+  "name": "Flujo Final",
   "nodes": [
     {
       "parameters": {
@@ -7,13 +8,13 @@
         "width": 1694,
         "color": 5
       },
-      "id": "c8ad8fe3-c470-4a12-988a-89fc4b1076a9",
+      "id": "507bfb70-98c0-40e6-83ac-f89b055b806e",
       "name": "Sticky Note",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2608,
-        -5712
+        -2592,
+        -5152
       ]
     },
     {
@@ -23,13 +24,13 @@
         "width": 1250,
         "color": 5
       },
-      "id": "a4e6dbf8-5742-484d-8f2c-4f9239b805bb",
+      "id": "98ea0aaf-04e8-43a4-9025-54c2c3891801",
       "name": "Sticky Note1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2528,
-        -5632
+        -2512,
+        -5072
       ]
     },
     {
@@ -39,29 +40,29 @@
         "width": 1570,
         "color": 5
       },
-      "id": "a7d1de93-8424-41df-b7c5-90e5abde112b",
+      "id": "844a84aa-9fd2-4e18-923b-30c4ad417b42",
       "name": "Sticky Note2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2528,
-        -5360
+        -2512,
+        -4800
       ]
     },
     {
       "parameters": {
-        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤ ㅤㅤㅤㅤㅤㅤㅤㅤ🆘 **INICIO Y AYUDA** 💡",
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤ ㅤㅤㅤㅤㅤㅤㅤㅤㅤ🆘 **INICIO Y AYUDA** 💡",
         "height": 598,
         "width": 1698,
         "color": 2
       },
-      "id": "bb030908-c2d7-4c11-b466-2155cafcc48b",
+      "id": "75d32179-c479-402b-a0d3-6f6a6e49b9ea",
       "name": "Sticky Note3",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2608,
-        -4896
+        -2592,
+        -4336
       ]
     },
     {
@@ -71,13 +72,13 @@
         "width": 1590,
         "color": 2
       },
-      "id": "4d223fda-7ba8-4e7e-a32e-b89b7798ee4f",
+      "id": "46165da8-3c59-4912-b7ad-428d553f1ea8",
       "name": "Sticky Note4",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2528,
-        -4752
+        -2512,
+        -4192
       ]
     },
     {
@@ -87,13 +88,13 @@
         "width": 410,
         "color": 4
       },
-      "id": "5e1368a8-65a0-4f80-8528-59a7a9ea20e8",
+      "id": "46097c82-36fe-4caa-8812-4ec3583cf53b",
       "name": "Sticky Note5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        176,
-        -5696
+        -64,
+        -5152
       ]
     },
     {
@@ -103,13 +104,13 @@
         "width": 350,
         "color": 4
       },
-      "id": "c331befb-c2ca-42f1-9d34-1bc1b4237deb",
+      "id": "bfd063ff-dd4c-4dac-b77d-7356f4b51f7a",
       "name": "Sticky Note6",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        208,
-        -5584
+        -32,
+        -5040
       ]
     },
     {
@@ -119,13 +120,13 @@
         "width": 834,
         "color": 5
       },
-      "id": "08b46176-1d2c-4243-99e8-0a32968752f9",
+      "id": "0299f6ca-e6a9-4566-b341-717ccee05be8",
       "name": "Sticky Note7",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2608,
-        -1456
+        -2592,
+        -896
       ]
     },
     {
@@ -135,13 +136,13 @@
         "width": 774,
         "color": "#83721B"
       },
-      "id": "44c406f9-16d0-4817-b819-839ebee783d4",
+      "id": "a6cf3242-1f15-4cc5-81d1-5c7f9380f363",
       "name": "Sticky Note8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -1792
+        -2560,
+        -1232
       ]
     },
     {
@@ -151,13 +152,13 @@
         "width": 790,
         "color": 5
       },
-      "id": "de1c9e03-3759-4496-9c75-4b629822d4e1",
+      "id": "02ccca26-f31d-48e0-9ab4-bc0b2efbacec",
       "name": "Sticky Note9",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -1376
+        -2560,
+        -816
       ]
     },
     {
@@ -167,13 +168,13 @@
         "width": 790,
         "color": 5
       },
-      "id": "283c8b95-3455-443a-b449-a66ad3bf5dde",
+      "id": "001626e1-7f34-4ec9-96d2-34fae9e0a0c2",
       "name": "Sticky Note10",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -1104
+        -2560,
+        -544
       ]
     },
     {
@@ -183,13 +184,13 @@
         "width": 790,
         "color": 5
       },
-      "id": "9a17f401-fab0-4b08-949e-80507f717467",
+      "id": "879f44dd-b951-41b3-bc09-db9bbc0d9f89",
       "name": "Sticky Note11",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -816
+        -2560,
+        -256
       ]
     },
     {
@@ -199,13 +200,13 @@
         "width": 790,
         "color": 5
       },
-      "id": "d0de209f-a12b-4f5a-b182-ea0e0428393a",
+      "id": "d9ffc5d6-0fbe-48af-b64f-c12bf37f782d",
       "name": "Sticky Note12",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -544
+        -2560,
+        16
       ]
     },
     {
@@ -215,13 +216,13 @@
         "width": 1694,
         "color": 4
       },
-      "id": "dc5a5764-02b6-417b-bc7c-74526a8b15b9",
+      "id": "56f907a9-c8e9-4331-b4c3-9fbdac76cca0",
       "name": "Sticky Note13",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2608,
-        -4288
+        -2592,
+        -3728
       ]
     },
     {
@@ -231,13 +232,13 @@
         "width": 1618,
         "color": 4
       },
-      "id": "4a147ea8-6f2c-4620-85a2-611751015c01",
+      "id": "54514ff1-756f-4409-b20b-85068687384e",
       "name": "Sticky Note14",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2544,
-        -4144
+        -2528,
+        -3584
       ]
     },
     {
@@ -247,13 +248,13 @@
         "width": 1690,
         "color": 6
       },
-      "id": "95d491e8-f1cb-4895-a6f7-6baa708f7f82",
+      "id": "ae8cebdc-a16a-4ee8-b4fb-c5a5879b50ed",
       "name": "Sticky Note15",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2608,
-        -3696
+        -2592,
+        -3136
       ]
     },
     {
@@ -263,13 +264,13 @@
         "width": 1614,
         "color": 6
       },
-      "id": "6ea4e43b-424e-4ea8-b947-604f5ed8a6be",
+      "id": "27a6fe1f-90d9-4da9-8e70-b6c8bb57b1d4",
       "name": "Sticky Note16",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -3600
+        -2560,
+        -3040
       ]
     },
     {
@@ -279,13 +280,13 @@
         "width": 850,
         "color": 6
       },
-      "id": "bf25b3bc-615c-4b37-a647-379a463788ad",
+      "id": "b4ade0e3-f693-4df4-ac48-aeecc231c15b",
       "name": "Sticky Note17",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1760,
-        -1872
+        -1744,
+        -1312
       ]
     },
     {
@@ -295,13 +296,13 @@
         "width": 758,
         "color": 6
       },
-      "id": "5620b5bc-017d-48c5-8e4c-b567dec95e23",
+      "id": "7a0a0f2a-1de0-4323-8059-eb4bc20086cf",
       "name": "Sticky Note18",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1728,
-        -1776
+        -1712,
+        -1216
       ]
     },
     {
@@ -311,13 +312,13 @@
         "width": 636,
         "color": 5
       },
-      "id": "32e5b64c-cad5-408c-9547-8fb911845bdb",
+      "id": "751d0066-164f-4df2-b22e-373a091cf3cc",
       "name": "Sticky Note19",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -896,
-        -1872
+        -880,
+        -1312
       ]
     },
     {
@@ -327,45 +328,45 @@
         "width": 560,
         "color": 5
       },
-      "id": "82c3dab0-4a41-49bd-88cd-a3403f3bbedb",
+      "id": "8e0bb35c-3fb8-4027-bc70-7b1a787dc273",
       "name": "Sticky Note20",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -864,
-        -1776
+        -848,
+        -1216
       ]
     },
     {
       "parameters": {
         "content": "# 💾 **GUARDAR Y ALERTAS** 🚨",
         "height": 400,
-        "width": 1310,
+        "width": 1358,
         "color": 4
       },
-      "id": "e0c154ed-0564-462e-b0f6-29b212db778e",
+      "id": "ec8d5e97-a452-49c8-bf15-97411baf2234",
       "name": "Sticky Note21",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -896,
-        -2288
+        -880,
+        -1728
       ]
     },
     {
       "parameters": {
         "content": "## 🎯 GUARDAR GASTO Y ALERTAS\nGUARDA EN SUPABASE Y AVISA AL 80 % Y 100 % DEL PRESUPUESTO",
         "height": 270,
-        "width": 1250,
+        "width": 1282,
         "color": 4
       },
-      "id": "a7e723fa-09fd-495a-8280-0a789a660f14",
+      "id": "99b9e3ce-8926-461c-b11f-36b661c1d7c5",
       "name": "Sticky Note22",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -864,
-        -2192
+        -848,
+        -1632
       ]
     },
     {
@@ -375,13 +376,13 @@
         "width": 1690,
         "color": 4
       },
-      "id": "c39a0110-5a52-4bfa-8550-260994fe539e",
+      "id": "015d8fa3-d0b4-4b26-897b-041d472995af",
       "name": "Sticky Note23",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2608,
-        -3088
+        -2592,
+        -2528
       ]
     },
     {
@@ -391,13 +392,13 @@
         "width": 1646,
         "color": 4
       },
-      "id": "3e4b808d-7816-4974-86c8-8d3b96d8aa1c",
+      "id": "eaff23f8-df7e-4b20-90a1-fc7fbf3b3d72",
       "name": "Sticky Note24",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -2976
+        -2560,
+        -2416
       ]
     },
     {
@@ -407,13 +408,13 @@
         "width": 1646,
         "color": 4
       },
-      "id": "a6c7dc2c-8248-4a4b-b587-07274b0e0530",
+      "id": "5af1f8ad-62f7-4c8c-ba38-43646d56914c",
       "name": "Sticky Note25",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2576,
-        -2688
+        -2560,
+        -2128
       ]
     },
     {
@@ -423,13 +424,13 @@
         "width": 930,
         "color": 2
       },
-      "id": "da730ec5-e93b-471d-80ae-b61eb193f11d",
+      "id": "e413c9ff-f782-4970-86e0-3037acd2c97c",
       "name": "Sticky Note26",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3552,
-        -784
+        -3536,
+        -224
       ]
     },
     {
@@ -439,13 +440,13 @@
         "width": 454,
         "color": 2
       },
-      "id": "6f5760a3-9046-473c-a335-8a27910f283e",
+      "id": "b81b9cb5-8dae-4f82-abeb-bf7c7f0e7b80",
       "name": "Sticky Note27",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3136,
-        -592
+        -3120,
+        -32
       ]
     },
     {
@@ -455,13 +456,13 @@
         "width": 1502,
         "color": 5
       },
-      "id": "a53af06e-312d-45c4-abdb-aa90f7ca0535",
+      "id": "b7f78300-c636-43f1-8963-19d76b154b99",
       "name": "Sticky Note28",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1760,
-        -1280
+        -1744,
+        -720
       ]
     },
     {
@@ -471,29 +472,29 @@
         "width": 1378,
         "color": 5
       },
-      "id": "eab18439-b061-48bd-b0de-cc406bd780e6",
+      "id": "df0f76f7-6107-4076-bd8c-8cf8c1763280",
       "name": "Sticky Note29",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1728,
-        -1184
+        -1712,
+        -624
       ]
     },
     {
       "parameters": {
-        "content": "# 🚀 **INICIO DE AUTOMATIZACIÓN** ⚙️",
+        "content": "# ㅤㅤㅤㅤ🚀 **INICIO DE AUTOMATIZACIÓN** ⚙️",
         "height": 4908,
         "width": 932,
         "color": 3
       },
-      "id": "6aa040ce-d542-401f-8f22-74beefe29024",
+      "id": "c885bfbe-0f85-47ff-888e-6291bcc50683",
       "name": "Sticky Note30",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3552,
-        -5712
+        -3536,
+        -5152
       ]
     },
     {
@@ -503,13 +504,13 @@
         "width": 300,
         "color": 3
       },
-      "id": "309fe637-78ca-49de-9a65-5e17f14db91d",
+      "id": "06a5a737-2412-4a1c-9e6f-918db61c7d37",
       "name": "Sticky Note31",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3536,
-        -5456
+        -3520,
+        -4896
       ]
     },
     {
@@ -519,13 +520,13 @@
         "width": 520,
         "color": 3
       },
-      "id": "bd0c4f7e-17aa-450c-985a-3e0aeae8b7fc",
+      "id": "11a6ea00-3deb-4cb8-8f0b-71bcda12e196",
       "name": "Sticky Note32",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3200,
-        -5456
+        -3184,
+        -4896
       ]
     },
     {
@@ -534,13 +535,13 @@
         "height": 540,
         "width": 2224
       },
-      "id": "566213c3-4e3c-4fab-b298-c3b201265af1",
+      "id": "3d5e5933-69fd-4088-bc58-a08029257521",
       "name": "Sticky Note33",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3536,
-        -6416
+        -3520,
+        -5856
       ]
     },
     {
@@ -549,13 +550,13 @@
         "height": 96,
         "width": 480
       },
-      "id": "6836859a-2611-4927-92ee-9368b5f1f7d7",
+      "id": "e3ad8543-9586-4c1c-8d8b-6e3881ff0ad0",
       "name": "Sticky Note34",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3376,
-        -6224
+        -3360,
+        -5664
       ]
     },
     {
@@ -564,13 +565,13 @@
         "height": 96,
         "width": 520
       },
-      "id": "466aff09-7a1b-4d1d-ae0e-d474d424f8b1",
+      "id": "e2e85591-486f-4908-a3be-93062b9fd924",
       "name": "Sticky Note35",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -2656,
-        -6224
+        -2640,
+        -5664
       ]
     },
     {
@@ -579,13 +580,13 @@
         "height": 96,
         "width": 500
       },
-      "id": "04c41a5e-e5ad-4e8e-99f1-3241c11ad09d",
+      "id": "d2b8b95b-be5f-4728-bfe1-afeb6945d570",
       "name": "Sticky Note36",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1888,
-        -6224
+        -1872,
+        -5664
       ]
     },
     {
@@ -594,107 +595,107 @@
         "height": 100,
         "width": 1760
       },
-      "id": "222e3ff6-4f67-49df-82ab-c7025bad6d7a",
+      "id": "360a11b7-0e2a-4164-a078-fdf22bb5dbeb",
       "name": "Sticky Note37",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3280,
-        -6080
+        -3264,
+        -5520
       ]
     },
     {
       "parameters": {
-        "content": "# 🔗 ENLACES Y CREDENCIALES\n\n# 🤖 BOT DE TELEGRAM: ver t.me/<tu_bot>\n\n# 🔐 CREDENCIALES (se configuran en n8n, NO en este archivo): TELEGRAM · GROQ · GEMINI · SUPABASE",
+        "content": "# 🔗 ENLACES Y CREDENCIALES\n\n# 🤖 BOT DE TELEGRAM: GYDEON BOT\n\n# http://t.me/AxionLab_bot\n\n# 🔐 CREDENCIALES: TELEGRAM · GROQ · GEMINI · SUPABASE\n# Supabase: Coloca aqui tu credencial de...\n# Groq: Coloca aqui tu credencial de...\n# Gemini: Coloca aqui tu credencial de...\n# Telegram: Coloca aqui tu credencial de...",
         "height": 540,
-        "width": 2006
+        "width": 1606
       },
-      "id": "c1d41dd0-9ddc-4868-b757-7cfa1d57ca4b",
+      "id": "567366e8-6372-4eee-854e-2f527216e1c9",
       "name": "Sticky Note38",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1280,
-        -6416
+        -1264,
+        -5856
       ]
     },
     {
       "parameters": {
         "content": "# 💡 **DE QUÉ VA LA IDEA** 🎯\n\n## COPILOTO FINANCIERO POR TELEGRAM QUE REGISTRA COMPRAS CON TEXTO COTIDIANO (\"ALMUERZO $4.50\") O CON LA FOTO DE UN COMPROBANTE. UN MODELO CON VISIÓN EXTRAE LOS DATOS, VALIDA LAS SUMAS Y PERMITE CONSULTAR RESÚMENES DE GASTOS POR CATEGORÍA.\n\n## 📎 INSUMOS: FOTOS REALES DE TICKETS Y FACTURAS, NOTAS DE TEXTO Y LA API PÚBLICA DE QUICKCHART PARA LOS GRÁFICOS.",
         "height": 100,
-        "width": 4230
+        "width": 3862
       },
-      "id": "fdb1d57b-bd41-4a6f-91a5-a3af3c9e209c",
+      "id": "0461c3ad-1b1c-46fd-976a-96bf397bfd00",
       "name": "Sticky Note39",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3536,
-        -5840
+        -3520,
+        -5280
       ]
     },
     {
       "parameters": {
-        "content": "# 🛠️ **RESUMEN DE LA LÓGICA (MANTENIMIENTO)** 🔧\n\n## 1. **TELEGRAM TRIGGER** RECIBE EL MENSAJE Y EL **SWITCH** SEPARA LOS COMANDOS Y **SWITCH MEDIOS** (EN PARALELO) DECIDE: FOTO, PDF, VOZ O TEXTO.\n## 2. FOTOS, PDF Y AUDIOS PASAN POR **GEMINI**; TODO LLEGA COMO TEXTO A **GROQ** (BASIC LLM CHAIN).\n## 3. GROQ DEVUELVE JSON: **ADD** (SI ES TICKET, **VALIDA QUE LOS ARTÍCULOS SUMEN EL TOTAL**; LUEGO GUARDA EN SUPABASE, MUESTRA PRESUPUESTO Y TOTAL DEL MES Y AÑADE BOTONES), **QUERY** (RESPONDE CONSULTAS) U **OTRO**.\n## 4. COMANDOS DIRECTOS: /REPORT · /GRAFICO · /PRESUPUESTO · /CONSEJOS · /GASTOS · /BORRAR · /START · /HELP.\n## 5. **SCHEDULE TRIGGER** ENVÍA CADA SEMANA EL RESUMEN A TODOS LOS USUARIOS.\n## 6. TODAS LAS RESPUESTAS SALEN POR NODOS **TELEGRAM**; LOS DATOS VIVEN EN **SUPABASE**.",
-        "height": 704,
-        "width": 644,
+        "content": "## 🛠️ RESUMEN DE LA LÓGICA (MANTENIMIENTO) 🔧\n\n### 1. Entrada y ruteo\nEl Telegram Trigger recibe todo lo que llega al bot: mensajes, toques de botón y búsquedas inline. El Switch de comandos y el Switch medios (en paralelo) deciden si es un comando, una foto, un PDF, una nota de voz o texto.\n\n### 2. Fotos, PDF y audios\nPasan por Gemini, que lee el comprobante (comercio, artículos, subtotal, IVA, total) o transcribe el audio. Todo llega como texto al Basic LLM Chain de Groq.\n\n### 3. Groq devuelve JSON\n**add:** si es un ticket, valida que subtotal + IVA − descuento + propina = total y que los artículos sumen. Si no cuadra, avisa y no guarda. Si cuadra, guarda en Supabase, muestra el presupuesto y el total del mes y añade botones.\n**query:** responde consultas.\n**otro:** responde con un mensaje amable.\n\n### 4. Botones bajo cada gasto\nCambiar categoría, método de pago o Deshacer. El mismo mensaje se edita en su lugar, y cada cambio se filtra por el id del gasto y por el usuario.\n\n### 5. Comandos directos\n/report (con calendario) · /grafico · /presupuesto · /consejos · /gastos · /borrar · /start · /help\n\n### 6. Modo inline\nDesde cualquier chat: @bot 5 almuerzo registra un gasto y @bot saldo muestra tu saldo.\n\n### 7. Resumen semanal\nEl Schedule Trigger envía cada semana el resumen a todos los usuarios.\n\n### 8. Respuestas y datos\nTodas las respuestas salen por nodos Telegram. Los datos viven en Supabase (usuarios, transacciones, presupuestos).",
+        "height": 672,
+        "width": 708,
         "color": 2
       },
-      "id": "6cc9a562-6bd8-4783-8a26-c031971b1b9f",
+      "id": "580aece1-a49e-4fb7-9896-0c9b25f4a13b",
       "name": "Sticky Note40",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -240,
-        -1872
+        -224,
+        -1312
       ]
     },
     {
       "parameters": {
         "content": "## 🗓️ CALENDARIO DE REPORTES\nAL ESCRIBIR /REPORT SE ABRE UN CALENDARIO CON BOTONES: ELIGE LA FECHA DE INICIO Y LUEGO LA FINAL",
         "height": 860,
-        "width": 805,
+        "width": 997,
         "color": 5
       },
-      "id": "60d2ae5b-0f0c-49a7-9d84-5c14036118c0",
+      "id": "e73ed4ad-38d9-4e85-a149-92e506256f9a",
       "name": "Sticky Note43",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3530,
-        -3510
+        -4560,
+        -3888
       ]
     },
     {
       "parameters": {
         "content": "## 🔘 BOTONES POR GASTO\nCAMBIAR CATEGORÍA, MÉTODO DE PAGO O DESHACER: EL MENSAJE SE EDITA EN SU LUGAR",
-        "height": 750,
-        "width": 780,
+        "height": 862,
+        "width": 1004,
         "color": 2
       },
-      "id": "f7ac53b3-2ec9-4fda-a613-e3af9da559f4",
+      "id": "a99c8a3e-3da8-4268-b311-f77e11de55d3",
       "name": "Sticky Note44",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3540,
-        -2820
+        -4560,
+        -3008
       ]
     },
     {
       "parameters": {
         "content": "## 🔎 MODO INLINE\nDESDE CUALQUIER CHAT: @BOT 5 ALMUERZO REGISTRA UN GASTO Y @BOT SALDO MUESTRA TU SALDO",
         "height": 730,
-        "width": 670,
+        "width": 1006,
         "color": 6
       },
-      "id": "ec3ce0ef-64df-4e35-a875-60be3d2d6710",
+      "id": "1e979681-421d-4d95-90d7-afc6c090fba5",
       "name": "Sticky Note45",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -3260,
-        -2060
+        -4560,
+        -2128
       ]
     },
     {
@@ -710,12 +711,12 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        -3472,
-        -5168
+        -3456,
+        -4608
       ],
-      "id": "7a340627-5895-44c1-9a52-36de5ce9b19c",
+      "id": "c202e6ed-d33d-4257-87f4-7eb5e1d6b4e4",
       "name": "Telegram Trigger",
-      "webhookId": "e08919aa-94eb-4889-a228-c8af4d8a0911",
+      "webhookId": "d99f548d-2d68-4fe1-91c6-f86e270a68a8",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -983,10 +984,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -3104,
-        -5168
+        -3088,
+        -4608
       ],
-      "id": "d6c99384-8cb7-4d87-83a8-c8aa095a0fa6",
+      "id": "c55f27c0-aeb0-4785-a06e-e119953ec958",
       "name": "Switch"
     },
     {
@@ -998,12 +999,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2528,
-        -1248
+        -2512,
+        -688
       ],
-      "id": "7aec982b-3d4d-43f6-bf60-34dc74c9db97",
+      "id": "8ccb6001-2dbf-4e8e-875d-ff7bf616d1dd",
       "name": "Get a file",
-      "webhookId": "7a22e1a7-678f-4d71-8c43-1c98b5eb98e2",
+      "webhookId": "b5a7ba1c-5e33-47cf-8f52-03020f54db9f",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1028,10 +1029,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        -2304,
-        -1248
+        -2288,
+        -688
       ],
-      "id": "33dd0efa-c9e3-43cb-88ca-ec52eefb7dac",
+      "id": "b1ea3380-246f-4ca8-bb43-59aacb07f998",
       "name": "Analyze an image",
       "retryOnFail": true,
       "waitBetweenTries": 3000,
@@ -1054,12 +1055,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        256,
-        -5456
+        16,
+        -4912
       ],
-      "id": "e5b1679b-9f0f-4d5f-962c-7b56f5f7e834",
+      "id": "032055d9-8b2e-4b86-a178-3b10f13d33f4",
       "name": "Send a text message",
-      "webhookId": "c7ba95cb-9de2-4392-9592-1ce710cfa2e4",
+      "webhookId": "ecadc67d-f306-4331-9f5f-8332e891c84c",
       "executeOnce": true,
       "credentials": {
         "telegramApi": {
@@ -1085,10 +1086,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2080,
-        -416
+        -2064,
+        144
       ],
-      "id": "b6d9d11d-2436-48d2-acc4-4014082e277d",
+      "id": "663b32c0-7a60-41eb-87df-a8e7bd2b77c6",
       "name": "Edit Fields"
     },
     {
@@ -1098,10 +1099,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1440,
-        -1664
+        -1424,
+        -1104
       ],
-      "id": "e85e58f8-43bb-432d-a1da-3fa7f1061305",
+      "id": "9bf5bc45-b0ec-4a21-b4a6-94430d26f516",
       "name": "Code in JavaScript1"
     },
     {
@@ -1113,12 +1114,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2528,
-        -688
+        -2512,
+        -128
       ],
-      "id": "68239574-dc7a-421f-b21f-bd32d41ae919",
+      "id": "d09f9908-62e5-4edf-9d31-a35d390a6602",
       "name": "Get a file1",
-      "webhookId": "14dc1a87-287e-4805-90dd-b71b8a5d3c3c",
+      "webhookId": "c082ca99-46ad-41e2-9c21-0e928b32cf68",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1143,10 +1144,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        -2304,
-        -688
+        -2288,
+        -128
       ],
-      "id": "2c4bc691-9bbc-4a82-9c81-af99bce6d2e5",
+      "id": "40c7197d-bb47-47bb-8666-4b7e90e76dd3",
       "name": "Analyze audio",
       "retryOnFail": true,
       "waitBetweenTries": 3000,
@@ -1175,10 +1176,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2080,
-        -688
+        -2064,
+        -128
       ],
-      "id": "fb8811cf-9df3-4a74-af5c-63e8134b3bec",
+      "id": "d0dac48a-33e9-4c8b-9747-3d1ee54f904a",
       "name": "Edit Fields1"
     },
     {
@@ -1190,12 +1191,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2528,
-        -976
+        -2512,
+        -416
       ],
-      "id": "82d8f0e9-64b0-4d23-b8c2-f2f7e3e7ffc9",
+      "id": "b5b0180d-2853-43ab-8297-ef301e8530ba",
       "name": "Get a file2",
-      "webhookId": "79c16b4a-5c75-4e62-bee6-994f58f4fd6c",
+      "webhookId": "23c788a2-2366-4c40-8642-2f696fa68108",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1219,10 +1220,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        -2304,
-        -976
+        -2288,
+        -416
       ],
-      "id": "ff144427-9c73-4e62-a910-3c7af8a8d59e",
+      "id": "b8444745-34b8-4175-abbc-8651af715a81",
       "name": "Analyze document",
       "retryOnFail": true,
       "waitBetweenTries": 3000,
@@ -1251,10 +1252,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2080,
-        -976
+        -2064,
+        -416
       ],
-      "id": "533827ad-3796-407a-8503-026d98ad3abf",
+      "id": "98ea6468-806b-40a7-bfd5-42063e55aae5",
       "name": "Edit Fields2"
     },
     {
@@ -1268,12 +1269,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -3344,
-        -592
+        -3328,
+        -32
       ],
-      "id": "cb9fc3d6-c27f-4a4a-a2ea-3d4f97cf6022",
+      "id": "db418030-7b2c-4554-a46d-4f799e9cd796",
       "name": "Send a text message1",
-      "webhookId": "85fbc542-f5c8-477f-aca5-be9db39eff8c",
+      "webhookId": "0620da48-dffc-4083-ad61-65a07fc629da",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1327,10 +1328,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -848,
-        -2064
+        -816,
+        -1536
       ],
-      "id": "58ea4d3f-2a30-4b2f-bf2d-42af770d8f53",
+      "id": "d65e7743-cd0d-45e8-b26b-ce9c22c0e8ec",
       "name": "If"
     },
     {
@@ -1345,12 +1346,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1872,
-        -4528
+        -1856,
+        -3968
       ],
-      "id": "8dc58eb6-99e1-4e10-906d-0022801ff4b4",
+      "id": "b9ef542a-d33f-409e-90ea-00f42650a96e",
       "name": "Send a text message2",
-      "webhookId": "9d703577-1fd3-4f06-8d17-86cd9722496e",
+      "webhookId": "a5b85b9f-ea13-413a-a0ee-dc3de0e135f1",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1365,10 +1366,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2480,
-        -5248
+        -2464,
+        -4688
       ],
-      "id": "6e4447d4-351a-4b88-a70e-c0c51999af4e",
+      "id": "2e6f726a-2158-4723-8b32-5b141ca0536a",
       "name": "Parsear report"
     },
     {
@@ -1399,10 +1400,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -2256,
-        -5248
+        -2240,
+        -4688
       ],
-      "id": "79f2fb62-069f-4340-bb38-a0ca4ca5d9f8",
+      "id": "82b3ba14-7a4b-42c2-933a-47e5dca497bf",
       "name": "If1"
     },
     {
@@ -1414,12 +1415,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2032,
-        -5120
+        -2016,
+        -4560
       ],
-      "id": "69fcfa98-51ca-40a3-a7c3-4583225b3ea2",
+      "id": "2a27e0e3-1ebd-46b3-8779-c3a91772bfda",
       "name": "Send a text message3",
-      "webhookId": "fe2b488f-ed16-4c07-bba7-129a416cbc0e",
+      "webhookId": "03602f22-a182-474b-b52f-de2303a4f01f",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1434,10 +1435,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1792,
-        -5296
+        -1776,
+        -4736
       ],
-      "id": "4dffd444-8dec-4323-a964-ccba0559d431",
+      "id": "3fc08aa1-04a6-4e21-b431-2364ccff8671",
       "name": "Code in JavaScript2"
     },
     {
@@ -1457,10 +1458,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2080,
-        -1248
+        -2064,
+        -688
       ],
-      "id": "9109a82a-559c-40dd-83ad-81e1aa465609",
+      "id": "c178921e-b3fc-4aa5-ba00-b23749358922",
       "name": "Edit Fields4"
     },
     {
@@ -1495,10 +1496,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -592,
-        -2064
+        -560,
+        -1536
       ],
-      "id": "25bc6ead-2f37-4424-89a8-4fd762e08e0c",
+      "id": "f9fd69d0-a449-405f-a2f0-955cc0999f95",
       "name": "Create a row",
       "credentials": {
         "supabaseApi": {
@@ -1525,10 +1526,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2032,
-        -5296
+        -2016,
+        -4736
       ],
-      "id": "32c6ec2b-488a-49db-8316-43e70be98832",
+      "id": "82fa7655-be8f-4090-92b7-3bb4ea897374",
       "name": "Get many rows",
       "alwaysOutputData": true,
       "credentials": {
@@ -1555,10 +1556,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -2336,
-        -1680
+        -2320,
+        -1120
       ],
-      "id": "f71744e4-f6bf-401d-aad0-dad0557be022",
+      "id": "3ae5b291-5666-4726-b940-62117e37e50d",
       "name": "Edit Fields3"
     },
     {
@@ -1569,10 +1570,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        -1680,
-        -1488
+        -1664,
+        -928
       ],
-      "id": "2aa24c17-811b-493d-8cdd-97f61878c76d",
+      "id": "da813eed-9852-45c7-988d-a470f2acc43f",
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
@@ -1584,16 +1585,16 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Eres el asistente de un gestor de gastos personales. Hoy es {{ $now.format('yyyy-MM-dd') }}.\n\nResponde SOLO con JSON válido, sin markdown ni explicaciones:\n{\"accion\":\"add|query\",\"gastos\":[{\"monto\":number,\"categoria\":\"comida|transporte|servicios|salud|ocio|ropa|otros\",\"descripcion\":string,\"fecha\":\"YYYY-MM-DD\"}],\"consulta\":{\"categoria\":\"comida|transporte|servicios|salud|ocio|ropa|otros|null\",\"periodo\":\"hoy|ayer|semana|mes|mes_pasado|todo|fechas\",\"desde\":\"YYYY-MM-DD|null\",\"hasta\":\"YYYY-MM-DD|null\"},\"ticket\":{\"comercio\":string|null,\"articulos\":[{\"nombre\":string,\"precio_total\":number}],\"subtotal\":number|null,\"iva\":number|null,\"descuento\":number|null,\"propina\":number|null,\"total\":number},\"respuesta\":string}\n\nReglas:\n- add → pon UN objeto en \"gastos\" por cada gasto mencionado; \"consulta\" va null.\n- query → el usuario pregunta cuánto gastó; \"gastos\" va vacío. En \"consulta\": categoria solo si la menciona (si no, null); periodo según lo que pida (si no dice, \"mes\"); usa \"fechas\" con desde y hasta solo para fechas concretas.\n- Si un gasto no trae fecha, usa hoy.\n- ticket → SOLO cuando el mensaje es la transcripción de un comprobante (ticket o factura): \"comercio\" es el nombre comercial; \"articulos\" lista SOLO los artículos con su precio_total (sin impuestos, propina ni descuentos); \"subtotal\", \"iva\", \"descuento\" y \"propina\" van como número si aparecen impresos y null si no aparecen o dicen ILEGIBLE; \"total\" es el TOTAL A PAGAR y se usa también como monto del gasto. Las fechas de Ecuador vienen día/mes/año: conviértelas a YYYY-MM-DD. Copia los números tal cual, no los corrijas ni los inventes. Cuando hay ticket, la accion es \"add\" y \"gastos\" lleva SIEMPRE UN solo objeto: monto = total, categoria según lo comprado, descripcion = comercio y lo principal comprado (máx. 60 caracteres) y fecha = la del ticket (o hoy si no aparece). En cualquier otro caso \"ticket\" va null.\n- Si el mensaje dice NO ES UN COMPROBANTE, o el total es ILEGIBLE, responde accion otro con una respuesta amable pidiendo una foto más clara.\n- \"respuesta\": breve y amable en español. Si es query, di solo algo corto como \"Revisando tus gastos…\"; nunca inventes cifras. \n- otro → saludos, agradecimientos, preguntas generales o cualquier mensaje que no registre ni consulte gastos; \"gastos\" va vacío y \"consulta\" va null. En \"respuesta\" contesta de forma amable y breve (por ejemplo, saluda por su nombre).\n- Usa query SOLO si el usuario pregunta cuánto gastó o pide ver sus gastos.\n\nNombre del usuario: {{ $('Telegram Trigger').first().json.message.from.first_name }}. Salúdalo por su nombre en \"respuesta\" cuando sea natural.\nMensaje del usuario: {{ $json.entrada }}",
+        "text": "=Eres el asistente de un gestor de gastos personales. Hoy es {{ $now.format('yyyy-MM-dd') }}.\n\nResponde SOLO con JSON válido, sin markdown ni explicaciones:\n{\"accion\":\"add|query\",\"gastos\":[{\"monto\":number,\"categoria\":\"comida|transporte|servicios|salud|ocio|ropa|otros\",\"descripcion\":string,\"fecha\":\"YYYY-MM-DD\"}],\"consulta\":{\"categoria\":\"comida|transporte|servicios|salud|ocio|ropa|otros|null\",\"periodo\":\"hoy|ayer|semana|mes|mes_pasado|todo|fechas\",\"desde\":\"YYYY-MM-DD|null\",\"hasta\":\"YYYY-MM-DD|null\"},\"ticket\":{\"comercio\":string|null,\"articulos\":[{\"nombre\":string,\"precio_total\":number}],\"subtotal\":number|null,\"iva\":number|null,\"descuento\":number|null,\"propina\":number|null,\"total\":number},\"respuesta\":string}\n\nReglas:\n- add → pon UN objeto en \"gastos\" por cada gasto mencionado; \"consulta\" va null.\n- query → el usuario pregunta cuánto gastó; \"gastos\" va vacío. En \"consulta\": categoria solo si la menciona (si no, null); periodo según lo que pida (si no dice, \"mes\"); usa \"fechas\" con desde y hasta solo para fechas concretas.\n- Si un gasto no trae fecha, usa hoy.\n- ticket → SOLO cuando el mensaje es la transcripción de un comprobante (ticket o factura): \"comercio\" es el nombre comercial; \"articulos\" lista SOLO los artículos con su precio_total (sin impuestos, propina ni descuentos); \"subtotal\", \"iva\", \"descuento\" y \"propina\" van como número si aparecen impresos y null si no aparecen o dicen ILEGIBLE; \"total\" es el TOTAL A PAGAR y se usa también como monto del gasto. Las fechas de Ecuador vienen día/mes/año: conviértelas a YYYY-MM-DD. Copia los números tal cual, no los corrijas ni los inventes. Cuando hay ticket, la accion es \"add\" y \"gastos\" lleva SIEMPRE UN solo objeto: monto = total, categoria según lo comprado, descripcion = comercio y lo principal comprado (máx. 60 caracteres) y fecha = la del ticket (o hoy si no aparece). En cualquier otro caso \"ticket\" va null.\n- Si el mensaje dice NO ES UN COMPROBANTE, o el total es ILEGIBLE, responde accion otro con una respuesta amable pidiendo una foto más clara.\n- \"respuesta\": breve y amable en español. Si es query, di solo algo corto como \"Revisando tus gastos…\"; nunca inventes cifras.\n- otro → saludos, agradecimientos, preguntas generales o cualquier mensaje que no registre ni consulte gastos; \"gastos\" va vacío y \"consulta\" va null. En \"respuesta\" contesta de forma amable y breve (por ejemplo, saluda por su nombre).\n- Usa query SOLO si el usuario pregunta cuánto gastó o pide ver sus gastos.\n\nNombre del usuario: {{ $('Telegram Trigger').first().json.message.from.first_name }}. Salúdalo por su nombre en \"respuesta\" cuando sea natural.\nMensaje del usuario: {{ $json.entrada }}",
         "batching": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -1680,
-        -1664
+        -1664,
+        -1104
       ],
-      "id": "a4ba3df0-61ea-4b66-9d88-af27fd99e717",
+      "id": "425b7095-19bd-49ee-9459-c72a9e4dd60a",
       "name": "Basic LLM Chain"
     },
     {
@@ -1603,10 +1604,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2480,
-        -5520
+        -2464,
+        -4960
       ],
-      "id": "a2096d6a-55c6-491d-8851-23973a2033d0",
+      "id": "71451102-0bdb-4634-9b84-bae364c7ad4b",
       "name": "Parsear grafico"
     },
     {
@@ -1626,10 +1627,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2256,
-        -5520
+        -2240,
+        -4960
       ],
-      "id": "17703683-ead5-4d2a-a988-85f144f47019",
+      "id": "7b72b398-c02b-4b55-b35f-92c37bb24709",
       "name": "Get many rows1",
       "alwaysOutputData": true,
       "credentials": {
@@ -1646,10 +1647,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2032,
-        -5520
+        -2016,
+        -4960
       ],
-      "id": "0f6c66dd-b1a1-46a6-be1e-449349df9d5b",
+      "id": "9e3c7afe-6934-4953-9fac-d9b3f63c0f09",
       "name": "Armar grafico"
     },
     {
@@ -1680,10 +1681,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -1792,
-        -5520
+        -1776,
+        -4960
       ],
-      "id": "05215027-c238-41f3-9b72-49768524e947",
+      "id": "3820f508-f462-4cf0-b435-c6ee4b281e31",
       "name": "If2"
     },
     {
@@ -1698,12 +1699,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1568,
-        -5520
+        -1552,
+        -4960
       ],
-      "id": "75644aeb-b2be-4f0f-84ef-79b503d2e1b9",
+      "id": "7b6634e3-9c01-4356-88db-37252df5308f",
       "name": "Send a photo message",
-      "webhookId": "0ea265bb-96e2-42c7-a6c7-8db3dd63be01",
+      "webhookId": "aad92ffc-44bb-4a6b-8842-889aeef498ea",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1734,10 +1735,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2416,
-        -4640
+        -2400,
+        -4080
       ],
-      "id": "2bfa81d0-2c59-49d7-a728-9a7d62b9727f",
+      "id": "2f6b7197-1c6c-40c3-b21b-a7d8f3750c54",
       "name": "Create a row1",
       "credentials": {
         "supabaseApi": {
@@ -1775,10 +1776,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -2272,
-        -4016
+        -2256,
+        -3456
       ],
-      "id": "1eb9faf3-8d39-438d-b788-99bd9b12b34e",
+      "id": "03085435-f123-4fff-b9a8-adb095bf1a13",
       "name": "If3"
     },
     {
@@ -1792,12 +1793,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2048,
-        -3872
+        -2032,
+        -3312
       ],
-      "id": "98d26736-3417-41a2-8f5a-90039db0e3e9",
+      "id": "741affa7-a113-4f20-aa85-df84f58d04a9",
       "name": "Send a text message4",
-      "webhookId": "ba945f26-e2bc-41f3-8702-05f551214d85",
+      "webhookId": "a164f38a-47cb-4878-9be7-87186bc5c687",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1828,10 +1829,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2048,
-        -4016
+        -2032,
+        -3456
       ],
-      "id": "26059a00-3166-40d2-932f-29d5b56f5659",
+      "id": "b44d83bb-fa4d-43ee-903f-7385047c7aff",
       "name": "Delete a row",
       "alwaysOutputData": true,
       "credentials": {
@@ -1848,10 +1849,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2496,
-        -4016
+        -2480,
+        -3456
       ],
-      "id": "b37a4935-31b6-48bb-9e85-43d50a4076f5",
+      "id": "543204ff-505c-4a81-9de4-72eebc9cecc4",
       "name": "Parsear presupuesto"
     },
     {
@@ -1877,10 +1878,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -1808,
-        -4016
+        -1792,
+        -3456
       ],
-      "id": "dbfad15a-e2c3-4cc6-8089-00bb260d270e",
+      "id": "2c9c9b83-9200-4b4f-b5b3-0104d82e2d52",
       "name": "Create a row2",
       "credentials": {
         "supabaseApi": {
@@ -1900,12 +1901,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1584,
-        -4016
+        -1568,
+        -3456
       ],
-      "id": "0d66fcd1-49b7-46a9-87d2-c00cfee03955",
+      "id": "87a9277a-c441-4b3b-9faa-bb563cad222c",
       "name": "Send a text message5",
-      "webhookId": "cfb49a03-9037-448a-97e9-c119846f03b6",
+      "webhookId": "51d6a5e2-ae99-4be4-800e-6a61a7e03d44",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -1930,10 +1931,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -368,
-        -2064
+        -336,
+        -1536
       ],
-      "id": "6bd3974b-2e4a-42ec-99fc-acbaacbe1ae3",
+      "id": "40ac9e02-5d03-4b89-903b-eb24e106a8f7",
       "name": "Get presupuestos",
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -1961,10 +1962,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -128,
-        -2064
+        -96,
+        -1536
       ],
-      "id": "15b5bcec-072b-4dac-b827-04514cfd08f5",
+      "id": "f3adc8e9-2449-4377-b983-ea5b95af3567",
       "name": "Get transacciones",
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -1993,10 +1994,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -768,
-        -1568
+        -752,
+        -1008
       ],
-      "id": "2268c9cb-a374-478b-9d10-8b93a5a3de4e",
+      "id": "5221eb48-7ff5-4862-802f-021ff482a040",
       "name": "Get consultas",
       "credentials": {
         "supabaseApi": {
@@ -2032,10 +2033,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -1216,
-        -1664
+        -1200,
+        -1104
       ],
-      "id": "478a4477-b3d9-4a15-b62b-34ae58bc3072",
+      "id": "29869742-8754-4179-8452-c9891fa35d09",
       "name": "IF consulta"
     },
     {
@@ -2045,10 +2046,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -544,
-        -1568
+        -528,
+        -1008
       ],
-      "id": "efe30512-cd32-4628-9cba-a22aa0acf390",
+      "id": "75ef6779-80f8-4790-80f3-8d86536f4fa1",
       "name": "Responder consulta"
     },
     {
@@ -2059,9 +2060,9 @@
       "typeVersion": 2,
       "position": [
         96,
-        -2064
+        -1536
       ],
-      "id": "eaf38a13-f237-41c1-bd3c-7eb29831f835",
+      "id": "fd9ccf06-7906-49f3-b089-e006e9c9ee16",
       "name": "Calcular alertas"
     },
     {
@@ -2082,10 +2083,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2496,
-        -3360
+        -2480,
+        -2800
       ],
-      "id": "ab138004-b45d-487a-b86d-2137803558f5",
+      "id": "b28dcb18-fa43-48ce-9ed8-4723239f73ff",
       "name": "Get gastos",
       "alwaysOutputData": true,
       "credentials": {
@@ -2102,10 +2103,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2272,
-        -3360
+        -2256,
+        -2800
       ],
-      "id": "21e67f9a-c587-4ab2-9b13-fb7a0206d62d",
+      "id": "e71ce23d-cc47-403f-a911-b5bf8523540c",
       "name": "Resumir gastos"
     },
     {
@@ -2136,10 +2137,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -2080,
-        -3360
+        -2064,
+        -2800
       ],
-      "id": "58fafdcf-73ec-46d4-800e-6906d7c08ddf",
+      "id": "0df09172-227c-4f11-a6c7-319fbd34a4b6",
       "name": "IF"
     },
     {
@@ -2151,10 +2152,10 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -1600,
-        -3472
+        -1584,
+        -2912
       ],
-      "id": "97fcf0a3-c1f1-4cb4-9ec3-30f5471f02dc",
+      "id": "93ceb2a7-dfe8-4703-8f56-db036c72c808",
       "name": "Basic LLM Chain1"
     },
     {
@@ -2165,10 +2166,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        -1600,
-        -3264
+        -1584,
+        -2704
       ],
-      "id": "2e5920d7-e41a-4029-bbc6-3358a1333799",
+      "id": "7607ebb1-1dd6-4ba4-a858-581aa4cec01e",
       "name": "Groq Chat Model1",
       "credentials": {
         "groqApi": {
@@ -2188,12 +2189,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1136,
-        -3360
+        -1120,
+        -2800
       ],
-      "id": "4a38c237-a0ba-46c6-9366-3b83be438535",
+      "id": "3167528f-8d52-4c24-88ee-8fcc198d6b24",
       "name": "Send a text message6",
-      "webhookId": "3d2a621b-3e00-4430-9985-54cad274ac18",
+      "webhookId": "48a8777e-5720-42e2-a018-a7852bba6b06",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -2214,10 +2215,10 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
       "position": [
-        -1680,
-        -1056
+        -1664,
+        -496
       ],
-      "id": "a5e600df-aff7-4065-9e39-d9d6617493b1",
+      "id": "723cc768-c588-49ae-b8d7-a0263265076c",
       "name": "Schedule Trigger"
     },
     {
@@ -2229,10 +2230,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -1440,
-        -1056
+        -1424,
+        -496
       ],
-      "id": "7efd93bb-393b-4d29-98f7-e3791e1000e0",
+      "id": "3f789ae6-1290-43ca-ad41-1be8b3f4abf5",
       "name": "Get usuarios",
       "alwaysOutputData": true,
       "credentials": {
@@ -2251,10 +2252,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -1216,
-        -1056
+        -1200,
+        -496
       ],
-      "id": "7d36cbe5-c5e5-4756-95c0-098e07569eb3",
+      "id": "41b6ca09-2ae7-4422-a58e-d3c85423178a",
       "name": "Get transacciones1",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -2272,10 +2273,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -992,
-        -1056
+        -976,
+        -496
       ],
-      "id": "b82cd5e5-57b2-42e1-9a10-771f1c3075d9",
+      "id": "903fe279-5feb-4f06-8abe-ba9212b50165",
       "name": "Code in JavaScript"
     },
     {
@@ -2289,12 +2290,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -752,
-        -1056
+        -736,
+        -496
       ],
-      "id": "1f23f487-99a6-432a-ba3f-33113dc950a1",
+      "id": "86359e1e-55ff-4fe9-b0da-c0ddfe99a246",
       "name": "Send a text message7",
-      "webhookId": "7619e5b4-782d-4977-838b-999188c8b6d8",
+      "webhookId": "e45c2089-f5bc-4e49-acf0-3167bf7b044d",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -2321,10 +2322,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2528,
-        -2864
+        -2512,
+        -2304
       ],
-      "id": "305ae6ef-6ef5-4402-8855-ebdb51e5662c",
+      "id": "e92b460d-f75c-49f3-9af3-5f3dc44522e2",
       "name": "Get ultimos",
       "alwaysOutputData": true,
       "credentials": {
@@ -2341,10 +2342,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2048,
-        -2864
+        -2032,
+        -2304
       ],
-      "id": "36f246aa-05f4-4ef2-97d7-e6e6931766c9",
+      "id": "d850a79e-e508-4be8-bcd6-3c507cea2977",
       "name": "Formatear lista"
     },
     {
@@ -2354,10 +2355,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2560,
-        -2384
+        -2544,
+        -1824
       ],
-      "id": "07d4f558-3f45-467d-ac92-ce7f700f1a1d",
+      "id": "9eadea9a-be40-42a8-8b9d-9b60cda82926",
       "name": "Parsear borrar"
     },
     {
@@ -2495,10 +2496,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -2336,
-        -2384
+        -2320,
+        -1824
       ],
-      "id": "7883d4c4-955e-4f52-81e9-270de2fb560a",
+      "id": "dd4ffaea-0cd5-4a82-9a78-dcec0fea4d06",
       "name": "Switch borrar"
     },
     {
@@ -2524,10 +2525,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -1472,
-        -2608
+        -1456,
+        -2048
       ],
-      "id": "60ce948f-5fed-4771-9f9f-2cfb5740f77e",
+      "id": "d48ab8cf-d9b4-4cca-a066-b2995e164af0",
       "name": "Delete a row1",
       "alwaysOutputData": true,
       "credentials": {
@@ -2556,10 +2557,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2016,
-        -2448
+        -2000,
+        -1888
       ],
-      "id": "21be67e1-74ce-4a82-90bc-f306c231c46a",
+      "id": "3bbec760-bafa-4995-9c3c-450ea0955a1e",
       "name": "Get ultimo",
       "alwaysOutputData": true,
       "credentials": {
@@ -2598,10 +2599,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -1648,
-        -2448
+        -1632,
+        -1888
       ],
-      "id": "817b705d-d588-426f-ac6c-96732e1072ea",
+      "id": "aa66ec88-47a5-4bae-b7c7-55a6eeff39a3",
       "name": "If4"
     },
     {
@@ -2615,12 +2616,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1600,
-        -2128
+        -1584,
+        -1568
       ],
-      "id": "d49f97d2-41a4-4efa-92c1-535e063fbd59",
+      "id": "d0747efd-df46-463b-9da6-7a94a20cccc7",
       "name": "Send a text message8",
-      "webhookId": "01f424d7-858c-4a41-9153-59be5711faa1",
+      "webhookId": "070c5479-ed21-485c-9c20-4bc4d6bc4c1a",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -2645,10 +2646,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -1904,
-        -2176
+        -1888,
+        -1616
       ],
-      "id": "965296d7-401e-4a9b-acd7-a3076736b7f9",
+      "id": "43895468-6ec5-46e7-a7f7-6aa9fe74aae5",
       "name": "Delete a row2",
       "alwaysOutputData": true,
       "credentials": {
@@ -2665,10 +2666,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1360,
-        -2256
+        -1344,
+        -1696
       ],
-      "id": "6d547854-f622-472c-bfcc-d236c6517885",
+      "id": "3b8ec139-7bd5-489f-bbdf-8f3ebd18364b",
       "name": "Confirmar borrado"
     },
     {
@@ -2682,12 +2683,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1904,
-        -2336
+        -1888,
+        -1776
       ],
-      "id": "9e77164f-4ad1-4220-a0ea-42dd85e79f69",
+      "id": "1d9bf1d2-18f8-4058-a770-b8a8c69cbeb9",
       "name": "Send a text message9",
-      "webhookId": "5ef150d2-ceed-47e4-8c19-a36d17302d1e",
+      "webhookId": "b83404ed-4d33-4907-9451-911ce2b64199",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -2706,12 +2707,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2160,
-        -2080
+        -2144,
+        -1520
       ],
-      "id": "0677faa4-aa17-4561-8e89-94c7f8ffe805",
+      "id": "4894af30-ed9b-4b7a-9ccf-4591c0806157",
       "name": "Send a text message10",
-      "webhookId": "03552a48-376e-442b-97f7-f7e2b914eec3",
+      "webhookId": "200bf080-ff1d-401b-b1e3-e391337317b2",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
@@ -2738,10 +2739,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2144,
-        -2560
+        -2128,
+        -2000
       ],
-      "id": "3bd0cf39-b39f-4be4-a4c5-559954c95919",
+      "id": "33271f5d-b569-4170-91c1-da36b429e090",
       "name": "Get many rows2",
       "alwaysOutputData": true,
       "credentials": {
@@ -2758,10 +2759,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1856,
-        -2560
+        -1840,
+        -2000
       ],
-      "id": "7dbfe8a6-65e1-4375-95ec-d085cefe8e27",
+      "id": "7048949b-4896-4899-a6db-c2927bce4654",
       "name": "Code in JavaScript3"
     },
     {
@@ -2949,10 +2950,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -3312,
-        -1200
+        -3296,
+        -640
       ],
-      "id": "e3b907f6-66c1-47e0-8e25-c95bbb17a2ca",
+      "id": "0034aae2-9097-41db-8fe2-2cc05c6609a4",
       "name": "Switch medios"
     },
     {
@@ -2964,11 +2965,11 @@
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        -2608,
-        -1872
+        -2592,
+        -1312
       ],
       "typeVersion": 1,
-      "id": "6961352a-f445-4c4c-9ade-ac6ff09a50b8",
+      "id": "bb8d0d24-5a83-4478-bf63-db4abdcdc8e2",
       "name": "Sticky Note41"
     },
     {
@@ -2999,10 +3000,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -3500,
-        -3400
+        -4528,
+        -3744
       ],
-      "id": "c99665f2-30a3-4994-8278-1be2adc1682a",
+      "id": "f7903f25-ab4f-4398-9fb4-19a7dc758d47",
       "name": "Es callback"
     },
     {
@@ -3012,10 +3013,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -3285,
-        -3400
+        -4256,
+        -3760
       ],
-      "id": "7275d1d8-0710-40d5-9f54-eebbd1b697bc",
+      "id": "238b2efe-40ed-4fb5-85f7-6cd476bbf291",
       "name": "Parsear callback"
     },
     {
@@ -3029,18 +3030,18 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -3500,
-        -3170
+        -4288,
+        -3456
       ],
-      "id": "2f424dc0-b793-4c3f-a4c8-4092f33a0524",
+      "id": "f854214e-3c50-4fe6-93ca-21be6be77393",
       "name": "Responder callback",
+      "webhookId": "0ab25420-c825-4632-a0f5-2dd201e9e998",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
-      },
-      "webhookId": "95eb5143-41d0-466c-9a49-a39a0394bcc4"
+      }
     },
     {
       "parameters": {
@@ -3149,10 +3150,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -3070,
-        -3400
+        -4048,
+        -3792
       ],
-      "id": "fc37a19d-bc04-4f82-9be2-59bd01c86391",
+      "id": "79cfe40c-7964-4c04-89da-0997ea1ef986",
       "name": "Switch callback"
     },
     {
@@ -3162,10 +3163,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2855,
-        -3400
+        -3760,
+        -3808
       ],
-      "id": "0cb98539-db36-464e-8cd4-39ba7d60a921",
+      "id": "42c7c097-48b7-4570-ac5c-418422ee5ade",
       "name": "Armar calendario"
     },
     {
@@ -3568,18 +3569,18 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2855,
-        -3170
+        -3744,
+        -3584
       ],
-      "id": "c3c7eaea-68db-4340-8caf-6b3c25d0202c",
+      "id": "6b0e3479-bbfb-4085-a646-d99b6a965a52",
       "name": "Enviar calendario",
+      "webhookId": "d75fd3ed-8d16-4523-ab1e-d8530b4ae787",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
-      },
-      "webhookId": "8e2d4adc-1a19-4a1d-bb81-c7d696c92899"
+      }
     },
     {
       "parameters": {
@@ -3590,18 +3591,18 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -3070,
-        -3170
+        -3984,
+        -3488
       ],
-      "id": "423308c5-5aa2-48cb-9e64-3bcf75879920",
+      "id": "f75f5352-2ef1-4d13-806b-03fd4915f7dc",
       "name": "Borrar mensaje anterior",
+      "webhookId": "84ee8079-20fa-47ed-b5d7-1a1a9115e202",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
       },
-      "webhookId": "4b2a3352-6597-440b-ba73-76b3a9f87887",
       "onError": "continueRegularOutput"
     },
     {
@@ -3622,10 +3623,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -3285,
-        -2940
+        -4112,
+        -3312
       ],
-      "id": "63d13643-9b63-4d8a-914b-4c072ad45ff0",
+      "id": "149e7121-1acb-4044-b06b-c1e997b10969",
       "name": "Get transacciones cal",
       "alwaysOutputData": true,
       "credentials": {
@@ -3642,10 +3643,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -3070,
-        -2940
+        -3904,
+        -3312
       ],
-      "id": "7f044c72-ce8b-4b54-91a0-a14480e9ee91",
+      "id": "3b994cf2-d3a5-479d-bce5-4a8743f89e87",
       "name": "Armar reporte calendario"
     },
     {
@@ -3659,18 +3660,18 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2855,
-        -2940
+        -3744,
+        -3312
       ],
-      "id": "7306eb37-4a90-4f5f-9d4a-ec21cd4e84ed",
+      "id": "d96c263f-4246-4ce9-b5f2-0097630602b6",
       "name": "Enviar reporte calendario",
+      "webhookId": "e8e3464f-baa5-4f6a-b548-4cb9a1f082a6",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
-      },
-      "webhookId": "66187dc7-163b-4774-8608-05024a0b441c"
+      }
     },
     {
       "parameters": {
@@ -3718,18 +3719,18 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        260,
-        -2064
+        288,
+        -1536
       ],
-      "id": "6538a824-6633-4989-bdb3-70da4241112d",
+      "id": "15afbda1-4f38-4edd-9d53-25f667a26314",
       "name": "Enviar gasto guardado",
+      "webhookId": "2be5bf63-dc0f-493e-be93-5d2fff29178c",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
-      },
-      "webhookId": "6a3a7ff6-bd82-4d41-a894-f77721e3524f"
+      }
     },
     {
       "parameters": {
@@ -3762,10 +3763,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -3350,
-        -2642
+        -4336,
+        -2848
       ],
-      "id": "9688c1b0-58ec-4e05-90b0-cc35d1c314dd",
+      "id": "3b11ea69-f301-480d-becc-1a7625eb40e7",
       "name": "Actualizar categoría",
       "alwaysOutputData": true,
       "credentials": {
@@ -3806,10 +3807,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -3350,
-        -2527
+        -4336,
+        -2720
       ],
-      "id": "c6ef4af7-998c-4968-a022-cdcd7aab1226",
+      "id": "5caa4c0a-7fd6-4e7f-8c12-c0dfe6e7dfb9",
       "name": "Actualizar método de pago",
       "alwaysOutputData": true,
       "credentials": {
@@ -3847,10 +3848,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -3230,
-        -1950
+        -4512,
+        -2000
       ],
-      "id": "94703e56-345a-4f07-b138-bfb7f6214330",
+      "id": "22738eef-7d39-4bd6-afb3-c99457af7891",
       "name": "Es inline"
     },
     {
@@ -3860,10 +3861,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -3060,
-        -1950
+        -4288,
+        -2016
       ],
-      "id": "0077be50-30fc-45fc-a692-c58af3380773",
+      "id": "62023c90-47f7-408c-9ace-6effdd463209",
       "name": "Parsear inline"
     },
     {
@@ -3893,10 +3894,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -2890,
-        -1950
+        -4128,
+        -2016
       ],
-      "id": "2983d5a9-bdac-414b-91a2-ff8f22ba7a2d",
+      "id": "1001dcf3-051f-43ab-b504-a48b8d1bd1fa",
       "name": "Es registro inline"
     },
     {
@@ -3931,10 +3932,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2720,
-        -1950
+        -3840,
+        -2032
       ],
-      "id": "5864db72-7aea-4c65-8b3b-55fa5a86e063",
+      "id": "c186c194-4874-4c26-b1cd-0dd3038486bf",
       "name": "Crear gasto inline",
       "credentials": {
         "supabaseApi": {
@@ -3947,9 +3948,7 @@
       "parameters": {
         "chatId": "={{ $('Parsear inline').first().json.user }}",
         "text": "={{ $('Parsear inline').first().json.mensaje }}",
-        "additionalFields": {
-          "appendAttribution": false
-        },
+        "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
           "rows": [
             {
@@ -3984,23 +3983,25 @@
             }
           ]
         },
-        "replyMarkup": "inlineKeyboard"
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2720,
-        -1720
+        -3776,
+        -1760
       ],
-      "id": "2a1de1b6-e9ca-483a-8c32-b919d81e89ea",
+      "id": "463e4f1e-fb4e-4f52-abbd-2615898de72a",
       "name": "Confirmar gasto inline",
+      "webhookId": "d122a507-43b8-4c36-b18b-c6189f74e3d0",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
-      },
-      "webhookId": "0973e6ba-7e18-45a0-8cdd-41a903cffdaa"
+      }
     },
     {
       "parameters": {
@@ -4020,10 +4021,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2890,
-        -1720
+        -4448,
+        -1776
       ],
-      "id": "83e16439-77de-4439-9cfc-8054c6f7cd12",
+      "id": "f41c186c-2b9f-4d12-a9f4-9afc87583a7f",
       "name": "Get transacciones inline",
       "alwaysOutputData": true,
       "credentials": {
@@ -4051,10 +4052,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -2890,
-        -1490
+        -4432,
+        -1568
       ],
-      "id": "676260cf-4658-4cfe-965e-542f3f63192e",
+      "id": "023c091f-5f09-4f04-ba6e-7bad78048c7f",
       "name": "Get presupuestos inline",
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -4072,10 +4073,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -3060,
-        -1490
+        -4240,
+        -1568
       ],
-      "id": "aff8bece-385c-4cd3-9e80-99da46fea2fc",
+      "id": "c0ac1cd0-1b8a-4a4b-a3a8-f8ceb706cc09",
       "name": "Armar resultados inline"
     },
     {
@@ -4085,25 +4086,24 @@
         "queryId": "={{ $json.query_id }}",
         "results": "={{ $json.results }}",
         "additionalFields": {
-          "cache_time": 0,
-          "is_personal": true
+          "cache_time": 0
         }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -3230,
-        -1490
+        -4048,
+        -1568
       ],
-      "id": "7720abcc-3605-4f9e-9d9d-46f1646ea9a2",
+      "id": "24a3041a-dc25-45e9-b68e-63650947c073",
       "name": "Responder inline",
+      "webhookId": "2e2aa7ff-e3e5-45e0-9d28-0922764302ec",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
-      },
-      "webhookId": "3da9814e-36fe-4d77-a0a3-6288c2a5e741"
+      }
     },
     {
       "parameters": {
@@ -4191,10 +4191,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -3500,
-        -2527
+        -4496,
+        -2720
       ],
-      "id": "9aa2e804-97f5-4018-9beb-d392ca106a4c",
+      "id": "0c236fd4-815b-4801-a789-bcb97f8a8918",
       "name": "Gasto - decidir"
     },
     {
@@ -4220,10 +4220,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        -3350,
-        -2412
+        -4336,
+        -2528
       ],
-      "id": "a8511453-0cad-4bb5-9154-67f96ae3ac6c",
+      "id": "56cb8907-4eb6-414d-a755-0156d74040e0",
       "name": "Borrar gasto (botón)",
       "alwaysOutputData": true,
       "credentials": {
@@ -4240,10 +4240,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -3200,
-        -2527
+        -4176,
+        -2736
       ],
-      "id": "9c26ec0e-4451-488d-85af-bc75e7571d0d",
+      "id": "a2a17ac0-f889-41dd-b570-cf499f868ba2",
       "name": "Gasto - armar mensaje"
     },
     {
@@ -4377,10 +4377,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        -3050,
-        -2527
+        -4048,
+        -2720
       ],
-      "id": "7137fa6b-c5dc-4421-99cb-15e4d78c9817",
+      "id": "3dbea240-af1f-4a81-8834-038ce6795035",
       "name": "Gasto - elegir teclado"
     },
     {
@@ -4388,9 +4388,8 @@
         "operation": "editMessageText",
         "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
         "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
-        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
-        "additionalFields": {},
         "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
         "inlineKeyboard": {
           "rows": [
             {
@@ -4424,23 +4423,24 @@
               }
             }
           ]
-        }
+        },
+        "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2900,
-        -2700
+        -3808,
+        -2992
       ],
-      "id": "efde7f3d-d916-4bbb-a5ba-3a985855df2f",
+      "id": "668e0d2d-6051-4bdb-b917-e01bc0648e19",
       "name": "Gasto - mostrar opciones",
+      "webhookId": "200ab19b-49d1-4070-8dd6-fd0647911cce",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
       },
-      "webhookId": "27cbb498-bd70-41dd-b864-70c41e3c8d32",
       "onError": "continueRegularOutput"
     },
     {
@@ -4448,9 +4448,8 @@
         "operation": "editMessageText",
         "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
         "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
-        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
-        "additionalFields": {},
         "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
         "inlineKeyboard": {
           "rows": [
             {
@@ -4526,23 +4525,24 @@
               }
             }
           ]
-        }
+        },
+        "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2900,
-        -2585
+        -3808,
+        -2816
       ],
-      "id": "e8b775c5-2f31-493c-873d-f2252a028348",
+      "id": "c42f98d6-94b5-4776-8503-e6497ae882d9",
       "name": "Gasto - mostrar categorías",
+      "webhookId": "bb29a9c0-672e-4556-9c54-11b3bb6458cb",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
       },
-      "webhookId": "ac095c1d-34ae-4101-be3d-fc0649262b25",
       "onError": "continueRegularOutput"
     },
     {
@@ -4550,9 +4550,8 @@
         "operation": "editMessageText",
         "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
         "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
-        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
-        "additionalFields": {},
         "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
         "inlineKeyboard": {
           "rows": [
             {
@@ -4604,23 +4603,24 @@
               }
             }
           ]
-        }
+        },
+        "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2900,
-        -2470
+        -3808,
+        -2640
       ],
-      "id": "a89102c8-3e5c-4a53-a8b2-82442b30f679",
+      "id": "45efbd10-3d51-4758-b40b-2d569c7cbf6d",
       "name": "Gasto - mostrar pagos",
+      "webhookId": "c2958571-05e1-47d2-b118-f5b0bd474621",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
       },
-      "webhookId": "35cbc682-2fec-45ef-af1b-ba1f58886fdb",
       "onError": "continueRegularOutput"
     },
     {
@@ -4628,9 +4628,8 @@
         "operation": "editMessageText",
         "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
         "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
-        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
-        "additionalFields": {},
         "replyMarkup": "inlineKeyboard",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
         "inlineKeyboard": {
           "rows": [
             {
@@ -4652,23 +4651,24 @@
               }
             }
           ]
-        }
+        },
+        "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2900,
-        -2355
+        -3808,
+        -2496
       ],
-      "id": "c127cbe5-84ec-4446-b299-740d88ce1c72",
+      "id": "2647bdc9-4be4-4838-bbd4-c9a1b359a3e0",
       "name": "Gasto - confirmar borrado",
+      "webhookId": "fcca2770-444e-4afa-88f4-2649f5f556b5",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
       },
-      "webhookId": "8309be37-25d3-4887-9d76-2eeb8214ce58",
       "onError": "continueRegularOutput"
     },
     {
@@ -4682,21 +4682,22 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2900,
-        -2240
+        -3808,
+        -2320
       ],
-      "id": "6b0de51e-beaa-4787-a9f3-018b77ae1292",
+      "id": "83b94f3c-a194-4619-97cd-1e85ea71555a",
       "name": "Gasto - quitar botones",
+      "webhookId": "f1a5d59c-bf17-4357-947a-34180c784b83",
       "credentials": {
         "telegramApi": {
           "id": "PkWxyw3UW9L1kToH",
           "name": "Telegram account"
         }
       },
-      "webhookId": "5845f628-24bc-4faf-8fe5-8e6e947e273a",
       "onError": "continueRegularOutput"
     }
   ],
+  "pinData": {},
   "connections": {
     "Telegram Trigger": {
       "main": [
@@ -5829,5 +5830,16 @@
       ]
     }
   },
-  "pinData": {}
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a7d8fdbe-656e-46f3-95eb-b7e522beccd6",
+  "meta": {
+    "instanceId": "756b2dab7f2a65abd1bb70d3e56b122713bbf7bb8049be7be51df75b08e34a33"
+  },
+  "nodeGroups": [],
+  "id": "KUfuR6JpcBOTq1iT",
+  "tags": []
 }
