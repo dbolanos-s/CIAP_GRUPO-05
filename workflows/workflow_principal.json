@@ -1,0 +1,5833 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤ ㅤㅤㅤㅤㅤ📊 **GENERACIÓN DE GRÁFICOS Y REPORTES** 📈",
+        "height": 798,
+        "width": 1694,
+        "color": 5
+      },
+      "id": "c8ad8fe3-c470-4a12-988a-89fc4b1076a9",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -5712
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📈 /GRAFICO\nGRÁFICA CIRCULAR CON QUICKCHART",
+        "height": 254,
+        "width": 1250,
+        "color": 5
+      },
+      "id": "a4e6dbf8-5742-484d-8f2c-4f9239b805bb",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        -5632
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🧾 /REPORT\nRESUMEN POR CATEGORÍA: CALENDARIO, HOY, SEMANA, MES O FECHA",
+        "height": 420,
+        "width": 1570,
+        "color": 5
+      },
+      "id": "a7d1de93-8424-41df-b7c5-90e5abde112b",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        -5360
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤ ㅤㅤㅤㅤㅤㅤㅤㅤ🆘 **INICIO Y AYUDA** 💡",
+        "height": 598,
+        "width": 1698,
+        "color": 2
+      },
+      "id": "bb030908-c2d7-4c11-b466-2155cafcc48b",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -4896
+      ]
+    },
+    {
+      "parameters": {
+        "content": " ## 👋 /START Y /HELP\n /START REGISTRA AL USUARIO · /HELP MUESTRA LOS COMANDOS",
+        "height": 420,
+        "width": 1590,
+        "color": 2
+      },
+      "id": "4d223fda-7ba8-4e7e-a32e-b89b7798ee4f",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        -4752
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ✉️ **RESPUESTA** 📲",
+        "height": 400,
+        "width": 410,
+        "color": 4
+      },
+      "id": "5e1368a8-65a0-4f80-8528-59a7a9ea20e8",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        176,
+        -5696
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📤 ENVÍO\nRESPUESTA AL USUARIO",
+        "height": 270,
+        "width": 350,
+        "color": 4
+      },
+      "id": "c331befb-c2ca-42f1-9d34-1bc1b4237deb",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        -5584
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ➕ **REGISTRO DE GASTOS (ENTRADAS)** 🧾",
+        "height": 1216,
+        "width": 834,
+        "color": 5
+      },
+      "id": "08b46176-1d2c-4243-99e8-0a32968752f9",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -1456
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ⌨️ /REGISTER_SPENT\nREGISTRA UN GASTO ESCRITO A MANO. EJ: /REGISTER_SPENT ALMUERZO 4.50",
+        "height": 270,
+        "width": 774,
+        "color": "#83721B"
+      },
+      "id": "44c406f9-16d0-4817-b819-839ebee783d4",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -1792
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📷 FOTO O IMAGEN\nGEMINI LEE EL TICKET",
+        "height": 270,
+        "width": 790,
+        "color": 5
+      },
+      "id": "de1c9e03-3759-4496-9c75-4b629822d4e1",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -1376
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📄 PDF\nGEMINI LEE LA FACTURA",
+        "height": 270,
+        "width": 790,
+        "color": 5
+      },
+      "id": "283c8b95-3455-443a-b449-a66ad3bf5dde",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -1104
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🎤 VOZ O AUDIO\nGEMINI TRANSCRIBE EL AUDIO",
+        "height": 270,
+        "width": 790,
+        "color": 5
+      },
+      "id": "9a17f401-fab0-4b08-949e-80507f717467",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -816
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 💬 TEXTO NORMAL\nMENSAJE ESCRITO SIN COMANDO",
+        "height": 270,
+        "width": 790,
+        "color": 5
+      },
+      "id": "d0de209f-a12b-4f5a-b182-ea0e0428393a",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -544
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤ ㅤㅤㅤㅤㅤㅤㅤㅤ🎯 **PRESUPUESTOS** 💰",
+        "height": 582,
+        "width": 1694,
+        "color": 4
+      },
+      "id": "dc5a5764-02b6-417b-bc7c-74526a8b15b9",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -4288
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 💰 /PRESUPUESTO\nFIJA UN LÍMITE MENSUAL POR CATEGORÍA",
+        "height": 420,
+        "width": 1618,
+        "color": 4
+      },
+      "id": "4a147ea8-6f2c-4620-85a2-611751015c01",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2544,
+        -4144
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤ ㅤㅤㅤㅤㅤㅤㅤㅤ💡 **CONSEJOS CON IA** 🤖",
+        "height": 597,
+        "width": 1690,
+        "color": 6
+      },
+      "id": "95d491e8-f1cb-4895-a6f7-6baa708f7f82",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -3696
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 💡 /CONSEJOS\nLA IA RECOMIENDA CÓMO AHORRAR SEGÚN TUS GASTOS",
+        "height": 451,
+        "width": 1614,
+        "color": 6
+      },
+      "id": "6ea4e43b-424e-4ea8-b947-604f5ed8a6be",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -3600
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤ🧠 **CEREBRO IA** 🤖",
+        "height": 580,
+        "width": 850,
+        "color": 6
+      },
+      "id": "bf25b3bc-615c-4b37-a647-379a463788ad",
+      "name": "Sticky Note17",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1760,
+        -1872
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🧠 CEREBRO IA (GROQ)\nCONVIERTE EL MENSAJE EN JSON: ADD · QUERY · OTRO",
+        "height": 434,
+        "width": 758,
+        "color": 6
+      },
+      "id": "5620b5bc-017d-48c5-8e4c-b567dec95e23",
+      "name": "Sticky Note18",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1728,
+        -1776
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 🔎 **CONSULTAS** 💬",
+        "height": 576,
+        "width": 636,
+        "color": 5
+      },
+      "id": "32e5b64c-cad5-408c-9547-8fb911845bdb",
+      "name": "Sticky Note19",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -1872
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔎 CONSULTAS EN LENGUAJE NATURAL\nEJ: \"¿CUÁNTO GASTÉ EN COMIDA?\"",
+        "height": 430,
+        "width": 560,
+        "color": 5
+      },
+      "id": "82c3dab0-4a41-49bd-88cd-a3403f3bbedb",
+      "name": "Sticky Note20",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        -1776
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 💾 **GUARDAR Y ALERTAS** 🚨",
+        "height": 400,
+        "width": 1310,
+        "color": 4
+      },
+      "id": "e0c154ed-0564-462e-b0f6-29b212db778e",
+      "name": "Sticky Note21",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -2288
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🎯 GUARDAR GASTO Y ALERTAS\nGUARDA EN SUPABASE Y AVISA AL 80 % Y 100 % DEL PRESUPUESTO",
+        "height": 270,
+        "width": 1250,
+        "color": 4
+      },
+      "id": "a7e723fa-09fd-495a-8280-0a789a660f14",
+      "name": "Sticky Note22",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        -2192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 🗑️ **GESTIÓN DE GASTOS** 📋",
+        "height": 1207,
+        "width": 1690,
+        "color": 4
+      },
+      "id": "c39a0110-5a52-4bfa-8550-260994fe539e",
+      "name": "Sticky Note23",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -3088
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📋 /GASTOS\nLISTA NUMERADA DE TUS GASTOS",
+        "height": 270,
+        "width": 1646,
+        "color": 4
+      },
+      "id": "3e4b808d-7816-4974-86c8-8d3b96d8aa1c",
+      "name": "Sticky Note24",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -2976
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🗑️ /BORRAR\n/BORRAR N · /BORRAR ULTIMO · /BORRAR TODO",
+        "height": 781,
+        "width": 1646,
+        "color": 4
+      },
+      "id": "a6c7dc2c-8248-4a4b-b587-07274b0e0530",
+      "name": "Sticky Note25",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -2688
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤㅤ❓**FALLBACK** 🤷",
+        "height": 544,
+        "width": 930,
+        "color": 2
+      },
+      "id": "da730ec5-e93b-471d-80ae-b61eb193f11d",
+      "name": "Sticky Note26",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3552,
+        -784
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ❓ MENSAJE NO ENTENDIDO\nSI NO COINCIDE CON NINGÚN COMANDO, EL BOT EXPLICA QUÉ PUEDE PROCESAR",
+        "height": 94,
+        "width": 454,
+        "color": 2
+      },
+      "id": "6f5760a3-9046-473c-a335-8a27910f283e",
+      "name": "Sticky Note27",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3136,
+        -592
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤㅤㅤ📅 **RESUMEN SEMANAL AUTOMÁTICO** ⏰",
+        "height": 480,
+        "width": 1502,
+        "color": 5
+      },
+      "id": "a53af06e-312d-45c4-abdb-aa90f7ca0535",
+      "name": "Sticky Note28",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1760,
+        -1280
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 📅 RESUMEN SEMANAL\nCADA SEMANA SE ENVÍA A CADA USUARIO EL RESUMEN DE SUS GASTOS",
+        "height": 302,
+        "width": 1378,
+        "color": 5
+      },
+      "id": "eab18439-b061-48bd-b0de-cc406bd780e6",
+      "name": "Sticky Note29",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1728,
+        -1184
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 🚀 **INICIO DE AUTOMATIZACIÓN** ⚙️",
+        "height": 4908,
+        "width": 932,
+        "color": 3
+      },
+      "id": "6aa040ce-d542-401f-8f22-74beefe29024",
+      "name": "Sticky Note30",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3552,
+        -5712
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## TRIGGER TELEGRAM\nSE ACTIVA CON CUALQUIER MENSAJE, FOTO, PDF O AUDIO DEL USUARIO",
+        "height": 500,
+        "width": 300,
+        "color": 3
+      },
+      "id": "309fe637-78ca-49de-9a65-5e17f14db91d",
+      "name": "Sticky Note31",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3536,
+        -5456
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CLASIFICADORES EN PARALELO\n### SWITCH · COMANDOS: /GRAFICO · /REPORT · /START · /HELP · /REGISTER_SPENT · /PRESUPUESTO · /CONSEJOS · /GASTOS · /BORRAR\n### SWITCH MEDIOS · FOTO · IMAGEN · PDF · VOZ · AUDIO · TEXTO · FALLBACK",
+        "height": 700,
+        "width": 520,
+        "color": 3
+      },
+      "id": "bd0c4f7e-17aa-450c-985a-3e0aeae8b7fc",
+      "name": "Sticky Note32",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3200,
+        -5456
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 🤖 **GRUPO #5 – GESTOR DE GASTOS Y FACTURAS PERSONALES POR TELEGRAM (PERSONAL EXPENSE COPILOT)** 💸📲\n\n# 🧩 **WORKFLOW CREADO POR:**\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n# 🎓 **ÁREA 2: AGENTES DE IA Y AUTOMATIZACIÓN** 🌟",
+        "height": 540,
+        "width": 2224
+      },
+      "id": "566213c3-4e3c-4fab-b298-c3b201265af1",
+      "name": "Sticky Note33",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3536,
+        -6416
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 👩‍💻 **SILVIA PAZMIÑO MONTES** 🚀",
+        "height": 96,
+        "width": 480
+      },
+      "id": "6836859a-2611-4927-92ee-9368b5f1f7d7",
+      "name": "Sticky Note34",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3376,
+        -6224
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 👩‍💻 **DOMÉNICA BOLAÑOS LUNA** 💡",
+        "height": 96,
+        "width": 520
+      },
+      "id": "466aff09-7a1b-4d1d-ae0e-d474d424f8b1",
+      "name": "Sticky Note35",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2656,
+        -6224
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 👨‍💻 **KELVIN INTRIAGO PACHECO** ⚙️",
+        "height": 96,
+        "width": 500
+      },
+      "id": "04c41a5e-e5ad-4e8e-99f1-3241c11ad09d",
+      "name": "Sticky Note36",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1888,
+        -6224
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# ✨ **COPILOTO FINANCIERO CON IA: TEXTO, FOTOS DE TICKETS, PDF Y VOZ → SUPABASE → REPORTES Y GRÁFICOS** ✨",
+        "height": 100,
+        "width": 1760
+      },
+      "id": "222e3ff6-4f67-49df-82ab-c7025bad6d7a",
+      "name": "Sticky Note37",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3280,
+        -6080
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 🔗 ENLACES Y CREDENCIALES\n\n# 🤖 BOT DE TELEGRAM: ver t.me/<tu_bot>\n\n# 🔐 CREDENCIALES (se configuran en n8n, NO en este archivo): TELEGRAM · GROQ · GEMINI · SUPABASE",
+        "height": 540,
+        "width": 2006
+      },
+      "id": "c1d41dd0-9ddc-4868-b757-7cfa1d57ca4b",
+      "name": "Sticky Note38",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        -6416
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 💡 **DE QUÉ VA LA IDEA** 🎯\n\n## COPILOTO FINANCIERO POR TELEGRAM QUE REGISTRA COMPRAS CON TEXTO COTIDIANO (\"ALMUERZO $4.50\") O CON LA FOTO DE UN COMPROBANTE. UN MODELO CON VISIÓN EXTRAE LOS DATOS, VALIDA LAS SUMAS Y PERMITE CONSULTAR RESÚMENES DE GASTOS POR CATEGORÍA.\n\n## 📎 INSUMOS: FOTOS REALES DE TICKETS Y FACTURAS, NOTAS DE TEXTO Y LA API PÚBLICA DE QUICKCHART PARA LOS GRÁFICOS.",
+        "height": 100,
+        "width": 4230
+      },
+      "id": "fdb1d57b-bd41-4a6f-91a5-a3af3c9e209c",
+      "name": "Sticky Note39",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3536,
+        -5840
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# 🛠️ **RESUMEN DE LA LÓGICA (MANTENIMIENTO)** 🔧\n\n## 1. **TELEGRAM TRIGGER** RECIBE EL MENSAJE Y EL **SWITCH** SEPARA LOS COMANDOS Y **SWITCH MEDIOS** (EN PARALELO) DECIDE: FOTO, PDF, VOZ O TEXTO.\n## 2. FOTOS, PDF Y AUDIOS PASAN POR **GEMINI**; TODO LLEGA COMO TEXTO A **GROQ** (BASIC LLM CHAIN).\n## 3. GROQ DEVUELVE JSON: **ADD** (SI ES TICKET, **VALIDA QUE LOS ARTÍCULOS SUMEN EL TOTAL**; LUEGO GUARDA EN SUPABASE, MUESTRA PRESUPUESTO Y TOTAL DEL MES Y AÑADE BOTONES), **QUERY** (RESPONDE CONSULTAS) U **OTRO**.\n## 4. COMANDOS DIRECTOS: /REPORT · /GRAFICO · /PRESUPUESTO · /CONSEJOS · /GASTOS · /BORRAR · /START · /HELP.\n## 5. **SCHEDULE TRIGGER** ENVÍA CADA SEMANA EL RESUMEN A TODOS LOS USUARIOS.\n## 6. TODAS LAS RESPUESTAS SALEN POR NODOS **TELEGRAM**; LOS DATOS VIVEN EN **SUPABASE**.",
+        "height": 704,
+        "width": 644,
+        "color": 2
+      },
+      "id": "6cc9a562-6bd8-4783-8a26-c031971b1b9f",
+      "name": "Sticky Note40",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -1872
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🗓️ CALENDARIO DE REPORTES\nAL ESCRIBIR /REPORT SE ABRE UN CALENDARIO CON BOTONES: ELIGE LA FECHA DE INICIO Y LUEGO LA FINAL",
+        "height": 860,
+        "width": 805,
+        "color": 5
+      },
+      "id": "60d2ae5b-0f0c-49a7-9d84-5c14036118c0",
+      "name": "Sticky Note43",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3530,
+        -3510
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔘 BOTONES POR GASTO\nCAMBIAR CATEGORÍA, MÉTODO DE PAGO O DESHACER: EL MENSAJE SE EDITA EN SU LUGAR",
+        "height": 750,
+        "width": 780,
+        "color": 2
+      },
+      "id": "f7ac53b3-2ec9-4fda-a613-e3af9da559f4",
+      "name": "Sticky Note44",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3540,
+        -2820
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔎 MODO INLINE\nDESDE CUALQUIER CHAT: @BOT 5 ALMUERZO REGISTRA UN GASTO Y @BOT SALDO MUESTRA TU SALDO",
+        "height": 730,
+        "width": 670,
+        "color": 6
+      },
+      "id": "ec3ce0ef-64df-4e35-a875-60be3d2d6710",
+      "name": "Sticky Note45",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3260,
+        -2060
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query",
+          "inline_query",
+          "chosen_inline_result"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -3472,
+        -5168
+      ],
+      "id": "7a340627-5895-44c1-9a52-36de5ce9b19c",
+      "name": "Telegram Trigger",
+      "webhookId": "e08919aa-94eb-4889-a228-c8af4d8a0911",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f1ded146-e7f8-471a-8653-8dbab301c66a",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/grafico",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "grafico"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "462dbbe6-b7ed-4a7f-9c27-043b3e917875",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/report",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  },
+                  {
+                    "id": "9016211e-18b0-4385-ab31-51e28073f73f",
+                    "leftValue": "={{ ($json.message?.text ?? '').trim() }}",
+                    "rightValue": "/report",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "report"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "e63cece3-4916-42ba-a952-84bcff083116",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4a996b99-9953-416a-9013-56d6325275ba",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "0082ff94-c660-41a3-99e7-e7b1ac1bd497",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/register_spent",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "registrar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "45f437a8-f28c-49b7-bb61-d8c641282301",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/presupuesto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Presupuesto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f9868caa-64ab-4917-96aa-40fef0d74464",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/consejos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "consejos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "23cde705-ae95-4c07-857c-8807b8169dde",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/gastos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gastos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d50a0d1c-fcf9-45cb-b5c6-3067c538d750",
+                    "leftValue": "={{ $json.message?.text ?? '' }}",
+                    "rightValue": "/borrar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "borrar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d6de14e6-68a1-4285-8205-29e437053d58",
+                    "leftValue": "={{ ($json.message?.text ?? '').trim() }}",
+                    "rightValue": "/report",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "report_calendario"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -3104,
+        -5168
+      ],
+      "id": "d6c99384-8cb7-4d87-83a8-c8aa095a0fa6",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.photo ? $json.message.photo[$json.message.photo.length - 1].file_id : $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2528,
+        -1248
+      ],
+      "id": "7aec982b-3d4d-43f6-bf60-34dc74c9db97",
+      "name": "Get a file",
+      "webhookId": "7a22e1a7-678f-4d71-8c43-1c98b5eb98e2",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "text": "Eres un experto en leer comprobantes de compra de Ecuador (tickets, facturas, notas de venta). Pueden estar arrugados, inclinados o con poca luz: usa la alineación de columnas y palabras clave (TOTAL A PAGAR, SUBTOTAL, SUBTOTAL 15 %, SUBTOTAL 0 %, IVA, DESCUENTO, PROPINA, SERVICIO) para reconstruir cada número. Transcribe en texto plano y sin comentarios: comercio (nombre comercial), fecha tal como aparece (en Ecuador es día/mes/año), UNA LÍNEA POR CADA artículo con su cantidad y el precio total de esa línea, y después SUBTOTAL, DESCUENTO, IVA, PROPINA o SERVICIO y TOTAL A PAGAR, solo los que existan. Copia los números exactamente como aparecen. NO inventes valores: si algo no se lee, escribe ILEGIBLE. Si la imagen o el documento NO es un comprobante de compra, responde solo: NO ES UN COMPROBANTE.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -2304,
+        -1248
+      ],
+      "id": "33dd0efa-c9e3-43cb-88ca-ec52eefb7dac",
+      "name": "Analyze an image",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mrcmRRL7q9fjbjaZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.respuesta ?? $json.mensaje ?? $('Code in JavaScript1').first().json.respuesta ?? 'Listo ✅' }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -5456
+      ],
+      "id": "e5b1679b-9f0f-4d5f-962c-7b56f5f7e834",
+      "name": "Send a text message",
+      "webhookId": "c7ba95cb-9de2-4392-9592-1ce710cfa2e4",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "047f6e74-71e9-475c-9998-f92f3ace2b71",
+              "name": "=entrada",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2080,
+        -416
+      ],
+      "id": "b6d9d11d-2436-48d2-acc4-4014082e277d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.text ?? $json.content?.parts?.[0]?.text ?? '';\nconst clean = raw.replace(/```json|```/g, '').trim();\nconst r2 = x => Math.round((Number(x) + Number.EPSILON) * 100) / 100;\ntry {\n  const d = JSON.parse(clean);\n  let respuesta = d.respuesta ?? 'Listo.';\n  if (d.accion === 'query') {\n    return [{ json: { ok: true, accion: 'query', consulta: d.consulta ?? {}, respuesta } }];\n  }\n  // Respaldo: si Groq devuelve un ticket pero olvida llenar \"gastos\", se arma el gasto desde el ticket\n  if (d.accion === 'add' && d.ticket && Number.isFinite(Number(d.ticket.total)) && Number(d.ticket.total) > 0 && (!Array.isArray(d.gastos) || d.gastos.length === 0)) {\n    const tk = d.ticket;\n    const texto = ((tk.comercio || '') + ' ' + (Array.isArray(tk.articulos) ? tk.articulos.map(a => a.nombre).join(' ') : '')).toLowerCase();\n    const sinTildes = texto.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\n    const reglas = [['comida', /pizz|restaur|cafe|comida|almuerzo|cena|bebida|cola|helad|panader|burger|sushi|super|market|tienda|despensa/], ['transporte', /taxi|bus|gasolin|combustible|uber|peaje|parqueo/], ['servicios', /luz|agua|internet|telefon|nethogar|plan|cable|servicio/], ['salud', /farmac|medic|clinica|hospital|doctor|consulta/], ['ocio', /cine|juego|netflix|concierto|bar|entreten/], ['ropa', /ropa|zapat|camis|calzado|boutique/]];\n    const cat = (reglas.find(r => r[1].test(sinTildes)) || ['otros'])[0];\n    const hoyStr = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\n    d.gastos = [{ monto: Number(tk.total), categoria: cat, descripcion: String(tk.comercio || 'Ticket').slice(0, 60), fecha: hoyStr }];\n  }\n  if (d.accion !== 'add' || !Array.isArray(d.gastos) || d.gastos.length === 0) {\n    return [{ json: { ok: true, accion: d.accion ?? 'otro', monto: null, respuesta } }];\n  }\n  // Validación de sumas: subtotal + IVA - descuento + propina = total, y artículos que cuadren\n  const t = d.ticket;\n  let comercio = null;\n  if (t && Number.isFinite(Number(t.total))) {\n    const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);\n    const total = r2(t.total), sub = num(t.subtotal), iva = num(t.iva);\n    const desc = num(t.descuento) ?? 0, prop = num(t.propina) ?? 0;\n    const arts = Array.isArray(t.articulos) ? t.articulos.filter(x => num(x.precio_total) !== null) : [];\n    comercio = t.comercio ? String(t.comercio).trim() : null;\n    const errores = [];\n    let revisiones = 0;\n    if (sub !== null && iva !== null) {\n      revisiones++;\n      const esperado = r2(sub + iva - desc + prop);\n      if (Math.abs(esperado - total) > 0.02) {\n        errores.push(`subtotal $${sub.toFixed(2)} + IVA $${iva.toFixed(2)}${desc ? ' - descuento $' + desc.toFixed(2) : ''}${prop ? ' + propina $' + prop.toFixed(2) : ''} = $${esperado.toFixed(2)}, pero el total dice $${total.toFixed(2)}`);\n      }\n    }\n    let suma = null;\n    if (arts.length > 0) {\n      revisiones++;\n      suma = r2(arts.reduce((a, x) => a + Number(x.precio_total), 0));\n      const candidatos = [total];\n      if (sub !== null) candidatos.push(sub);\n      if (iva !== null) candidatos.push(r2(total - iva - prop + desc));\n      if (!candidatos.some(c => Math.abs(suma - c) <= 0.02)) {\n        errores.push(`los artículos suman $${suma.toFixed(2)} y no coinciden con el total ($${total.toFixed(2)})${sub !== null ? ' ni con el subtotal ($' + sub.toFixed(2) + ')' : ''}`);\n      }\n    }\n    if (errores.length > 0) {\n      const lista = arts.map(x => `• ${x.nombre}: $${r2(x.precio_total).toFixed(2)}`).join('\\n');\n      return [{ json: { ok: true, accion: 'otro', monto: null, validacion: 'no_cuadra',\n        respuesta: `⚠️ No guardé el gasto porque los números del ticket no cuadran:\\n${errores.map(e => '• ' + e).join('\\n')}${lista ? '\\n\\nArtículos leídos:\\n' + lista : ''}\\n\\nEnvía una foto más clara o regístralo a mano: /register_spent ${total.toFixed(2)} detalle` } }];\n    }\n    if (revisiones > 0) {\n      respuesta = `${respuesta}\\n🧾 Total verificado${suma !== null ? ': los artículos suman $' + suma.toFixed(2) : ' (subtotal + IVA = total)'}.`;\n    }\n  }\n  return d.gastos.map(g => ({ json: {\n    ok: true, accion: 'add', monto: g.monto, categoria: g.categoria,\n    descripcion: g.descripcion, fecha: g.fecha, comercio, respuesta\n  }}));\n} catch (e) {\n  return [{ json: { ok: false, respuesta: 'No entendí tu mensaje, ¿puedes repetirlo?', raw } }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1440,
+        -1664
+      ],
+      "id": "e85e58f8-43bb-432d-a1da-3fa7f1061305",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voice?.file_id ?? $json.message.audio?.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2528,
+        -688
+      ],
+      "id": "68239574-dc7a-421f-b21f-bd32d41ae919",
+      "name": "Get a file1",
+      "webhookId": "14dc1a87-287e-4805-90dd-b71b8a5d3c3c",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "text": "Transcribe este audio en español. Devuelve solo la transcripción, sin comentarios.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -2304,
+        -688
+      ],
+      "id": "2c4bc691-9bbc-4a82-9c81-af99bce6d2e5",
+      "name": "Analyze audio",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mrcmRRL7q9fjbjaZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "abd6c384-68fe-42da-9d02-f07f8df8207b",
+              "name": "entrada",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2080,
+        -688
+      ],
+      "id": "fb8811cf-9df3-4a74-af5c-63e8134b3bec",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2528,
+        -976
+      ],
+      "id": "82d8f0e9-64b0-4d23-b8c2-f2f7e3e7ffc9",
+      "name": "Get a file2",
+      "webhookId": "79c16b4a-5c75-4e62-bee6-994f58f4fd6c",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "text": "Eres un experto en leer comprobantes de compra de Ecuador (tickets, facturas, notas de venta). Pueden estar arrugados, inclinados o con poca luz: usa la alineación de columnas y palabras clave (TOTAL A PAGAR, SUBTOTAL, SUBTOTAL 15 %, SUBTOTAL 0 %, IVA, DESCUENTO, PROPINA, SERVICIO) para reconstruir cada número. Transcribe en texto plano y sin comentarios: comercio (nombre comercial), fecha tal como aparece (en Ecuador es día/mes/año), UNA LÍNEA POR CADA artículo con su cantidad y el precio total de esa línea, y después SUBTOTAL, DESCUENTO, IVA, PROPINA o SERVICIO y TOTAL A PAGAR, solo los que existan. Copia los números exactamente como aparecen. NO inventes valores: si algo no se lee, escribe ILEGIBLE. Si la imagen o el documento NO es un comprobante de compra, responde solo: NO ES UN COMPROBANTE.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -2304,
+        -976
+      ],
+      "id": "ff144427-9c73-4e62-a910-3c7af8a8d59e",
+      "name": "Analyze document",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mrcmRRL7q9fjbjaZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a56600c-74d3-4140-bd3d-d73209b11f64",
+              "name": "entrada",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2080,
+        -976
+      ],
+      "id": "533827ad-3796-407a-8503-026d98ad3abf",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "Solo puedo procesar mensajes de texto, fotos de tickets, PDF y notas de voz 😊",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3344,
+        -592
+      ],
+      "id": "cb9fc3d6-c27f-4a4a-a2ea-3d4f97cf6022",
+      "name": "Send a text message1",
+      "webhookId": "85fbc542-f5c8-477f-aca5-be9db39eff8c",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1491f126-8772-48b2-ba1e-6e3dbfd80099",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "04d02a9c-0255-436a-a29c-521693fbc78c",
+              "leftValue": "={{ $json.accion }}",
+              "rightValue": "add",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cecd8060-1397-4d01-a7b9-a825b798efc8",
+              "leftValue": "={{ $json.monto }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -848,
+        -2064
+      ],
+      "id": "58ea4d3f-2a30-4b2f-bf2d-42af770d8f53",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "=👋 ¡Hola, {{ $('Telegram Trigger').first().json.message.from.first_name }}! Soy tu gestor de gastos.\n\n<b>Registrar gastos</b>\n➕ /register_spent [detalle] — registra un gasto. Ej: /register_spent 5 almuerzo\n💬 También puedes escribirme normal (\"gasté 5 en comida y 10 en zapatos\"), mandarme una foto de tu ticket, un PDF o una nota de voz.\n\n<b>Consultar</b>\n📊 /report — abre un calendario para elegir desde qué fecha hasta cuál (también /report hoy, /report semana, /report mes o /report 2026-11-20)\n📈 /grafico — gráfico del mes (o /grafico semana)\n🔎 Pregúntame: \"¿cuánto gasté en comida esta semana?\"\n\n<b>Ahorrar</b>\n🎯 /presupuesto comida 100 — fija un tope mensual por categoría\n🎯 /presupuesto total 800 — fija el tope de todo el mes\nTe aviso al llegar al 80 % y al 100 %. Debajo de cada gasto hay botones para cambiar la categoría o indicar el método de pago.\n🔎 Modo inline: en cualquier chat escribe @tu_bot 5 almuerzo para registrar o @tu_bot saldo para ver tu saldo.\n💡 /consejos — consejos para ahorrar según tus gastos\n\nCategorías: comida, transporte, servicios, salud, ocio, ropa y otros.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1872,
+        -4528
+      ],
+      "id": "8dc58eb6-99e1-4e10-906d-0022801ff4b4",
+      "name": "Send a text message2",
+      "webhookId": "9d703577-1fd3-4f06-8d17-86cd9722496e",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const texto = $json.message.text ?? '';\nconst arg = texto.replace(/^\\/report(@\\w+)?/, '').trim().toLowerCase();\nconst fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst hoy = new Date();\nconst hoyStr = fmt(hoy);\nlet desde = null, hasta = null;\n\nif (arg === '' || arg === 'hoy') {\n  desde = hasta = hoyStr;\n} else if (arg === 'semana' || arg === 'semanal') {\n  const d = new Date(hoy); d.setDate(d.getDate() - 6);\n  desde = fmt(d); hasta = hoyStr;\n} else if (arg === 'mes') {\n  desde = hoyStr.slice(0, 8) + '01'; hasta = hoyStr;\n} else if (/^\\d{4}-\\d{2}-\\d{2}$/.test(arg)) {\n  desde = hasta = arg;\n}\n\nreturn [{ json: {\n  valido: desde !== null,\n  desde, hasta,\n  fecha: desde === hasta ? desde : `${desde} a ${hasta}`,\n  telegram_user_id: String($json.message.from.id)\n}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2480,
+        -5248
+      ],
+      "id": "6e4447d4-351a-4b88-a70e-c0c51999af4e",
+      "name": "Parsear report"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2781fbd6-4412-4149-879b-77a60d4d329c",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -2256,
+        -5248
+      ],
+      "id": "79f2fb62-069f-4340-bb38-a0ca4ca5d9f8",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "Usa: /report (hoy), /report semana, /report mes o /report 2026-11-20",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2032,
+        -5120
+      ],
+      "id": "69fcfa98-51ca-40a3-a7c3-4583225b3ea2",
+      "name": "Send a text message3",
+      "webhookId": "fe2b488f-ed16-4c07-bba7-129a416cbc0e",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const { desde, hasta, fecha } = $('Parsear report').first().json;\nconst norm = v => {\n  const s = String(v ?? '').slice(0, 10);\n  const m = s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);\n  return m ? `${m[3]}-${m[2]}-${m[1]}` : s;\n};\nconst por = {};\nlet n = 0, total = 0;\nfor (const it of $input.all()) {\n  const f = it.json;\n  if (!f.fecha) continue;\n  const d = norm(f.fecha);\n  if (d >= desde && d <= hasta) {\n    const c = f.categoria ?? 'otros';\n    const m = Number(f.monto) || 0;\n    por[c] = (por[c] ?? 0) + m;\n    total += m; n++;\n  }\n}\nif (n === 0) {\n  return [{ json: { mensaje: `📭 No tienes gastos registrados (${fecha}).` } }];\n}\nconst lineas = Object.entries(por).map(([c, v]) => `• ${c}: $${v.toFixed(2)}`).join('\\n');\nreturn [{ json: { mensaje: `📊 Reporte (${fecha})\\n${lineas}\\n💵 Total: $${total.toFixed(2)} (${n} gastos)` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1792,
+        -5296
+      ],
+      "id": "4dffd444-8dec-4323-a964-ccba0559d431",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "342cfcb7-80fa-4de5-bab2-383b3bab83e1",
+              "name": "entrada",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2080,
+        -1248
+      ],
+      "id": "9109a82a-559c-40dd-83ad-81e1aa465609",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "tableId": "transacciones",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "fecha",
+              "fieldValue": "={{ $json.fecha }}"
+            },
+            {
+              "fieldId": "monto",
+              "fieldValue": "={{ $json.monto }}"
+            },
+            {
+              "fieldId": "categoria",
+              "fieldValue": "={{ $json.categoria }}"
+            },
+            {
+              "fieldId": "descripcion",
+              "fieldValue": "={{ $json.descripcion }}"
+            },
+            {
+              "fieldId": "telegram_user_id",
+              "fieldValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -2064
+      ],
+      "id": "25bc6ead-2f37-4424-89a8-4fd762e08e0c",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear report').first().json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2032,
+        -5296
+      ],
+      "id": "32c6ec2b-488a-49db-8316-43e70be98832",
+      "name": "Get many rows",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "69c3897c-3098-4bf5-ab3c-faf1c8eee00d",
+              "name": "entrada",
+              "value": "={{ $json.message.text.replace('/register_spent', '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2336,
+        -1680
+      ],
+      "id": "f71744e4-f6bf-401d-aad0-dad0557be022",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1680,
+        -1488
+      ],
+      "id": "2aa24c17-811b-493d-8cdd-97f61878c76d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "gYNvg7HBWe3GbVjU",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres el asistente de un gestor de gastos personales. Hoy es {{ $now.format('yyyy-MM-dd') }}.\n\nResponde SOLO con JSON válido, sin markdown ni explicaciones:\n{\"accion\":\"add|query\",\"gastos\":[{\"monto\":number,\"categoria\":\"comida|transporte|servicios|salud|ocio|ropa|otros\",\"descripcion\":string,\"fecha\":\"YYYY-MM-DD\"}],\"consulta\":{\"categoria\":\"comida|transporte|servicios|salud|ocio|ropa|otros|null\",\"periodo\":\"hoy|ayer|semana|mes|mes_pasado|todo|fechas\",\"desde\":\"YYYY-MM-DD|null\",\"hasta\":\"YYYY-MM-DD|null\"},\"ticket\":{\"comercio\":string|null,\"articulos\":[{\"nombre\":string,\"precio_total\":number}],\"subtotal\":number|null,\"iva\":number|null,\"descuento\":number|null,\"propina\":number|null,\"total\":number},\"respuesta\":string}\n\nReglas:\n- add → pon UN objeto en \"gastos\" por cada gasto mencionado; \"consulta\" va null.\n- query → el usuario pregunta cuánto gastó; \"gastos\" va vacío. En \"consulta\": categoria solo si la menciona (si no, null); periodo según lo que pida (si no dice, \"mes\"); usa \"fechas\" con desde y hasta solo para fechas concretas.\n- Si un gasto no trae fecha, usa hoy.\n- ticket → SOLO cuando el mensaje es la transcripción de un comprobante (ticket o factura): \"comercio\" es el nombre comercial; \"articulos\" lista SOLO los artículos con su precio_total (sin impuestos, propina ni descuentos); \"subtotal\", \"iva\", \"descuento\" y \"propina\" van como número si aparecen impresos y null si no aparecen o dicen ILEGIBLE; \"total\" es el TOTAL A PAGAR y se usa también como monto del gasto. Las fechas de Ecuador vienen día/mes/año: conviértelas a YYYY-MM-DD. Copia los números tal cual, no los corrijas ni los inventes. Cuando hay ticket, la accion es \"add\" y \"gastos\" lleva SIEMPRE UN solo objeto: monto = total, categoria según lo comprado, descripcion = comercio y lo principal comprado (máx. 60 caracteres) y fecha = la del ticket (o hoy si no aparece). En cualquier otro caso \"ticket\" va null.\n- Si el mensaje dice NO ES UN COMPROBANTE, o el total es ILEGIBLE, responde accion otro con una respuesta amable pidiendo una foto más clara.\n- \"respuesta\": breve y amable en español. Si es query, di solo algo corto como \"Revisando tus gastos…\"; nunca inventes cifras. \n- otro → saludos, agradecimientos, preguntas generales o cualquier mensaje que no registre ni consulte gastos; \"gastos\" va vacío y \"consulta\" va null. En \"respuesta\" contesta de forma amable y breve (por ejemplo, saluda por su nombre).\n- Usa query SOLO si el usuario pregunta cuánto gastó o pide ver sus gastos.\n\nNombre del usuario: {{ $('Telegram Trigger').first().json.message.from.first_name }}. Salúdalo por su nombre en \"respuesta\" cuando sea natural.\nMensaje del usuario: {{ $json.entrada }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1680,
+        -1664
+      ],
+      "id": "a4ba3df0-61ea-4b66-9d88-af27fd99e717",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "const texto = $json.message.text ?? '';\nconst arg = texto.replace(/^\\/grafico(@\\w+)?/, '').trim().toLowerCase();\nconst fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst hoy = new Date();\nconst hasta = fmt(hoy);\nlet desde;\nif (arg === 'semana') {\n  const d = new Date(hoy); d.setDate(d.getDate() - 6); desde = fmt(d);\n} else {\n  desde = hasta.slice(0, 8) + '01';\n}\nreturn [{ json: { desde, hasta, telegram_user_id: String($json.message.from.id) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2480,
+        -5520
+      ],
+      "id": "a2096d6a-55c6-491d-8851-23973a2033d0",
+      "name": "Parsear grafico"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear grafico').first().json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2256,
+        -5520
+      ],
+      "id": "17703683-ead5-4d2a-a988-85f144f47019",
+      "name": "Get many rows1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const { desde, hasta } = $('Parsear grafico').first().json;\nconst por = {};\nfor (const it of $input.all()) {\n  const f = it.json;\n  if (!f.fecha) continue;\n  const d = String(f.fecha).slice(0, 10);\n  if (d >= desde && d <= hasta) {\n    const c = f.categoria ?? 'otros';\n    por[c] = (por[c] ?? 0) + Number(f.monto);\n  }\n}\nconst cats = Object.keys(por);\nif (cats.length === 0) {\n  return [{ json: { hayDatos: false, mensaje: `📭 No tienes gastos entre ${desde} y ${hasta}.` } }];\n}\nconst total = Object.values(por).reduce((a, b) => a + b, 0);\nconst config = {\n  type: 'pie',\n  data: { labels: cats, datasets: [{ data: cats.map(c => +por[c].toFixed(2)) }] },\n  options: { plugins: { title: { display: true, text: `Gastos ${desde} a ${hasta}` } } }\n};\nconst url = 'https://quickchart.io/chart?bkg=white&w=500&h=400&c=' + encodeURIComponent(JSON.stringify(config));\nreturn [{ json: { hayDatos: true, url, caption: `📊 Total: $${total.toFixed(2)}` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2032,
+        -5520
+      ],
+      "id": "0f6c66dd-b1a1-46a6-be1e-449349df9d5b",
+      "name": "Armar grafico"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a6c6f45f-187e-4927-a1bf-9d7bad6fb783",
+              "leftValue": "={{ $json.hayDatos }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1792,
+        -5520
+      ],
+      "id": "05215027-c238-41f3-9b72-49768524e947",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "file": "={{ $json.url }}",
+        "additionalFields": {
+          "caption": "={{ $json.caption }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1568,
+        -5520
+      ],
+      "id": "75644aeb-b2be-4f0f-84ef-79b503d2e1b9",
+      "name": "Send a photo message",
+      "webhookId": "0ea265bb-96e2-42c7-a6c7-8db3dd63be01",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "usuarios",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "telegram_user_id",
+              "fieldValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            },
+            {
+              "fieldId": "nombre",
+              "fieldValue": "={{ $('Telegram Trigger').first().json.message.from.first_name }}"
+            },
+            {
+              "fieldId": "username",
+              "fieldValue": "={{ $('Telegram Trigger').first().json.message.from.username ?? '' }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2416,
+        -4640
+      ],
+      "id": "2bfa81d0-2c59-49d7-a728-9a7d62b9727f",
+      "name": "Create a row1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5d110a50-c151-4aeb-b861-a9dc9e780a22",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -2272,
+        -4016
+      ],
+      "id": "1eb9faf3-8d39-438d-b788-99bd9b12b34e",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "=Usa: /presupuesto comida 100  (tope de una categoría)\nO: /presupuesto total 800  (tope de todo el mes)\nCategorías: comida, transporte, servicios, salud, ocio, ropa, otros, total",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2048,
+        -3872
+      ],
+      "id": "98d26736-3417-41a2-8f5a-90039db0e3e9",
+      "name": "Send a text message4",
+      "webhookId": "ba945f26-e2bc-41f3-8702-05f551214d85",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "presupuestos",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear presupuesto').first().json.telegram_user_id }}"
+            },
+            {
+              "keyName": "categoria",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear presupuesto').first().json.categoria }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2048,
+        -4016
+      ],
+      "id": "26059a00-3166-40d2-932f-29d5b56f5659",
+      "name": "Delete a row",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const texto = $json.message.text ?? '';\nconst arg = texto.replace(/^\\/presupuesto(@\\w+)?/, '').trim().toLowerCase();\nconst cats = ['comida','transporte','servicios','salud','ocio','ropa','otros','total'];\nconst m = arg.match(/^([a-záéíóúñ]+)\\s+\\$?(\\d+(?:[.,]\\d+)?)$/);\nconst categoria = m ? m[1].normalize('NFD').replace(/[\\u0300-\\u036f]/g, '') : null;\nconst monto = m ? parseFloat(m[2].replace(',', '.')) : null;\nconst valido = !!m && cats.includes(categoria) && monto > 0;\nreturn [{ json: { valido, categoria, monto, telegram_user_id: String($json.message.from.id) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2496,
+        -4016
+      ],
+      "id": "b37a4935-31b6-48bb-9e85-43d50a4076f5",
+      "name": "Parsear presupuesto"
+    },
+    {
+      "parameters": {
+        "tableId": "presupuestos",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "telegram_user_id",
+              "fieldValue": "={{ $('Parsear presupuesto').first().json.telegram_user_id }}"
+            },
+            {
+              "fieldId": "categoria",
+              "fieldValue": "={{ $('Parsear presupuesto').first().json.categoria }}"
+            },
+            {
+              "fieldId": "monto",
+              "fieldValue": "={{ $('Parsear presupuesto').first().json.monto }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1808,
+        -4016
+      ],
+      "id": "dbfad15a-e2c3-4cc6-8089-00bb260d270e",
+      "name": "Create a row2",
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $('Parsear presupuesto').first().json.categoria === 'total' ? '✅ Presupuesto total del mes guardado: $' + $('Parsear presupuesto').first().json.monto + '.' : '✅ Presupuesto de ' + $('Parsear presupuesto').first().json.categoria + ' guardado: $' + $('Parsear presupuesto').first().json.monto + ' al mes.' }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1584,
+        -4016
+      ],
+      "id": "0d66fcd1-49b7-46a9-87d2-c00cfee03955",
+      "name": "Send a text message5",
+      "webhookId": "cfb49a03-9037-448a-97e9-c119846f03b6",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "presupuestos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -2064
+      ],
+      "id": "6bd3974b-2e4a-42ec-99fc-acbaacbe1ae3",
+      "name": "Get presupuestos",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        -2064
+      ],
+      "id": "15b5bcec-072b-4dac-b827-04514cfd08f5",
+      "name": "Get transacciones",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        -1568
+      ],
+      "id": "2268c9cb-a374-478b-9d10-8b93a5a3de4e",
+      "name": "Get consultas",
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "f45161a5-df4b-4aee-9d9c-e7cc89790444",
+              "leftValue": "={{ $json.accion }}",
+              "rightValue": "query",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1216,
+        -1664
+      ],
+      "id": "478a4477-b3d9-4a15-b62b-34ae58bc3072",
+      "name": "IF consulta"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { consulta } = $('Code in JavaScript1').first().json;\nconst fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst hoy = new Date();\nconst hoyStr = fmt(hoy);\nconst dia = n => { const d = new Date(hoy); d.setDate(d.getDate() + n); return fmt(d); };\n\nlet desde, hasta, etiqueta;\nswitch (consulta.periodo) {\n  case 'hoy':    desde = hasta = hoyStr; etiqueta = 'hoy'; break;\n  case 'ayer':   desde = hasta = dia(-1); etiqueta = 'ayer'; break;\n  case 'semana': desde = dia(-6); hasta = hoyStr; etiqueta = 'en los últimos 7 días'; break;\n  case 'mes_pasado': {\n    const y = Number(hoyStr.slice(0, 4)), m = Number(hoyStr.slice(5, 7));\n    desde = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 10);\n    hasta = new Date(Date.UTC(y, m - 1, 0)).toISOString().slice(0, 10);\n    etiqueta = 'el mes pasado'; break;\n  }\n  case 'todo':   desde = '0000-01-01'; hasta = '9999-12-31'; etiqueta = 'en total'; break;\n  case 'fechas': desde = consulta.desde ?? hoyStr; hasta = consulta.hasta ?? desde;\n                 etiqueta = `entre ${desde} y ${hasta}`; break;\n  default:       desde = hoyStr.slice(0, 8) + '01'; hasta = hoyStr; etiqueta = 'este mes';\n}\n\nconst cat = consulta.categoria && consulta.categoria !== 'null' ? String(consulta.categoria).toLowerCase() : null;\nlet total = 0, n = 0;\nconst por = {};\nfor (const it of $input.all()) {\n  const f = it.json;\n  if (!f.fecha) continue;\n  const d = String(f.fecha).slice(0, 10);\n  if (d < desde || d > hasta) continue;\n  if (cat && f.categoria !== cat) continue;\n  const m = Number(f.monto) || 0;\n  total += m; n++;\n  por[f.categoria ?? 'otros'] = (por[f.categoria ?? 'otros'] ?? 0) + m;\n}\n\nconst quien = cat ? ` en ${cat}` : '';\nif (n === 0) return [{ json: { respuesta: `📭 No encontré gastos${quien} ${etiqueta}.` } }];\n\nlet msg = `💵 Gastaste $${total.toFixed(2)}${quien} ${etiqueta} (${n} ${n === 1 ? 'gasto' : 'gastos'}).`;\nif (!cat) msg += '\\n' + Object.entries(por).map(([c, v]) => `• ${c}: $${v.toFixed(2)}`).join('\\n');\nreturn [{ json: { respuesta: msg } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -544,
+        -1568
+      ],
+      "id": "efe30512-cd32-4628-9cba-a22aa0acf390",
+      "name": "Responder consulta"
+    },
+    {
+      "parameters": {
+        "jsCode": "const presup = $('Get presupuestos').all().map(i => i.json).filter(p => p.categoria);\nconst trans = $('Get transacciones').all().map(i => i.json).filter(t => t.fecha);\nconst adds = $('Code in JavaScript1').all().map(i => i.json).filter(j => j.accion === 'add' && j.monto > 0);\nconst creadas = $('Create a row').all().map(i => i.json);\nconst chat_id = $('Telegram Trigger').first().json.message.chat.id;\nconst TZ = 'America/Guayaquil';\nconst hoy = new Date().toLocaleDateString('en-CA', { timeZone: TZ });\nconst meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];\nconst dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];\nconst m = x => `$${Number(x).toFixed(2)}`;\nconst cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;\nconst fechaTxt = f => {\n  const [y, mo, d] = f.split('-').map(Number);\n  const dt = new Date(Date.UTC(y, mo - 1, d));\n  const largo = `${dias[dt.getUTCDay()]} ${d} de ${meses[mo - 1]}`;\n  return f === hoy ? `hoy, ${largo}` : largo;\n};\nconst gastado = (ym, cat) => trans\n  .filter(t => String(t.fecha).startsWith(ym) && (!cat || t.categoria === cat))\n  .reduce((a, t) => a + Number(t.monto || 0), 0);\n\nreturn adds.map((a, i) => {\n  const f = String(a.fecha ?? hoy).slice(0, 10);\n  const ym = f.slice(0, 7);\n  const mes = meses[Number(ym.slice(5, 7)) - 1];\n  const cat = a.categoria ?? 'otros';\n  const ver = String(a.respuesta ?? '').split('\\n').find(l => l.startsWith('🧾'));\n  const lineas = ['✅ Gasto guardado', '', `${cap(cat)}: ${m(a.monto)} · ${a.descripcion ?? 'sin detalle'}`, `Fecha: ${fechaTxt(f)}`];\n  if (a.comercio) lineas.splice(3, 0, `Comercio: ${a.comercio}`);\n  if (ver) lineas.push(ver);\n  const pc = presup.find(x => x.categoria === cat);\n  if (pc) {\n    const lim = Number(pc.monto), g = gastado(ym, cat), pct = lim > 0 ? Math.round(g / lim * 100) : 0;\n    lineas.push('');\n    if (g > lim) lineas.push(`🚨 Presupuesto de ${cap(cat)} en ${mes}: ${m(g)} de ${m(lim)} (${pct}%). Te pasaste por ${m(g - lim)}.`);\n    else lineas.push(`${pct >= 80 ? '⚠️' : '🎯'} Presupuesto de ${cap(cat)} en ${mes}: ${m(g)} de ${m(lim)} (${pct}%). Te quedan ${m(lim - g)}.`);\n  }\n  const pt = presup.find(x => x.categoria === 'total');\n  const tg = gastado(ym, null);\n  lineas.push('');\n  if (pt) {\n    const lim = Number(pt.monto);\n    lineas.push(tg > lim ? `🚨 Total de ${mes}: ${m(tg)} de ${m(lim)}. Te pasaste por ${m(tg - lim)}.` : `Total de ${mes}: ${m(tg)} de ${m(lim)}. Te quedan ${m(lim - tg)}.`);\n  } else {\n    lineas.push(`Total de ${mes}: ${m(tg)}.`);\n  }\n  return { json: { chat_id, id: creadas[i]?.id ?? null, text: lineas.join('\\n') } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        96,
+        -2064
+      ],
+      "id": "eaf38a13-f237-41c1-bd3c-7eb29831f835",
+      "name": "Calcular alertas"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2496,
+        -3360
+      ],
+      "id": "ab138004-b45d-487a-b86d-2137803558f5",
+      "name": "Get gastos",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const filas = $input.all().map(i => i.json).filter(f => f.fecha);\nconst fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst hoy = fmt(new Date());\nconst mesActual = hoy.slice(0, 7);\nconst y = Number(hoy.slice(0, 4)), m = Number(hoy.slice(5, 7));\nconst mesPrevio = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);\n\nconst agrupar = mes => {\n  const por = {}; let total = 0, n = 0;\n  for (const f of filas) {\n    if (!String(f.fecha).startsWith(mes)) continue;\n    const c = f.categoria ?? 'otros';\n    const v = Number(f.monto) || 0;\n    por[c] = (por[c] ?? 0) + v; total += v; n++;\n  }\n  return { por, total, n };\n};\nconst act = agrupar(mesActual), prev = agrupar(mesPrevio);\n\nif (act.n === 0) {\n  return [{ json: { hayDatos: false, text: '📭 Aún no tienes gastos este mes. Registra algunos y vuelve a pedirme /consejos.' } }];\n}\n\nconst lista = o => Object.entries(o.por).sort((a, b) => b[1] - a[1])\n  .map(([c, v]) => `${c}: $${v.toFixed(2)}`).join(', ');\nlet resumen = `Hoy es ${hoy}; el mes actual aún no termina.\\n`;\nresumen += `Mes actual (${mesActual}): total $${act.total.toFixed(2)} en ${act.n} gastos. Por categoría: ${lista(act)}.`;\nif (prev.n > 0) {\n  resumen += `\\nMes anterior (${mesPrevio}): total $${prev.total.toFixed(2)}. Por categoría: ${lista(prev)}.`;\n}\nreturn [{ json: { hayDatos: true, resumen } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2272,
+        -3360
+      ],
+      "id": "21e67f9a-c587-4ab2-9b13-fb7a0206d62d",
+      "name": "Resumir gastos"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "70c5a493-c323-40a3-96d2-faaa6c37f0bb",
+              "leftValue": "={{ $json.hayDatos }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -2080,
+        -3360
+      ],
+      "id": "58fafdcf-73ec-46d4-800e-6906d7c08ddf",
+      "name": "IF"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres un asesor de finanzas personales amable y práctico. Con base SOLO en este resumen de gastos del usuario, da 3 consejos concretos para ahorrar. Usa los montos reales y no inventes cifras. Si el mes actual aún no termina, no lo compares como si fuera completo. Responde en español, tono cercano, máximo 120 palabras, en lista corta con emojis. No uses asteriscos ni guiones bajos.\n\nResumen:\n{{ $json.resumen }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1600,
+        -3472
+      ],
+      "id": "97fcf0a3-c1f1-4cb4-9ec3-30f5471f02dc",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1600,
+        -3264
+      ],
+      "id": "2e5920d7-e41a-4029-bbc6-3358a1333799",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "gYNvg7HBWe3GbVjU",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1136,
+        -3360
+      ],
+      "id": "4a38c237-a0ba-46c6-9366-3b83be438535",
+      "name": "Send a text message6",
+      "webhookId": "3d2a621b-3e00-4430-9985-54cad274ac18",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1680,
+        -1056
+      ],
+      "id": "a5e600df-aff7-4065-9e39-d9d6617493b1",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "usuarios",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1440,
+        -1056
+      ],
+      "id": "7efd93bb-393b-4d29-98f7-e3791e1000e0",
+      "name": "Get usuarios",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1216,
+        -1056
+      ],
+      "id": "7d36cbe5-c5e5-4756-95c0-098e07569eb3",
+      "name": "Get transacciones1",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const usuarios = $('Get usuarios').all().map(i => i.json).filter(u => u.telegram_user_id);\nconst trans = $input.all().map(i => i.json).filter(t => t.fecha);\n\nconst fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst hoy = new Date();\nconst dia = n => { const d = new Date(hoy); d.setDate(d.getDate() + n); return fmt(d); };\nconst hasta = dia(0), desde = dia(-6), hastaPrev = dia(-7), desdePrev = dia(-13);\n\nconst nombres = {};\nfor (const u of usuarios) nombres[String(u.telegram_user_id)] = u.nombre;\nconst ids = new Set([...Object.keys(nombres), ...trans.map(t => String(t.telegram_user_id))]);\n\nconst emoji = { comida: '🍔', transporte: '🚌', servicios: '💡', salud: '🩺', ocio: '🎮', ropa: '👕', otros: '📦' };\nconst out = [];\n\nfor (const id of ids) {\n  const mias = trans.filter(t => String(t.telegram_user_id) === id);\n  const en = (a, b) => mias.filter(t => { const d = String(t.fecha).slice(0, 10); return d >= a && d <= b; });\n  const sem = en(desde, hasta), prev = en(desdePrev, hastaPrev);\n  const suma = arr => arr.reduce((s, t) => s + (Number(t.monto) || 0), 0);\n  const nombre = nombres[id] ?? 'amigo';\n\n  let text;\n  if (sem.length === 0) {\n    text = `📅 Resumen semanal\\n\\nHola, ${nombre}. Esta semana no registraste gastos. ¡Anímate a anotarlos para llevar tu control! 💪`;\n  } else {\n    const total = suma(sem), totalPrev = suma(prev);\n    const por = {};\n    for (const t of sem) { const c = t.categoria ?? 'otros'; por[c] = (por[c] ?? 0) + (Number(t.monto) || 0); }\n    const lineas = Object.entries(por).sort((a, b) => b[1] - a[1])\n      .map(([c, v]) => `${emoji[c] ?? '📦'} ${c}: $${v.toFixed(2)}`).join('\\n');\n    const mayor = sem.reduce((m, t) => (Number(t.monto) > Number(m.monto) ? t : m), sem[0]);\n\n    text = `📅 Resumen semanal (${desde} a ${hasta})\\n\\nHola, ${nombre}. Esta semana gastaste $${total.toFixed(2)} en ${sem.length} ${sem.length === 1 ? 'gasto' : 'gastos'}.\\n\\n${lineas}`;\n    if (totalPrev > 0) {\n      const dif = total - totalPrev, pct = (dif / totalPrev) * 100;\n      text += `\\n\\n${dif > 0 ? '📈' : '📉'} Vs la semana anterior: ${dif > 0 ? '+' : '-'}$${Math.abs(dif).toFixed(2)} (${pct > 0 ? '+' : ''}${pct.toFixed(0)}%)`;\n    }\n    text += `\\n🔝 Tu mayor gasto: ${mayor.descripcion ?? mayor.categoria} ($${Number(mayor.monto).toFixed(2)})`;\n  }\n  out.push({ json: { chat_id: id, text } });\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -992,
+        -1056
+      ],
+      "id": "b82cd5e5-57b2-42e1-9a10-771f1c3075d9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -752,
+        -1056
+      ],
+      "id": "1f23f487-99a6-432a-ba3f-33113dc950a1",
+      "name": "Send a text message7",
+      "webhookId": "7619e5b4-782d-4977-838b-999188c8b6d8",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "orderBy": "id.asc",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').first().json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        -2864
+      ],
+      "id": "305ae6ef-6ef5-4402-8855-ebdb51e5662c",
+      "name": "Get ultimos",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const limpiar = s => String(s ?? '').replace(/[_*`\\[\\]]/g, ' ');\nconst filas = $input.all().map(i => i.json).filter(f => f.id);\nif (filas.length === 0) return [{ json: { text: '📭 No tienes gastos registrados.' } }];\n\nconst MAX = 20;\nconst inicio = Math.max(0, filas.length - MAX);\nconst lineas = filas.slice(inicio).map((f, i) =>\n  `${inicio + i + 1}) ${String(f.fecha).slice(0, 10)} · $${Number(f.monto).toFixed(2)} · ${f.categoria ?? 'otros'} · ${limpiar(f.descripcion)}`\n).join('\\n');\n\nlet text = `🧾 Tus gastos (${filas.length} en total):\\n\\n${lineas}`;\nif (inicio > 0) text += `\\n\\n(Mostrando los últimos ${MAX})`;\ntext += `\\n\\nPara borrar uno: /borrar 3\\nPara borrar el último: /borrar ultimo\\nPara borrar todos: /borrar todo`;\nreturn [{ json: { text } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2048,
+        -2864
+      ],
+      "id": "36f246aa-05f4-4ef2-97d7-e6e6931766c9",
+      "name": "Formatear lista"
+    },
+    {
+      "parameters": {
+        "jsCode": "const texto = $json.message.text ?? '';\nconst arg = texto.replace(/^\\/borrar(@\\w+)?/, '').trim().toLowerCase();\nconst uid = String($json.message.from.id);\nlet modo = 'invalido', id = null;\nif (/^#?\\d+$/.test(arg)) { modo = 'uno'; id = parseInt(arg.replace('#', ''), 10); }\nelse if (arg === 'ultimo' || arg === 'último') modo = 'ultimo';\nelse if (arg === 'todo') modo = 'todo_pedir';\nelse if (arg === 'todo confirmar') modo = 'todo';\nreturn [{ json: { modo, id, telegram_user_id: uid } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2560,
+        -2384
+      ],
+      "id": "07d4f558-3f45-467d-ac92-ce7f700f1a1d",
+      "name": "Parsear borrar"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "uno",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0269a911-0fb3-491d-95e5-b9fc14f7ba81"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "uno"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "7cf3b2c6-e059-4afd-9ca5-ea526643d6c3",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "ultimo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ultimo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "00122cc2-37c6-44dd-977f-81b0b7edc0fe",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "todo_pedir",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "todo_pedir"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "05bc998a-ad9a-42a0-9c33-9cc40f5058a3",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "todo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "todo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "51443b98-a1f4-4d5a-af02-e96a85023f34",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "invalido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "invalido"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -2336,
+        -2384
+      ],
+      "id": "7883d4c4-955e-4f52-81e9-270de2fb560a",
+      "name": "Switch borrar"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "transacciones",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            },
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1472,
+        -2608
+      ],
+      "id": "60ce948f-5fed-4771-9f9f-2cfb5740f77e",
+      "name": "Delete a row1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "limit": 1,
+        "orderBy": "id.desc",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2016,
+        -2448
+      ],
+      "id": "21be67e1-74ce-4a82-90bc-f306c231c46a",
+      "name": "Get ultimo",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a92b0e43-5dfa-4542-83b8-aa7687d2ff14",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1648,
+        -2448
+      ],
+      "id": "817b705d-d588-426f-ac6c-96732e1072ea",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "📭 No tienes gastos para borrar.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1600,
+        -2128
+      ],
+      "id": "d49f97d2-41a4-4efa-92c1-535e063fbd59",
+      "name": "Send a text message8",
+      "webhookId": "01f424d7-858c-4a41-9153-59be5711faa1",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "transacciones",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1904,
+        -2176
+      ],
+      "id": "965296d7-401e-4a9b-acd7-a3076736b7f9",
+      "name": "Delete a row2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const modo = $('Parsear borrar').first().json.modo;\nconst borrados = $input.all().map(i => i.json).filter(r => r.id);\nlet text;\nif (borrados.length === 0) {\n  text = modo === 'todo'\n    ? '📭 No tenías gastos para borrar.'\n    : '🔍 No encontré ese gasto entre los tuyos. Mira tus gastos con /gastos.';\n} else if (modo === 'todo') {\n  text = `🗑️ Listo, borré ${borrados.length} ${borrados.length === 1 ? 'gasto' : 'gastos'}.`;\n} else {\n  const b = borrados[0];\n  const desc = b.descripcion ? ` (${String(b.descripcion).replace(/[_*`\\[\\]]/g, ' ')})` : '';\n  text = `🗑️ Borré el gasto: $${Number(b.monto).toFixed(2)} en ${b.categoria ?? 'otros'}${desc}.`;\n}\nreturn [{ json: { text } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1360,
+        -2256
+      ],
+      "id": "6d547854-f622-472c-bfcc-d236c6517885",
+      "name": "Confirmar borrado"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "⚠️ Esto borrará TODOS tus gastos y no se puede deshacer. Para confirmar escribe: /borrar todo confirmar",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1904,
+        -2336
+      ],
+      "id": "9e77164f-4ad1-4220-a0ea-42dd85e79f69",
+      "name": "Send a text message9",
+      "webhookId": "5ef150d2-ceed-47e4-8c19-a36d17302d1e",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "Usa: /borrar 12 (un gasto), /borrar ultimo o /borrar todo. Mira tus gastos con /gastos",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2160,
+        -2080
+      ],
+      "id": "0677faa4-aa17-4561-8e89-94c7f8ffe805",
+      "name": "Send a text message10",
+      "webhookId": "03552a48-376e-442b-97f7-f7e2b914eec3",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "orderBy": "id.asc",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear borrar').first().json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2144,
+        -2560
+      ],
+      "id": "3bd0cf39-b39f-4be4-a4c5-559954c95919",
+      "name": "Get many rows2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const n = $('Parsear borrar').first().json.id;\nconst filas = $input.all().map(i => i.json).filter(f => f.id);\nconst f = filas[n - 1];\nif (!f) return [{ json: { existe: false } }];\nreturn [{ json: { existe: true, id: f.id, telegram_user_id: f.telegram_user_id } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1856,
+        -2560
+      ],
+      "id": "7dbfe8a6-65e1-4375-95ec-d085cefe8e27",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b55775eb-5012-4916-a054-b45bdab4d723",
+                    "leftValue": "={{ $json.message?.photo }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "foto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f216ba93-2d68-4911-ba81-06e69569a998",
+                    "leftValue": "={{ $json.message?.document?.mime_type ?? '' }}",
+                    "rightValue": "image/",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "imagen_archivo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8da1213a-04e7-4062-ac28-a33c112dc1a3",
+                    "leftValue": "={{ $json.message?.document?.mime_type }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "94b315bd-8a67-4c0f-b93b-c61a45ee22fc",
+                    "leftValue": "={{ $json.message?.voice }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voz"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a7d25916-cba8-4c10-90e3-14ea695e82f7",
+                    "leftValue": "={{ $json.message?.audio }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio_mp3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "c0a1e5d2-1111-4a2b-9c3d-000000000001",
+                    "leftValue": "={{ ($json.message?.text ?? '') !== '' && ![\"/grafico\", \"/report\", \"/start\", \"/help\", \"/register_spent\", \"/presupuesto\", \"/consejos\", \"/gastos\", \"/borrar\"].some(c => $json.message?.text.startsWith(c)) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "c0a1e5d2-1111-4a2b-9c3d-000000000002",
+                    "leftValue": "={{ !!$json.message && !$json.message?.text && !$json.message?.photo && !$json.message?.voice && !$json.message?.audio && !($json.message?.document?.mime_type ?? '').startsWith('image/') && $json.message?.document?.mime_type !== 'application/pdf' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fallback"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -3312,
+        -1200
+      ],
+      "id": "e3b907f6-66c1-47e0-8e25-c95bbb17a2ca",
+      "name": "Switch medios"
+    },
+    {
+      "parameters": {
+        "content": "# ㅤㅤㅤㅤㅤㅤㅤ✅ **REGISTRAR** 💰",
+        "height": 400,
+        "width": 832,
+        "color": "#83721B"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2608,
+        -1872
+      ],
+      "typeVersion": 1,
+      "id": "6961352a-f445-4c4c-9ade-ac6ff09a50b8",
+      "name": "Sticky Note41"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "43576ef4-8105-4e19-ac67-a186813f091d",
+              "leftValue": "={{ !!$json.callback_query }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -3500,
+        -3400
+      ],
+      "id": "c99665f2-30a3-4994-8278-1be2adc1682a",
+      "name": "Es callback"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cb = $json.callback_query;\nconst data = cb?.data ?? '';\nconst fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst hoy = new Date(); const hoyStr = fmt(hoy);\nconst dia = n => { const d = new Date(hoy); d.setDate(d.getDate() + n); return fmt(d); };\nconst out = { callback_query: cb, chat_id: cb?.message?.chat?.id, telegram_user_id: String(cb?.from?.id ?? ''), modo: 'noop' };\nlet m;\nout.texto = cb?.message?.text ?? '';\nout.message_id = cb?.message?.message_id;\nif ((m = data.match(/^cs:(\\d{4}-\\d{2})$/))) {\n  Object.assign(out, { modo: 'cal', fase: 's', ym: m[1] });\n} else if ((m = data.match(/^ps:(\\d{4}-\\d{2}-\\d{2})$/))) {\n  Object.assign(out, { modo: 'cal', fase: 'e', ym: m[1].slice(0, 7), inicio: m[1] });\n} else if ((m = data.match(/^ce:(\\d{4}-\\d{2}):(\\d{4}-\\d{2}-\\d{2})$/))) {\n  Object.assign(out, { modo: 'cal', fase: 'e', ym: m[1], inicio: m[2] });\n} else if ((m = data.match(/^pe:(\\d{4}-\\d{2}-\\d{2}):(\\d{4}-\\d{2}-\\d{2})$/))) {\n  let [a, b] = [m[1], m[2]]; if (a > b) [a, b] = [b, a];\n  Object.assign(out, { modo: 'reporte', desde: a, hasta: b });\n} else if ((m = data.match(/^(mc|mp|x|xx|v):(\\d+)$/))) {\n  const mapa = { mc: 'menu_categorias', mp: 'menu_pago', x: 'confirmar_borrado', v: 'volver', xx: 'borrar' };\n  Object.assign(out, { modo: 'gasto', accion: mapa[m[1]], id: m[2] });\n  if (m[1] === 'x') out.aviso = '¿Seguro? Toca \"Sí, borrar\" para confirmar.';\n} else if ((m = data.match(/^ct:(\\d+):(comida|transporte|servicios|salud|ocio|ropa|otros)$/))) {\n  Object.assign(out, { modo: 'gasto', accion: 'editar_cat', id: m[1], valor: m[2], aviso: 'Categoría: ' + m[2] });\n} else if ((m = data.match(/^pm:(\\d+):(efectivo|tarjeta|transferencia|otro)$/))) {\n  Object.assign(out, { modo: 'gasto', accion: 'editar_pago', id: m[1], valor: m[2], aviso: 'Pago: ' + m[2] });\n} else if ((m = data.match(/^q:(hoy|semana|mes)$/))) {\n  const desde = m[1] === 'hoy' ? hoyStr : m[1] === 'semana' ? dia(-6) : hoyStr.slice(0, 8) + '01';\n  Object.assign(out, { modo: 'reporte', desde, hasta: hoyStr });\n}\nif (out.modo === 'reporte') out.fecha = out.desde === out.hasta ? out.desde : `${out.desde} a ${out.hasta}`;\nreturn [{ json: out }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3285,
+        -3400
+      ],
+      "id": "7275d1d8-0710-40d5-9f54-eebbd1b697bc",
+      "name": "Parsear callback"
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $json.callback_query.id }}",
+        "additionalFields": {
+          "text": "={{ $json.aviso ?? '' }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3500,
+        -3170
+      ],
+      "id": "2f424dc0-b793-4c3f-a4c8-4092f33a0524",
+      "name": "Responder callback",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "95eb5143-41d0-466c-9a49-a39a0394bcc4"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "9c7f3667-00e0-4e76-afd3-cfeeb9f399da",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "cal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "calendario"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "0aa434a6-22ea-4811-805b-f873e52535f0",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "reporte",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "reporte"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ff797c8d-2b98-458a-bca6-56669a2afe66",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "noop",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ignorar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "363e5b96-f8e3-42a8-80e5-ea48cd58e995",
+                    "leftValue": "={{ $json.modo }}",
+                    "rightValue": "gasto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gasto_boton"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -3070,
+        -3400
+      ],
+      "id": "fc37a19d-bc04-4f82-9be2-59bd01c86391",
+      "name": "Switch callback"
+    },
+    {
+      "parameters": {
+        "jsCode": "const isCb = !!$json.callback_query;\nconst chat_id = isCb ? $json.chat_id : $json.message.chat.id;\nconst fase = isCb ? $json.fase : 's';\nconst hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' });\nconst ym = isCb ? $json.ym : hoy.slice(0, 7);\nconst inicio = isCb ? ($json.inicio ?? null) : null;\nconst [Y, M] = ym.split('-').map(Number);\nconst pad = n => String(n).padStart(2, '0');\nconst meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];\nconst ymDe = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`;\nconst prev = ymDe(new Date(Date.UTC(Y, M - 2, 1))), next = ymDe(new Date(Date.UTC(Y, M, 1)));\nconst nav = k => fase === 's' ? `cs:${k}` : `ce:${k}:${inicio}`;\nconst B = (t, d) => ({ t, d });\nconst vacio = B('⠀', 'n');\nconst rows = [[B('◀', nav(prev)), B(`${meses[M - 1]} ${Y}`, 'n'), B('▶', nav(next))]];\nrows.push(['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'].map(x => B(x, 'n')));\nconst off = (new Date(Date.UTC(Y, M - 1, 1)).getUTCDay() + 6) % 7;\nconst dim = new Date(Date.UTC(Y, M, 0)).getUTCDate();\nconst celdas = [];\nfor (let i = 0; i < 42; i++) {\n  const dia = i - off + 1;\n  if (dia < 1 || dia > dim) { celdas.push(vacio); continue; }\n  const f = `${Y}-${pad(M)}-${pad(dia)}`;\n  if (fase === 'e' && f < inicio) { celdas.push(B('·', 'n')); continue; }\n  const t = f === hoy ? `(${dia})` : String(dia);\n  celdas.push(B(t, fase === 's' ? `ps:${f}` : `pe:${inicio}:${f}`));\n}\nfor (let r = 0; r < 6; r++) rows.push(celdas.slice(r * 7, r * 7 + 7));\nrows.push(fase === 's'\n  ? [B('Hoy', 'q:hoy'), B('Últimos 7 días', 'q:semana'), B('Este mes', 'q:mes')]\n  : [B(`Solo el ${inicio}`, `pe:${inicio}:${inicio}`), vacio, vacio]);\nconst texto = fase === 's'\n  ? '📅 Toca la fecha de inicio del reporte:'\n  : `📅 Inicio: ${inicio}\\nAhora toca la fecha final:`;\nreturn [{ json: { chat_id, texto, rows } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2855,
+        -3400
+      ],
+      "id": "0cb98539-db36-464e-8cd4-39ba7d60a921",
+      "name": "Armar calendario"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.texto }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[0][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[0][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[0][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[0][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[0][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[0][2].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[1][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[1][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[1][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[1][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[1][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[1][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[1][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[1][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[2][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[2][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[2][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[2][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[2][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[2][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[2][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[2][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[3][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[3][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[3][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[3][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[3][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[3][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[3][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[3][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[4][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[4][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[4][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[4][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[4][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[4][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[4][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[4][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[5][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[5][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[5][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[5][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[5][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[5][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[5][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[5][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[6][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[6][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[6][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[6][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[6][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[6][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[6][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[6][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[7][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[7][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[7][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][2].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[7][3].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][3].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[7][4].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][4].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[7][5].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][5].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[7][6].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[7][6].d }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.rows[8][0].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[8][0].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[8][1].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[8][1].d }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.rows[8][2].t }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.rows[8][2].d }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2855,
+        -3170
+      ],
+      "id": "c3c7eaea-68db-4340-8caf-6b3c25d0202c",
+      "name": "Enviar calendario",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "8e2d4adc-1a19-4a1d-bb81-c7d696c92899"
+    },
+    {
+      "parameters": {
+        "operation": "deleteMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "messageId": "={{ $json.callback_query.message.message_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3070,
+        -3170
+      ],
+      "id": "423308c5-5aa2-48cb-9e64-3bcf75879920",
+      "name": "Borrar mensaje anterior",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "4b2a3352-6597-440b-ba73-76b3a9f87887",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear callback').first().json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -3285,
+        -2940
+      ],
+      "id": "63d13643-9b63-4d8a-914b-4c072ad45ff0",
+      "name": "Get transacciones cal",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const { desde, hasta, fecha } = $('Parsear callback').first().json;\nconst norm = v => {\n  const s = String(v ?? '').slice(0, 10);\n  const m = s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);\n  return m ? `${m[3]}-${m[2]}-${m[1]}` : s;\n};\nconst por = {};\nlet n = 0, total = 0;\nfor (const it of $input.all()) {\n  const f = it.json;\n  if (!f.fecha) continue;\n  const d = norm(f.fecha);\n  if (d >= desde && d <= hasta) {\n    const c = f.categoria ?? 'otros';\n    const m = Number(f.monto) || 0;\n    por[c] = (por[c] ?? 0) + m;\n    total += m; n++;\n  }\n}\nif (n === 0) {\n  return [{ json: { mensaje: `📭 No tienes gastos registrados (${fecha}).` } }];\n}\nconst lineas = Object.entries(por).map(([c, v]) => `• ${c}: $${v.toFixed(2)}`).join('\\n');\nreturn [{ json: { mensaje: `📊 Reporte (${fecha})\\n${lineas}\\n💵 Total: $${total.toFixed(2)} (${n} gastos)` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3070,
+        -2940
+      ],
+      "id": "7f044c72-ce8b-4b54-91a0-a14480e9ee91",
+      "name": "Armar reporte calendario"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Parsear callback').first().json.chat_id }}",
+        "text": "={{ $json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2855,
+        -2940
+      ],
+      "id": "7306eb37-4a90-4f5f-9d4a-ec21cd4e84ed",
+      "name": "Enviar reporte calendario",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "66187dc7-163b-4774-8608-05024a0b441c"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Cambiar categoría",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mc:' + $json.id }}"
+                    }
+                  },
+                  {
+                    "text": "Método de pago",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mp:' + $json.id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Deshacer",
+                    "additionalFields": {
+                      "callback_data": "={{ 'x:' + $json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        -2064
+      ],
+      "id": "6538a824-6633-4989-bdb3-70da4241112d",
+      "name": "Enviar gasto guardado",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "6a3a7ff6-bd82-4d41-a894-f77721e3524f"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "transacciones",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            },
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.telegram_user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "categoria",
+              "fieldValue": "={{ $json.valor }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -3350,
+        -2642
+      ],
+      "id": "9688c1b0-58ec-4e05-90b0-cc35d1c314dd",
+      "name": "Actualizar categoría",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "transacciones",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            },
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.telegram_user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "metodo_pago",
+              "fieldValue": "={{ $json.valor }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -3350,
+        -2527
+      ],
+      "id": "c6ef4af7-998c-4968-a022-cdcd7aab1226",
+      "name": "Actualizar método de pago",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4604bc40-3445-4a69-aec8-c5bd42f09a00",
+              "leftValue": "={{ !!$json.inline_query || !!$json.chosen_inline_result }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -3230,
+        -1950
+      ],
+      "id": "94703e56-345a-4f07-b138-bfb7f6214330",
+      "name": "Es inline"
+    },
+    {
+      "parameters": {
+        "jsCode": "const iq = $json.inline_query, ch = $json.chosen_inline_result;\nconst src = iq ?? ch;\nconst query = String(src?.query ?? '').trim();\nconst user = String(src?.from?.id ?? '');\nconst TZ = 'America/Guayaquil';\nconst fecha = new Date().toLocaleDateString('en-CA', { timeZone: TZ });\nconst CATS = {\n  comida: /almuerzo|cena|desayuno|comida|restaurante|caf[eé]|pizza|helado|snack|super|mercado|bebida|colaci[oó]n/i,\n  transporte: /taxi|uber|bus|pasaje|gasolina|combustible|peaje|parqueo|metro|cabify/i,\n  servicios: /luz|agua|internet|celular|plan|renta|arriendo|tel[eé]fono|electricidad/i,\n  salud: /farmacia|doctor|m[eé]dico|medicina|consulta|dentista|ex[aá]men/i,\n  ocio: /cine|netflix|spotify|juego|fiesta|concierto|salida|suscripci[oó]n|bar\\b/i,\n  ropa: /ropa|zapato|camisa|pantal[oó]n|vestido|tenis|chaqueta/i\n};\nconst sinTildes = s => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nlet monto = null, descripcion = null;\nlet m = query.match(/^\\$?\\s*(\\d+(?:[.,]\\d{1,2})?)\\s+(.+)$/);\nif (m) { monto = parseFloat(m[1].replace(',', '.')); descripcion = m[2].trim(); }\nelse if ((m = query.match(/^(.+?)\\s+\\$?\\s*(\\d+(?:[.,]\\d{1,2})?)$/))) { monto = parseFloat(m[2].replace(',', '.')); descripcion = m[1].trim(); }\nconst parsed = monto !== null && monto > 0;\nconst categoria = !parsed ? null : (Object.keys(CATS).find(c => CATS[c].test(sinTildes(descripcion))) ?? 'otros');\nif (ch) {\n  if (ch.result_id !== 'reg' || !parsed) return [];\n  return [{ json: { modo: 'chosen', user, monto, descripcion, categoria, fecha,\n    mensaje: `✅ Gasto guardado desde otro chat\\n\\n${categoria.charAt(0).toUpperCase() + categoria.slice(1)}: $${monto.toFixed(2)} · ${descripcion}\\nFecha: hoy` } }];\n}\nconst modo = parsed ? 'registrar' : (/^(saldo|balance)?$/i.test(query) ? 'saldo' : 'ayuda');\nreturn [{ json: { modo, query_id: iq.id, user, query, monto, descripcion, categoria, fecha } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3060,
+        -1950
+      ],
+      "id": "0077be50-30fc-45fc-a692-c58af3380773",
+      "name": "Parsear inline"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "082051d5-3944-4702-9089-9b089d74e9ba",
+              "leftValue": "={{ $json.modo }}",
+              "rightValue": "chosen",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -2890,
+        -1950
+      ],
+      "id": "2983d5a9-bdac-414b-91a2-ff8f22ba7a2d",
+      "name": "Es registro inline"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "tableId": "transacciones",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "fecha",
+              "fieldValue": "={{ $json.fecha }}"
+            },
+            {
+              "fieldId": "monto",
+              "fieldValue": "={{ $json.monto }}"
+            },
+            {
+              "fieldId": "categoria",
+              "fieldValue": "={{ $json.categoria }}"
+            },
+            {
+              "fieldId": "descripcion",
+              "fieldValue": "={{ $json.descripcion }}"
+            },
+            {
+              "fieldId": "telegram_user_id",
+              "fieldValue": "={{ $json.user }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2720,
+        -1950
+      ],
+      "id": "5864db72-7aea-4c65-8b3b-55fa5a86e063",
+      "name": "Crear gasto inline",
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Parsear inline').first().json.user }}",
+        "text": "={{ $('Parsear inline').first().json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        },
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Cambiar categoría",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mc:' + $json.id }}"
+                    }
+                  },
+                  {
+                    "text": "Método de pago",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mp:' + $json.id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Deshacer",
+                    "additionalFields": {
+                      "callback_data": "={{ 'x:' + $json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyMarkup": "inlineKeyboard"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2720,
+        -1720
+      ],
+      "id": "2a1de1b6-e9ca-483a-8c32-b919d81e89ea",
+      "name": "Confirmar gasto inline",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "0973e6ba-7e18-45a0-8cdd-41a903cffdaa"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "transacciones",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear inline').first().json.user }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2890,
+        -1720
+      ],
+      "id": "83e16439-77de-4439-9cfc-8054c6f7cd12",
+      "name": "Get transacciones inline",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "presupuestos",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Parsear inline').first().json.user }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2890,
+        -1490
+      ],
+      "id": "676260cf-4658-4cfe-965e-542f3f63192e",
+      "name": "Get presupuestos inline",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Parsear inline').first().json;\nconst trans = $('Get transacciones inline').all().map(i => i.json).filter(t => t.fecha);\nconst presup = $('Get presupuestos inline').all().map(i => i.json).filter(x => x.categoria);\nconst meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];\nconst ym = p.fecha.slice(0, 7);\nconst mes = meses[Number(ym.slice(5, 7)) - 1];\nconst m = x => `$${Number(x).toFixed(2)}`;\nconst delMes = trans.filter(t => String(t.fecha).startsWith(ym));\nconst total = delMes.reduce((a, t) => a + Number(t.monto || 0), 0);\nconst por = {};\nfor (const t of delMes) por[t.categoria ?? 'otros'] = (por[t.categoria ?? 'otros'] ?? 0) + Number(t.monto || 0);\nconst pt = presup.find(x => x.categoria === 'total');\nlet saldoTxt = `💰 Saldo de ${mes}\\nGastado: ${m(total)}`;\nlet desc = `Gastado ${m(total)}`;\nif (pt) {\n  const lim = Number(pt.monto);\n  saldoTxt += `\\nPresupuesto: ${m(lim)}\\n${total > lim ? 'Te pasaste por ' + m(total - lim) : 'Te quedan ' + m(lim - total)}`;\n  desc += total > lim ? ` · te pasaste ${m(total - lim)}` : ` · quedan ${m(lim - total)}`;\n}\nconst lin = Object.entries(por).sort((a, b) => b[1] - a[1]).map(([c, v]) => `• ${c}: ${m(v)}`).join('\\n');\nif (lin) saldoTxt += `\\n\\n${lin}`;\nconst results = [];\nif (p.modo === 'registrar') {\n  results.push({ type: 'article', id: 'reg', title: `Registrar ${m(p.monto)} en ${p.categoria}`, description: p.descripcion,\n    input_message_content: { message_text: `💸 Gasto registrado: ${m(p.monto)} · ${p.categoria} · ${p.descripcion}` } });\n}\nif (p.modo === 'ayuda') {\n  results.push({ type: 'article', id: 'ayuda', title: 'Escribe un monto y un detalle', description: 'Ej: 5 almuerzo · o escribe: saldo',\n    input_message_content: { message_text: 'Para registrar un gasto escribe @tu_bot 5 almuerzo; para ver tu saldo, @tu_bot saldo.' } });\n}\nresults.push({ type: 'article', id: 'saldo', title: `💰 Saldo de ${mes}`, description: desc, input_message_content: { message_text: saldoTxt } });\nreturn [{ json: { query_id: p.query_id, results: JSON.stringify(results) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3060,
+        -1490
+      ],
+      "id": "aff8bece-385c-4cd3-9e80-99da46fea2fc",
+      "name": "Armar resultados inline"
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerInlineQuery",
+        "queryId": "={{ $json.query_id }}",
+        "results": "={{ $json.results }}",
+        "additionalFields": {
+          "cache_time": 0,
+          "is_personal": true
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3230,
+        -1490
+      ],
+      "id": "7720abcc-3605-4f9e-9d9d-46f1646ea9a2",
+      "name": "Responder inline",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "3da9814e-36fe-4d77-a0a3-6288c2a5e741"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "42763a23-b35a-405b-a7fa-93c238f23dbc",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "editar_cat",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "editar_categoria"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "3d123d57-94f9-470a-b656-41ccab119578",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "editar_pago",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "editar_pago"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5ca83261-f95d-432d-8a7d-155bbd8b938a",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "borrar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "borrar"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "solo_menu"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -3500,
+        -2527
+      ],
+      "id": "9aa2e804-97f5-4018-9beb-d392ca106a4c",
+      "name": "Gasto - decidir"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "transacciones",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            },
+            {
+              "keyName": "telegram_user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.telegram_user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -3350,
+        -2412
+      ],
+      "id": "a8511453-0cad-4bb5-9154-67f96ae3ac6c",
+      "name": "Borrar gasto (botón)",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "4wa8sQ68cVg7rQk3",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const CATS = ['Comida', 'Transporte', 'Servicios', 'Salud', 'Ocio', 'Ropa', 'Otros'];\nconst LINEA_CAT = new RegExp('^(' + CATS.join('|') + '): ');\nconst LINEA_PRES = /(Presupuesto de |Total de |Categoría cambiada)/;\nconst cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;\nconst limpiar = t => t.replace(/\\n{3,}/g, '\\n\\n').trim();\nconst b = $('Parsear callback').first().json;\nconst r = $input.first()?.json ?? {};\nconst guardado = r.id !== undefined && r.id !== null && String(r.id) !== '';\nlet texto = b.texto || '';\nlet teclado = 'principal';\nlet aviso = '';\nswitch (b.accion) {\n  case 'menu_categorias': teclado = 'categorias'; break;\n  case 'menu_pago': teclado = 'pago'; break;\n  case 'confirmar_borrado': teclado = 'borrar'; break;\n  case 'volver': break;\n  case 'editar_cat':\n    if (!guardado) { aviso = 'No pude actualizarlo.'; break; }\n    texto = limpiar(texto.split('\\n').filter(l => !LINEA_PRES.test(l)).map(l => l.replace(LINEA_CAT, cap(b.valor) + ': ')).join('\\n'))\n      + `\\n\\nCategoría cambiada a ${cap(b.valor)}. Revisa tus totales con /report.`;\n    break;\n  case 'editar_pago': {\n    if (!guardado) { aviso = 'No pude actualizarlo.'; break; }\n    const lin = texto.split('\\n').filter(l => !l.startsWith('Pago: '));\n    const i = lin.findIndex(l => l.startsWith('Fecha: '));\n    lin.splice(i >= 0 ? i + 1 : Math.min(3, lin.length), 0, 'Pago: ' + cap(b.valor));\n    texto = limpiar(lin.join('\\n'));\n    break;\n  }\n  case 'borrar': {\n    teclado = 'ninguno';\n    if (guardado) {\n      const g = texto.split('\\n').find(l => LINEA_CAT.test(l));\n      texto = 'Gasto borrado' + (g ? '\\n\\n' + g : '') + '\\n\\nYa no cuenta en tus totales ni en tu presupuesto.';\n    } else {\n      texto = limpiar(texto) + '\\n\\nEste gasto ya no existe.';\n    }\n    break;\n  }\n  default: teclado = 'sin_cambios';\n}\nreturn [{ json: { texto, teclado, aviso, id: b.id, chat_id: b.chat_id, message_id: b.message_id } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3200,
+        -2527
+      ],
+      "id": "9c26ec0e-4451-488d-85af-bc75e7571d0d",
+      "name": "Gasto - armar mensaje"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4c474c7d-ca73-45bc-b223-aa5c9ad2571a",
+                    "leftValue": "={{ $json.teclado }}",
+                    "rightValue": "principal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "principal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "7bf8c5bc-ed70-4ffe-ba20-b81b7cdc116d",
+                    "leftValue": "={{ $json.teclado }}",
+                    "rightValue": "categorias",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "categorias"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "62607359-7b2c-4077-abf8-a813080c0952",
+                    "leftValue": "={{ $json.teclado }}",
+                    "rightValue": "pago",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pago"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b04e0126-4a51-4063-b909-51cdf8dc759f",
+                    "leftValue": "={{ $json.teclado }}",
+                    "rightValue": "borrar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "borrar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "3fde861b-973f-49d4-99ca-bd6abbbeed02",
+                    "leftValue": "={{ $json.teclado }}",
+                    "rightValue": "ninguno",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ninguno"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -3050,
+        -2527
+      ],
+      "id": "7137fa6b-c5dc-4421-99cb-15e4d78c9817",
+      "name": "Gasto - elegir teclado"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
+        "additionalFields": {},
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Cambiar categoría",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mc:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  },
+                  {
+                    "text": "Método de pago",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mp:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Deshacer",
+                    "additionalFields": {
+                      "callback_data": "={{ 'x:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2900,
+        -2700
+      ],
+      "id": "efde7f3d-d916-4bbb-a5ba-3a985855df2f",
+      "name": "Gasto - mostrar opciones",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "27cbb498-bd70-41dd-b864-70c41e3c8d32",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
+        "additionalFields": {},
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Comida",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':comida' }}"
+                    }
+                  },
+                  {
+                    "text": "Transporte",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':transporte' }}"
+                    }
+                  },
+                  {
+                    "text": "Servicios",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':servicios' }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Salud",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':salud' }}"
+                    }
+                  },
+                  {
+                    "text": "Ocio",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':ocio' }}"
+                    }
+                  },
+                  {
+                    "text": "Ropa",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':ropa' }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Otros",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ct:' + $('Gasto - armar mensaje').first().json.id + ':otros' }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "← Volver",
+                    "additionalFields": {
+                      "callback_data": "={{ 'v:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2900,
+        -2585
+      ],
+      "id": "e8b775c5-2f31-493c-873d-f2252a028348",
+      "name": "Gasto - mostrar categorías",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "ac095c1d-34ae-4101-be3d-fc0649262b25",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
+        "additionalFields": {},
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Efectivo",
+                    "additionalFields": {
+                      "callback_data": "={{ 'pm:' + $('Gasto - armar mensaje').first().json.id + ':efectivo' }}"
+                    }
+                  },
+                  {
+                    "text": "Tarjeta",
+                    "additionalFields": {
+                      "callback_data": "={{ 'pm:' + $('Gasto - armar mensaje').first().json.id + ':tarjeta' }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Transferencia",
+                    "additionalFields": {
+                      "callback_data": "={{ 'pm:' + $('Gasto - armar mensaje').first().json.id + ':transferencia' }}"
+                    }
+                  },
+                  {
+                    "text": "Otro",
+                    "additionalFields": {
+                      "callback_data": "={{ 'pm:' + $('Gasto - armar mensaje').first().json.id + ':otro' }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "← Volver",
+                    "additionalFields": {
+                      "callback_data": "={{ 'v:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2900,
+        -2470
+      ],
+      "id": "a89102c8-3e5c-4a53-a8b2-82442b30f679",
+      "name": "Gasto - mostrar pagos",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "35cbc682-2fec-45ef-af1b-ba1f58886fdb",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
+        "additionalFields": {},
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Sí, borrar",
+                    "additionalFields": {
+                      "callback_data": "={{ 'xx:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {
+                      "callback_data": "={{ 'v:' + $('Gasto - armar mensaje').first().json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2900,
+        -2355
+      ],
+      "id": "c127cbe5-84ec-4446-b299-740d88ce1c72",
+      "name": "Gasto - confirmar borrado",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "8309be37-25d3-4887-9d76-2eeb8214ce58",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Gasto - armar mensaje').first().json.chat_id }}",
+        "messageId": "={{ $('Gasto - armar mensaje').first().json.message_id }}",
+        "text": "={{ $('Gasto - armar mensaje').first().json.texto }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2900,
+        -2240
+      ],
+      "id": "6b0de51e-beaa-4787-a9f3-018b77ae1292",
+      "name": "Gasto - quitar botones",
+      "credentials": {
+        "telegramApi": {
+          "id": "PkWxyw3UW9L1kToH",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "5845f628-24bc-4faf-8fe5-8e6e947e273a",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch medios",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Es callback",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Es inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Parsear grafico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parsear report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a row1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parsear presupuesto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get gastos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get ultimos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parsear borrar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Armar calendario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "IF consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file1": {
+      "main": [
+        [
+          {
+            "node": "Analyze audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze audio": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file2": {
+      "main": [
+        [
+          {
+            "node": "Analyze document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze document": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear report": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        [
+          {
+            "node": "Get presupuestos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear grafico": {
+      "main": [
+        [
+          {
+            "node": "Get many rows1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows1": {
+      "main": [
+        [
+          {
+            "node": "Armar grafico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar grafico": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Send a photo message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Delete a row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a row": {
+      "main": [
+        [
+          {
+            "node": "Create a row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear presupuesto": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get presupuestos": {
+      "main": [
+        [
+          {
+            "node": "Get transacciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transacciones": {
+      "main": [
+        [
+          {
+            "node": "Calcular alertas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get consultas": {
+      "main": [
+        [
+          {
+            "node": "Responder consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF consulta": {
+      "main": [
+        [
+          {
+            "node": "Get consultas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder consulta": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular alertas": {
+      "main": [
+        [
+          {
+            "node": "Enviar gasto guardado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get gastos": {
+      "main": [
+        [
+          {
+            "node": "Resumir gastos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumir gastos": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get usuarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get usuarios": {
+      "main": [
+        [
+          {
+            "node": "Get transacciones1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transacciones1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get ultimos": {
+      "main": [
+        [
+          {
+            "node": "Formatear lista",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear lista": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear borrar": {
+      "main": [
+        [
+          {
+            "node": "Switch borrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch borrar": {
+      "main": [
+        [
+          {
+            "node": "Get many rows2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get ultimo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete a row2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a row1": {
+      "main": [
+        [
+          {
+            "node": "Confirmar borrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get ultimo": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Delete a row1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a row2": {
+      "main": [
+        [
+          {
+            "node": "Confirmar borrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar borrado": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch medios": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es callback": {
+      "main": [
+        [
+          {
+            "node": "Parsear callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear callback": {
+      "main": [
+        [
+          {
+            "node": "Responder callback",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch callback": {
+      "main": [
+        [
+          {
+            "node": "Borrar mensaje anterior",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Armar calendario",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Borrar mensaje anterior",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get transacciones cal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Gasto - decidir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar calendario": {
+      "main": [
+        [
+          {
+            "node": "Enviar calendario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transacciones cal": {
+      "main": [
+        [
+          {
+            "node": "Armar reporte calendario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar reporte calendario": {
+      "main": [
+        [
+          {
+            "node": "Enviar reporte calendario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar categoría": {
+      "main": [
+        [
+          {
+            "node": "Gasto - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar método de pago": {
+      "main": [
+        [
+          {
+            "node": "Gasto - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es inline": {
+      "main": [
+        [
+          {
+            "node": "Parsear inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear inline": {
+      "main": [
+        [
+          {
+            "node": "Es registro inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es registro inline": {
+      "main": [
+        [
+          {
+            "node": "Crear gasto inline",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get transacciones inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear gasto inline": {
+      "main": [
+        [
+          {
+            "node": "Confirmar gasto inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transacciones inline": {
+      "main": [
+        [
+          {
+            "node": "Get presupuestos inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get presupuestos inline": {
+      "main": [
+        [
+          {
+            "node": "Armar resultados inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar resultados inline": {
+      "main": [
+        [
+          {
+            "node": "Responder inline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gasto - decidir": {
+      "main": [
+        [
+          {
+            "node": "Actualizar categoría",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Actualizar método de pago",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Borrar gasto (botón)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gasto - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Borrar gasto (botón)": {
+      "main": [
+        [
+          {
+            "node": "Gasto - armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gasto - armar mensaje": {
+      "main": [
+        [
+          {
+            "node": "Gasto - elegir teclado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gasto - elegir teclado": {
+      "main": [
+        [
+          {
+            "node": "Gasto - mostrar opciones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gasto - mostrar categorías",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gasto - mostrar pagos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gasto - confirmar borrado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gasto - quitar botones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

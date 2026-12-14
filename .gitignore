@@ -1,19 +1,21 @@
-# Secretos y configuración local
+# Secretos
 .env
-*.env
-credentials*.json
+.env.*
+!.env.example
 *.pem
 *.key
+credentials*.json
 
-# Archivos temporales de LaTeX
-*.aux
-*.log
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
+# Exportaciones locales de n8n con credenciales
+*.credentials.json
+n8n-backup/
 
-# Sistema
+# SO / editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+
+# Python / Node
+__pycache__/
+node_modules/
